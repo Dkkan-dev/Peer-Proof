@@ -6,6 +6,8 @@ A browser-based security testing tool for open agentic websites. Peerproof will 
 
 Requires Node.js 22 or newer. Run `npm test` to verify the guarded fetch and inspection engine. No packages are required. From the parent workspace, start the official CORS-enabled development server with `node upstream-reference/skills/agentify-website/scripts/serve_site.mjs peerproof/site --port 8080`, then open `http://127.0.0.1:8080/`.
 
+The deployment root is `site/`. `agent-manifest.json` and `peerproof.network.json` are published directly at that root, so the network resolves from `/agent-manifest.json` to `/peerproof.network.json`. Choose `site` as the static hosting output directory. See [AGENTS.md](AGENTS.md) and [DESIGN.md](DESIGN.md) for contributor and interface guidance.
+
 The official browser runtime is vendored unchanged in `site/runtime/` from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), commit `588a6b150af31d513a3a8df1be2349d51eabeb58`. Its license is included in that directory. The upstream reference includes MVP Profile 0.3 and judging conformance tools. Upstream states that profiles 0.2 and 0.3 differ only in links and typographical corrections.
 
 ## Current scope

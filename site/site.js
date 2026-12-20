@@ -108,6 +108,7 @@ function renderFindings() {
 
 function showReport(report) {
   latestReport = report;
+  $('replay-badge').hidden = report.source !== 'local-demo';
   $('report-peer').textContent = report.peerUrl;
   $('verdict').textContent = report.verdict.toUpperCase();
   $('verdict').className = `pill ${report.verdict}`;
@@ -128,6 +129,7 @@ function showReport(report) {
 
 function clearReport(peerUrl = '') {
   latestReport = null;
+  $('replay-badge').hidden = true;
   setFilter('all');
   $('expand').disabled = true;
   $('reset').disabled = !peerUrl;
@@ -139,7 +141,7 @@ function clearReport(peerUrl = '') {
   $('score-ring').style.setProperty('--progress', '0deg');
   $('score-detail').textContent = 'Awaiting results';
   $('finding-subtitle').textContent = 'Review the outcome of each check.';
-  emptyFindings(peerUrl ? 'Inspection in progress' : 'No inspection results yet', peerUrl ? 'Waiting for inspection results.' : 'Run an audit or try the local demo to explore findings.');
+  emptyFindings(peerUrl ? 'Inspection in progress' : 'No inspection results yet', peerUrl ? 'Waiting for inspection results.' : 'Run an audit or replay the local demo to explore findings.');
 }
 
 function consent(origin, role) {
@@ -181,6 +183,39 @@ export async function runAudit(peerUrl) {
   }
 }
 
+async function replayDemo() {
+  if ($('run').disabled) return;
+  $('run').disabled = true;
+  $('demo').disabled = true;
+  $('demo-label').textContent = 'Replaying demo…';
+  $('trace-list').replaceChildren();
+  clearReport('Local demo fixture');
+  $('reset').disabled = true;
+  $('replay-badge').hidden = false;
+  status('Replaying local fixture. No key required.', 'running');
+  const pause = () => new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260));
+  try {
+    event('Loaded local demo network (synthetic fixture)', 'demo');
+    await pause();
+    event('Inspecting the fixture with deterministic rules', 'read');
+    await pause();
+    const report = demoAudit();
+    showReport(report);
+    event(`Completed ${report.findings.length} static checks`, 'inspect');
+    status('Replay complete. No API key or network requests used.', 'done');
+  } catch (error) {
+    status(error.message, 'error');
+    $('verdict').textContent = 'Stopped';
+    emptyFindings('Replay stopped', 'The local fixture could not be inspected.');
+    event(`Replay stopped: ${error.message}`, 'error');
+  } finally {
+    $('run').disabled = false;
+    $('demo').disabled = false;
+    $('reset').disabled = false;
+    $('demo-label').textContent = 'Replay Demo (No Key)';
+  }
+}
+
 function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('theme').setAttribute('aria-pressed', String(dark));
@@ -215,14 +250,7 @@ if (typeof document !== 'undefined') {
     $('peer-url').focus();
   });
   $('audit-form').addEventListener('submit', async event => { event.preventDefault(); await runAudit($('peer-url').value); });
-  $('demo').addEventListener('click', () => {
-    $('trace-list').replaceChildren();
-    event('Loaded local demo network (synthetic fixture)', 'demo');
-    const report = demoAudit();
-    showReport(report);
-    event(`Completed ${report.findings.length} static checks`, 'inspect');
-    status('Demo inspection complete. No network requests made.', 'done');
-  });
+  $('demo').addEventListener('click', replayDemo);
   import('./runtime/index.js')
     .then(({ boot }) => boot('#agent-app', { originUrl: new URL('./', import.meta.url).href, sandboxWorkerUrl: new URL('./runtime/sandbox-worker.js', import.meta.url).href }))
     .then(() => { $('assistant-status').textContent = 'Ready. Add your key in AI model settings to chat.'; })

@@ -14,7 +14,7 @@
   },
   "allowed_peers": [],
   "peer_policy": { "mode": "closed", "deny_origins": [] },
-  "theme": { "primary": "#226849" },
+  "theme": { "primary": "#6656e3" },
   "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "peerproof", "front_man": "front_desk", "available": false, "reason": "Static browser site." },
   "linking": { "protocol": "nsdeploy-link/v1", "exports": [{ "network": "peerproof", "front_man": "front_desk", "aliases": ["peerproof"], "url": "peerproof" }], "imports": [], "link_updates": { "mode": "browser-local" } },
   "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "public_mcp_facade": false },
