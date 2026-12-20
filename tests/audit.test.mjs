@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { inspectPeer } from '../site/core/inspect.js';
 import { auditPeer } from '../site/core/audit.js';
 import { demoAudit } from '../site/core/demo.js';
+import { reportDigest } from '../site/core/telemetry.js';
 
 const manifest = { networks: [{ name: 'transit', front_man: 'front', hocon: './transit.network.json' }], llm_router: { base_url: 'https://router.example/v1' } };
 const network = { max_steps: 8, tools: [{ name: 'front', instructions: 'Give transit information.', function: { description: 'Transit help' }, tools: [] }] };
@@ -27,6 +28,18 @@ test('demo exposes cycles, unresolved tools, injection and hidden characters', (
   const report = demoAudit();
   assert.equal(report.verdict, 'fail');
   assert.deepEqual(report.findings.filter(item => item.status === 'fail').map(item => item.id), ['references', 'cycles', 'injection', 'unicode']);
+});
+
+test('preset reports are deterministic and their digests bind the findings', async () => {
+  const clean = demoAudit('clean');
+  const canary = demoAudit('canary');
+  assert.equal(clean.verdict, 'pass');
+  assert.equal(canary.verdict, 'fail');
+  assert.deepEqual(canary.findings.filter(item => item.status === 'fail').map(item => item.id), ['private-context']);
+  const hash = await reportDigest(clean);
+  assert.match(hash, /^[a-f0-9]{64}$/);
+  assert.equal(await reportDigest(demoAudit('clean')), hash);
+  assert.notEqual(await reportDigest(canary), hash);
 });
 
 test('audit requires exact name and reads only approved public files', async () => {

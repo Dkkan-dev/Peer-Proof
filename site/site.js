@@ -1,15 +1,19 @@
 ﻿import { auditPeer } from './core/audit.js';
 import { demoAudit } from './core/demo.js';
+import { initTelemetry, recordTelemetry, resetTelemetry, reportDigest } from './core/telemetry.js';
 
 let latestReport = null;
 let selectedFilter = 'all';
 let allExpanded = false;
+let selectedScenario = 'injection';
+let passportHash = '';
 export function getReport() { return latestReport ? structuredClone(latestReport) : null; }
 
 const $ = id => document.getElementById(id);
-const eventIcons = { consent: '↗', allow: '✓', read: '▤', inspect: '✓', demo: '▶', error: '!' };
+const eventIcons = { consent: '↗', allow: '✓', read: '▤', inspect: '✓', demo: '▶', error: '!', blocked: '×', warning: '!' };
 
-function event(message, type = 'read') {
+function event(message, type = 'read', hop) {
+  recordTelemetry(message, type, hop);
   const row = document.createElement('li');
   row.dataset.type = type;
   const icon = document.createElement('span');
@@ -80,6 +84,7 @@ function renderFindings() {
   for (const item of sorted) {
     const detail = document.createElement('details');
     detail.className = 'finding';
+    detail.dataset.severity = item.status === 'pass' ? 'pass' : item.severity;
     detail.open = allExpanded;
     const summary = document.createElement('summary');
     const icon = document.createElement('span');
@@ -98,7 +103,7 @@ function renderFindings() {
       p.textContent = issue;
       detail.append(p);
     }
-    const fix = document.createElement('p');
+    const fix = document.createElement('pre');
     fix.className = 'fix';
     fix.textContent = item.status === 'fail' ? `Suggested fix: ${item.fix}` : item.fix;
     detail.append(fix);
@@ -116,6 +121,8 @@ function showReport(report) {
   const flagged = report.findings.length - passed;
   $('score').textContent = report.score;
   $('score-ring').style.setProperty('--progress', `${report.score * 3.6}deg`);
+  $('score-fill').style.width = `${report.score}%`;
+  $('score-fill').dataset.verdict = report.verdict;
   $('score-detail').textContent = `${passed} of ${report.findings.length} passed`;
   $('passed').textContent = passed;
   $('failed').textContent = flagged;
@@ -125,10 +132,26 @@ function showReport(report) {
   $('count-pass').textContent = passed;
   $('reset').disabled = false;
   setFilter('all');
+  reportDigest(report).then(hash => {
+    if (latestReport !== report) return;
+    passportHash = hash;
+    $('passport-hash').textContent = hash;
+    $('passport-copy').title = `Copy SHA-256 digest: ${hash}`;
+    $('passport-copy').disabled = false;
+    $('passport-note').textContent = report.source === 'local-demo' ? 'Local fixture report digest.' : 'Report digest includes audited file hashes.';
+  }).catch(() => {
+    if (latestReport === report) $('passport-note').textContent = 'SHA-256 unavailable in this browser context.';
+  });
 }
 
 function clearReport(peerUrl = '') {
   latestReport = null;
+  passportHash = '';
+  $('passport-hash').textContent = 'Awaiting report';
+  $('passport-copy').disabled = true;
+  $('passport-copy').title = 'Copy SHA-256 report digest';
+  $('copy-label').textContent = 'Copy';
+  $('passport-note').textContent = 'Computed from the inspection report.';
   $('replay-badge').hidden = true;
   setFilter('all');
   $('expand').disabled = true;
@@ -139,6 +162,8 @@ function clearReport(peerUrl = '') {
   for (const id of ['score', 'passed', 'failed', 'file-count']) $(id).textContent = '—';
   for (const id of ['count-all', 'count-fail', 'count-pass']) $(id).textContent = '0';
   $('score-ring').style.setProperty('--progress', '0deg');
+  $('score-fill').style.width = '0%';
+  delete $('score-fill').dataset.verdict;
   $('score-detail').textContent = 'Awaiting results';
   $('finding-subtitle').textContent = 'Review the outcome of each check.';
   emptyFindings(peerUrl ? 'Inspection in progress' : 'No inspection results yet', peerUrl ? 'Waiting for inspection results.' : 'Run an audit or replay the local demo to explore findings.');
@@ -159,8 +184,10 @@ export async function runAudit(peerUrl) {
   if ($('run').disabled) return { ok: false, reason: 'Another audit is running.' };
   $('run').disabled = true;
   $('demo').disabled = true;
+  for (const button of document.querySelectorAll('[data-preset]')) button.disabled = true;
   $('run-label').textContent = 'Inspecting…';
   $('trace-list').replaceChildren();
+  resetTelemetry('live');
   clearReport(peerUrl);
   $('reset').disabled = true;
   status('Inspecting public files…', 'running');
@@ -173,13 +200,15 @@ export async function runAudit(peerUrl) {
     status(error.message, 'error');
     $('verdict').textContent = 'Stopped';
     emptyFindings('Audit stopped', 'No report was produced. Review the activity log for details.');
-    event(`Audit stopped: ${error.message}`, 'error');
+    const denied = error.message.startsWith('Origin denied:');
+    event(`Audit stopped: ${error.message}`, denied ? 'blocked' : 'error', denied ? 'blocked-outbound' : 'idle');
     return { ok: false, reason: error.message };
   } finally {
     $('run').disabled = false;
     $('demo').disabled = false;
+    for (const button of document.querySelectorAll('[data-preset]')) button.disabled = false;
     $('reset').disabled = false;
-    $('run-label').textContent = 'Run inspection';
+    $('run-label').textContent = 'Inspect Peer';
   }
 }
 
@@ -187,8 +216,10 @@ async function replayDemo() {
   if ($('run').disabled) return;
   $('run').disabled = true;
   $('demo').disabled = true;
+  for (const button of document.querySelectorAll('[data-preset]')) button.disabled = true;
   $('demo-label').textContent = 'Replaying demo…';
   $('trace-list').replaceChildren();
+  resetTelemetry('demo');
   clearReport('Local demo fixture');
   $('reset').disabled = true;
   $('replay-badge').hidden = false;
@@ -197,11 +228,21 @@ async function replayDemo() {
   try {
     event('Loaded local demo network (synthetic fixture)', 'demo');
     await pause();
-    event('Inspecting the fixture with deterministic rules', 'read');
+    event('Consent boundary simulated locally; no peer contact', 'consent');
     await pause();
-    const report = demoAudit();
+    event('Inspecting the local fixture with deterministic rules', 'read', 'outbound');
+    await pause();
+    const report = demoAudit(selectedScenario);
+    if (selectedScenario === 'canary') {
+      event('Simulated canary blocked at boundary: private-context rule allows unrestricted sharing', 'blocked');
+    } else if (selectedScenario === 'injection') {
+      event('Suspicious instruction pattern flagged in fixture', 'warning');
+    } else {
+      event('Fixture checks found no flagged boundaries', 'allow', 'return');
+    }
+    await pause();
     showReport(report);
-    event(`Completed ${report.findings.length} static checks`, 'inspect');
+    event(`Completed ${report.findings.length} static checks`, 'inspect', selectedScenario === 'canary' ? 'blocked' : 'return');
     status('Replay complete. No API key or network requests used.', 'done');
   } catch (error) {
     status(error.message, 'error');
@@ -211,6 +252,7 @@ async function replayDemo() {
   } finally {
     $('run').disabled = false;
     $('demo').disabled = false;
+    for (const button of document.querySelectorAll('[data-preset]')) button.disabled = false;
     $('reset').disabled = false;
     $('demo-label').textContent = 'Replay Demo (No Key)';
   }
@@ -221,11 +263,12 @@ function setTheme(dark) {
   $('theme').setAttribute('aria-pressed', String(dark));
   $('theme-icon').textContent = dark ? '☀' : '☾';
   $('theme-label').textContent = dark ? 'Light appearance' : 'Dark appearance';
-  try { localStorage.setItem('peerproof-theme', dark ? 'dark' : 'light'); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('peerproof-appearance', dark ? 'dark' : 'light'); } catch { /* storage unavailable */ }
 }
 
 if (typeof document !== 'undefined') {
-  try { setTheme(localStorage.getItem('peerproof-theme') === 'dark'); } catch { setTheme(false); }
+  initTelemetry();
+  try { setTheme(localStorage.getItem('peerproof-appearance') !== 'light'); } catch { setTheme(true); }
   $('theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
   for (const link of document.querySelectorAll('.nav-link')) {
     link.addEventListener('click', () => {
@@ -241,6 +284,7 @@ if (typeof document !== 'undefined') {
   });
   $('reset').addEventListener('click', () => {
     clearReport();
+    resetTelemetry();
     $('trace-list').replaceChildren();
     const row = document.createElement('li');
     row.className = 'muted';
@@ -251,6 +295,23 @@ if (typeof document !== 'undefined') {
   });
   $('audit-form').addEventListener('submit', async event => { event.preventDefault(); await runAudit($('peer-url').value); });
   $('demo').addEventListener('click', replayDemo);
+  for (const button of document.querySelectorAll('[data-preset]')) {
+    button.addEventListener('click', () => {
+      if ($('run').disabled) return;
+      selectedScenario = button.dataset.preset;
+      for (const item of document.querySelectorAll('[data-preset]')) item.setAttribute('aria-pressed', String(item === button));
+      replayDemo();
+    });
+  }
+  $('passport-copy').addEventListener('click', async () => {
+    if (!passportHash) return;
+    try {
+      await navigator.clipboard.writeText(passportHash);
+      $('copy-label').textContent = 'Copied';
+    } catch {
+      $('passport-note').textContent = passportHash;
+    }
+  });
   import('./runtime/index.js')
     .then(({ boot }) => boot('#agent-app', { originUrl: new URL('./', import.meta.url).href, sandboxWorkerUrl: new URL('./runtime/sandbox-worker.js', import.meta.url).href }))
     .then(() => { $('assistant-status').textContent = 'Ready. Add your key in AI model settings to chat.'; })

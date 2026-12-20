@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f5fa">
+  <meta name="theme-color" content="#090A0F">
   <title>Peerproof — Agent security audits</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="site.js"></script>
 </head>
 <body>
   <aside class="sidebar" aria-label="Main navigation">
-    <a class="brand" href="#audit"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>peerproof<span>.</span></a>
+    <a class="brand" href="#audit"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9v11L16 29 4 20V9z"/><path d="m10 15 4 4 8-8"/></svg>peerproof<span>.</span></a>
     <nav>
       <a class="nav-link active" href="#audit"><span class="nav-icon" aria-hidden="true">◈</span> Audit workspace</a>
-      <a class="nav-link" href="#results"><span class="nav-icon" aria-hidden="true">▤</span> Inspection results</a>
+      <a class="nav-link" href="#results"><span class="nav-icon" aria-hidden="true">▤</span> Flight recorder</a>
+      <a class="nav-link" href="#findings-title"><span class="nav-icon" aria-hidden="true">≡</span> Findings</a>
       <a class="nav-link" href="#assistant"><span class="nav-icon" aria-hidden="true">✳</span> Agent assistant</a>
     </nav>
     <div class="sidebar-bottom"><div class="connection"><span class="live-dot"></span><div><strong>Browser-local</strong><small>Direct peer inspection</small></div></div><button class="theme-button" id="theme" type="button" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span> <span id="theme-label">Dark appearance</span></button></div>
@@ -22,17 +23,45 @@
     <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> Security audit</span><div class="top-actions"><span class="live-dot"></span><span>Open Agentic Web</span><a href="#assistant" class="top-link">AI settings <span aria-hidden="true">↗</span></a></div></header>
     <main>
       <section id="audit" class="workspace-heading">
-        <div><h1>Security audit</h1><p>Inspect a public agent network and review its security evidence.</p></div>
-        <button id="demo" class="secondary demo-button" type="button"><span class="play-icon" aria-hidden="true">▶</span><span id="demo-label">Replay Demo (No Key)</span></button>
+        <div><h1>Security telemetry</h1><p>Inspect an agent network and trace its trust boundary.</p></div>
+        <button id="demo" class="primary demo-button" type="button"><span class="play-icon" aria-hidden="true">▶</span><span id="demo-label">Replay Demo (No Key)</span></button>
       </section>
       <section class="panel intake" aria-labelledby="intake-title">
         <div class="section-top"><h2 id="intake-title">Inspect a network</h2><span class="safe-label">Read-only inspection</span></div>
-        <form id="audit-form"><label for="peer-url">Peer network URL</label><div class="input-row"><div class="url-field"><span aria-hidden="true">↗</span><input id="peer-url" type="url" placeholder="https://example.com/agents/transit" required autocomplete="url"></div><button id="run" class="primary"><span class="button-icon" aria-hidden="true">⌁</span><span id="run-label">Run inspection</span><span aria-hidden="true">→</span></button></div></form>
+        <form id="audit-form"><label for="peer-url">Peer network URL</label><div class="input-row"><div class="url-field"><span aria-hidden="true">⌘</span><input id="peer-url" type="url" placeholder="https://example.com/agents/transit" required autocomplete="url"></div><button id="run" class="primary"><span id="run-label">Inspect Peer</span><span aria-hidden="true">→</span></button></div></form>
+        <div class="preset-row"><span>Local test fixtures</span><button class="preset" data-preset="clean" aria-pressed="false" type="button"><i class="preset-dot clean"></i>Clean Site</button><button class="preset" data-preset="canary" aria-pressed="false" type="button"><i class="preset-dot leak"></i>Leaky Canary</button><button class="preset" data-preset="injection" aria-pressed="true" type="button"><i class="preset-dot injection"></i>Prompt Injection</button></div>
         <p id="status" class="status" role="status"><span class="status-dot"></span>Consent is required before contacting any peer origin.</p>
       </section>
       <section id="results" aria-labelledby="results-title">
-        <header class="results-header"><div><h2 id="results-title">Audit overview</h2><p id="report-peer">No audit selected</p></div><div class="result-actions"><span id="replay-badge" class="replay-badge" hidden>Demo fixture</span><span id="verdict" class="pill neutral">Awaiting scan</span><button id="reset" class="icon-button" type="button" title="Clear audit" aria-label="Clear audit" disabled>↺</button></div></header>
-        <div class="metrics"><article class="metric score-card"><div class="score-ring" id="score-ring"><strong id="score">—</strong></div><div><span>Inspection score</span><small id="score-detail">Awaiting results</small></div></article><article class="metric"><div class="metric-icon green" aria-hidden="true">✓</div><div><span>Passed checks</span><strong id="passed" class="green">—</strong></div></article><article class="metric"><div class="metric-icon red" aria-hidden="true">!</div><div><span>Flagged checks</span><strong id="failed" class="red">—</strong></div></article><article class="metric"><div class="metric-icon violet" aria-hidden="true">▤</div><div><span>Files inspected</span><strong id="file-count">—</strong></div></article></div>
+        <header class="results-header"><div><h2 id="results-title">Audit overview</h2><p id="report-peer">No audit selected</p></div><div class="result-actions"><span id="replay-badge" class="replay-badge" hidden>Demo fixture</span><button id="reset" class="icon-button" type="button" title="Clear audit" aria-label="Clear audit" disabled>↺</button></div></header>
+        <div class="cockpit-grid">
+          <section class="panel recorder" aria-labelledby="recorder-title">
+            <header class="section-top recorder-header"><div><h2 id="recorder-title">Flight Recorder</h2><p id="recorder-mode">Awaiting inspection</p></div><span class="recorder-indicator"><i></i><span id="gate-state">Standby</span></span></header>
+            <div class="map-stage" id="map-stage" data-hop="idle">
+              <svg id="flight-map" viewBox="0 0 760 342" role="img" aria-labelledby="map-title map-description">
+                <title id="map-title">Peerproof trust boundary</title><desc id="map-description">Host and target security zones separated by a consent gate. Paths highlight the selected inspection event.</desc>
+                <defs><filter id="trace-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="760" height="342"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                <rect class="zone host-zone" x="24" y="40" width="300" height="264" rx="8"/><rect class="zone target-zone" x="436" y="40" width="300" height="264" rx="8"/>
+                <path class="zone-brackets" d="M24 66V40h26 M298 40h26v26 M24 278v26h26 M298 304h26v-26 M436 66V40h26 M710 40h26v26 M436 278v26h26 M710 304h26v-26"/>
+                <text class="zone-title" x="44" y="25">PEERPROOF HOST</text><text class="zone-title" x="456" y="25">TARGET PEER</text>
+                <text class="zone-meta" x="44" y="62">LOCAL BROWSER</text><text class="zone-meta" x="456" y="62">UNTRUSTED ORIGIN</text>
+                <path class="inner-link" d="M174 140V207 M586 140V207"/><path class="base-hop" d="M266 121H494 M266 229H494"/>
+                <path class="signal signal-normal" d="M266 121H494"/><path class="signal signal-return" d="M494 229H266"/><path class="signal signal-blocked" d="M494 229H380"/><path class="signal signal-denied" d="M266 121H380"/>
+                <line class="gate-line" x1="380" y1="42" x2="380" y2="302"/>
+                <g class="map-node host-top"><rect x="82" y="92" width="184" height="58" rx="8"/><rect class="node-icon" x="94" y="104" width="30" height="30" rx="6"/><path class="node-symbol" d="M103 113h12v12h-12z M107 109v4 M111 109v4 M107 125v4 M111 125v4"/><text x="136" y="117">Inspector</text><text class="node-sub" x="136" y="134">STATIC CHECKS</text></g>
+                <g class="map-node host-bottom"><rect x="82" y="200" width="184" height="58" rx="8"/><rect class="node-icon" x="94" y="212" width="30" height="30" rx="6"/><path class="node-symbol" d="M102 220h14v15h-14z M105 225h8 M105 230h8"/><text x="136" y="225">Evidence</text><text class="node-sub" x="136" y="242">LOCAL REPORT</text></g>
+                <g class="map-node peer-top"><rect x="494" y="92" width="184" height="58" rx="8"/><rect class="node-icon" x="506" y="104" width="30" height="30" rx="6"/><path class="node-symbol" d="m514 119 5-5 5 5-5 5z M525 119h4"/><text x="548" y="117">Peer network</text><text class="node-sub" x="548" y="134">PUBLIC MANIFEST</text></g>
+                <g class="map-node peer-bottom"><rect x="494" y="200" width="184" height="58" rx="8"/><rect class="node-icon" x="506" y="212" width="30" height="30" rx="6"/><path class="node-symbol" d="m515 220-4 7 4 7 M525 220l4 7-4 7"/><text x="548" y="225">Agent data</text><text class="node-sub" x="548" y="242">UNTRUSTED INPUT</text></g>
+                <g class="gate-badge" transform="translate(380 174)"><rect x="-20" y="-20" width="40" height="40" rx="9"/><path d="M-6-2v-5a6 6 0 0 1 12 0v5 M-9-2h18v14h-18z M0 3v4"/></g>
+                <g class="block-badge" transform="translate(380 229)"><path d="M0-17 15-10v12L0 15-15 2v-12z"/><path d="m-5-5 10 10 M5-5-5 5"/></g>
+                <text class="gate-label" x="380" y="324" text-anchor="middle">CONSENT GATE</text>
+              </svg>
+              <div class="map-overlay"><span class="map-scroll-hint">Swipe to pan map</span><span><i class="map-key normal"></i>Allowed traffic</span><span><i class="map-key blocked"></i>Blocked / flagged</span></div>
+            </div>
+            <div class="deck"><div class="deck-top"><button id="trace-play" class="icon-button" title="Play recorded events" aria-label="Play recorded events" disabled>▶</button><span id="trace-counter">Step 0/0</span><input id="trace-scrubber" type="range" min="0" max="0" value="0" aria-label="Select recorder step" disabled></div><div id="trace-steps" class="step-list" aria-label="Recorded steps"></div><p id="trace-caption" role="status">Run an inspection or replay a local fixture.</p></div>
+          </section>
+          <section class="panel verdict-panel" aria-label="Inspection verdict"><div class="section-top"><h2>Verdict score</h2><span id="verdict" class="pill neutral">Awaiting scan</span></div><div class="score-ring" id="score-ring"><strong id="score">—</strong><span>/ 100</span></div><p id="score-detail">Awaiting results</p><div class="score-track" aria-hidden="true"><div id="score-fill"></div></div><div class="metrics"><article class="metric"><span>Passed checks</span><strong id="passed" class="green">—</strong></article><article class="metric"><span>Flagged checks</span><strong id="failed" class="red">—</strong></article><article class="metric"><span>Files inspected</span><strong id="file-count">—</strong></article></div><div class="passport"><label for="passport-copy">SHA-256 passport digest</label><button id="passport-copy" class="hash-pill" type="button" disabled title="Copy SHA-256 report digest"><code id="passport-hash">Awaiting report</code><span id="copy-label">Copy</span></button><small id="passport-note">Computed from the inspection report.</small></div></section>
+        </div>
         <div class="workspace">
           <section class="findings" aria-labelledby="findings-title"><div class="section-top"><div><h2 id="findings-title">Security findings</h2><p id="finding-subtitle">Review the outcome of each check.</p></div><button id="expand" class="text-button" type="button" disabled>Expand all</button></div><div class="filter-bar" aria-label="Filter findings"><button data-filter="all" class="filter active" aria-pressed="true" type="button">All <span id="count-all">0</span></button><button data-filter="fail" class="filter" aria-pressed="false" type="button">Flagged <span id="count-fail">0</span></button><button data-filter="pass" class="filter" aria-pressed="false" type="button">Passed <span id="count-pass">0</span></button></div><div id="findings-list" class="empty"><span class="empty-icon" aria-hidden="true">◈</span><strong>No inspection results yet</strong><span>Run an audit or replay the local demo to explore findings.</span></div></section>
           <aside class="trace" aria-labelledby="trace-title"><div class="section-top"><div><h2 id="trace-title">Activity log</h2><p>Inspection events</p></div><span class="trace-state" id="trace-state">Idle</span></div><ol id="trace-list"><li class="muted">Waiting for an audit.</li></ol></aside>
