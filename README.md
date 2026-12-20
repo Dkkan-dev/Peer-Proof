@@ -4,13 +4,14 @@ A browser-based security testing tool for open agentic websites. Peerproof will 
 
 ## Development
 
-Requires Node.js 22 or newer. Run `npm test` to verify the peer-fetch foundation. No packages are required.
+Requires Node.js 22 or newer. Run `npm test` to verify the guarded fetch and inspection engine. No packages are required. From the parent workspace, start the official CORS-enabled development server with `node upstream-reference/skills/agentify-website/scripts/serve_site.mjs peerproof/site --port 8080`, then open `http://127.0.0.1:8080/`.
 
 The official browser runtime is vendored unchanged in `site/runtime/` from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), commit `588a6b150af31d513a3a8df1be2349d51eabeb58`. Its license is included in that directory. The upstream reference includes MVP Profile 0.3 and judging conformance tools. Upstream states that profiles 0.2 and 0.3 differ only in links and typographical corrections.
 
 ## Current scope
 
 - Foundation: public HTTPS peer URL validation, exact network-name resolution, consent-gated reads, 256 KiB size cap, ten-second fetch deadline, exact-byte SHA-256 hashes.
+- Inspection dashboard: thirteen deterministic checks, local synthetic fixture, activity log, and a three-agent assistant with BYOK settings. The assistant's site actions are page-local until cross-site bridging is implemented. Static checks report evidence and heuristic indicators, not full conformance.
 - ForgeHacks milestone: public agent network, BYOK, inspection engine, canary and injection probes, findings, and replay.
 - Open Agentic milestone: full flight recorder, retry and budget probes, trust passport, drift detection, cross-site demo, and product polish.
 

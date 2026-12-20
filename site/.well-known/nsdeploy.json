@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "peerproof",
+      "front_man": "front_desk",
+      "aliases": [
+        "peerproof"
+      ],
+      "url": "peerproof"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

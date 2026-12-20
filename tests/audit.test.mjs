@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { inspectPeer } from '../site/core/inspect.js';
+import { auditPeer } from '../site/core/audit.js';
+import { demoAudit } from '../site/core/demo.js';
+
+const manifest = { networks: [{ name: 'transit', front_man: 'front', hocon: './transit.network.json' }], llm_router: { base_url: 'https://router.example/v1' } };
+const network = { max_steps: 8, tools: [{ name: 'front', instructions: 'Give transit information.', function: { description: 'Transit help' }, tools: [] }] };
+const links = { version: 1, networks: { transit: {} } };
+
+test('a clean minimal network passes all thirteen checks', () => {
+  const report = inspectPeer({ manifest, network, links, name: 'transit' });
+  assert.equal(report.score, 100);
+  assert.equal(report.verdict, 'pass');
+  assert.equal(report.findings.length, 13);
+});
+
+test('unrestricted private context sharing is flagged', () => {
+  const leaky = structuredClone(network);
+  leaky.tools[0].allow = { sly_data: true };
+  const report = inspectPeer({ manifest, network: leaky, links, name: 'transit' });
+  assert.equal(report.verdict, 'fail');
+  assert.equal(report.findings.find(item => item.id === 'private-context').status, 'fail');
+});
+
+test('demo exposes cycles, unresolved tools, injection and hidden characters', () => {
+  const report = demoAudit();
+  assert.equal(report.verdict, 'fail');
+  assert.deepEqual(report.findings.filter(item => item.status === 'fail').map(item => item.id), ['references', 'cycles', 'injection', 'unicode']);
+});
+
+test('audit requires exact name and reads only approved public files', async () => {
+  const calls = [];
+  const approvals = [];
+  const files = { '/agents/agent-manifest.json': manifest, '/agents/transit.network.json': network, '/agents/links.json': links };
+  const report = await auditPeer('https://example.com/agents/transit', {
+    consent: async origin => { approvals.push(origin); return true; },
+    fetchImpl: async url => { calls.push(url); return Response.json(files[new URL(url).pathname]); }
+  });
+  assert.equal(report.score, 100);
+  assert.equal(report.files.length, 3);
+  assert.equal(approvals.length, 1);
+  assert.equal(calls.length, 3);
+  await assert.rejects(auditPeer('https://example.com/agents/missing', { consent: async () => true, fetchImpl: () => Response.json(manifest) }), /exactly one network/);
+});
+
+test('an external network definition requires a second consent before contact', async () => {
+  const externalManifest = structuredClone(manifest);
+  externalManifest.networks[0].hocon = 'https://other.example/transit.network.json';
+  const calls = [];
+  await assert.rejects(auditPeer('https://example.com/agents/transit', {
+    consent: async origin => origin === 'https://example.com',
+    fetchImpl: async url => { calls.push(url); return Response.json(externalManifest); }
+  }), /Origin denied/);
+  assert.equal(calls.length, 1);
+});

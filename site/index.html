@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peerproof — Agent security audits</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#audit"><span class="brand-icon">P</span>peerproof<span class="brand-dot">.</span></a><nav><a href="#audit">Audits</a><a href="#assistant">Agent assistant</a></nav><span class="privacy"><span></span> Browser-local</span></header>
+  <main>
+    <section id="audit" class="intro"><div class="eyebrow">OPEN AGENTIC WEB SECURITY</div><h1>Know who your agents<br>are talking to.</h1><p>Inspect a peer's public network, identify security risks and review the evidence before connecting.</p></section>
+    <section class="panel intake" aria-labelledby="intake-title"><div class="section-top"><div><h2 id="intake-title">New audit</h2><p>Enter the exact URL of a published agent network.</p></div><button id="demo" class="secondary" type="button">Try a demo audit</button></div><form id="audit-form"><label for="peer-url">Peer network URL</label><div class="input-row"><input id="peer-url" type="url" placeholder="https://example.com/agents/transit" required><button id="run" class="primary">Run inspection <span aria-hidden="true">→</span></button></div></form><p id="status" class="status" role="status">Consent is required before contacting any peer origin.</p></section>
+    <div class="workspace"><section class="panel findings" aria-labelledby="findings-title"><div class="section-top"><div><h2 id="findings-title">Inspection results</h2><p id="report-peer">No audit selected</p></div><span id="verdict" class="pill neutral">Awaiting scan</span></div><div class="metrics"><div><span>Inspection score</span><strong id="score">—</strong></div><div><span>Passed</span><strong id="passed" class="green">—</strong></div><div><span>Flagged</span><strong id="failed" class="red">—</strong></div></div><div id="findings-list" class="empty">Run an inspection or try the demo to see findings.</div></section><aside class="panel trace" aria-labelledby="trace-title"><h2 id="trace-title">Activity log</h2><p>Origin approvals and file inspection events.</p><ol id="trace-list"><li class="muted">Waiting for an audit.</li></ol></aside></div>
+    <section class="panel assistant" id="assistant"><h2>Agent assistant</h2><p>Ask about the audit results. Your chat and tool results go to your selected model provider.</p><p id="assistant-status" role="status">Connecting assistant…</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+    <footer>Peerproof · Static inspection results are evidence, not a guarantee of safety.</footer>
+  </main>
+  <dialog id="consent"><form method="dialog"><span class="eyebrow">ORIGIN APPROVAL</span><h2>Allow peer contact?</h2><p>Peerproof will request public agent files from this origin.</p><code id="consent-origin"></code><p id="consent-purpose"></p><div class="dialog-buttons"><button value="deny" class="secondary" autofocus>Decline</button><button value="allow" class="primary">Allow</button></div></form></dialog>
+</body>
+</html>

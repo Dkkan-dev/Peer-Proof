@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "peerproof"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

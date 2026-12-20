@@ -1,0 +1,18 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'none'
+/
+  X-Frame-Options: DENY
+/index.html
+  X-Frame-Options: DENY
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/peerproof.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *

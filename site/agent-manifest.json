@@ -1,0 +1,23 @@
+{
+  "brand": "Peerproof",
+  "networks": [{
+    "name": "peerproof",
+    "front_man": "front_desk",
+    "hocon": "./peerproof.network.json",
+    "description": "Inspect an agent network and explain deterministic security findings.",
+    "sample_queries": ["Inspect https://example.com/agents/transit", "Explain my latest audit", "Can you guarantee a peer is safe?"]
+  }],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [] },
+  "theme": { "primary": "#226849" },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "peerproof", "front_man": "front_desk", "available": false, "reason": "Static browser site." },
+  "linking": { "protocol": "nsdeploy-link/v1", "exports": [{ "network": "peerproof", "front_man": "front_desk", "aliases": ["peerproof"], "url": "peerproof" }], "imports": [], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["get_report", "inspect_peer"] }
+}
+
