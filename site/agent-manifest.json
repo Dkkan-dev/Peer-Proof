@@ -18,6 +18,6 @@
   "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "peerproof", "front_man": "front_desk", "available": false, "reason": "Static browser site." },
   "linking": { "protocol": "nsdeploy-link/v1", "exports": [{ "network": "peerproof", "front_man": "front_desk", "aliases": ["peerproof"], "url": "peerproof" }], "imports": [], "link_updates": { "mode": "browser-local" } },
   "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "public_mcp_facade": false },
-  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["get_report", "inspect_peer"] }
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["get_report", "inspect_peer", "get_security_checklist"] }
 }
 

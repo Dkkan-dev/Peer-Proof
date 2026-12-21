@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peerproof partner lab</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="partner.js"></script>
+</head>
+<body>
+  <header class="sidebar">
+    <a class="brand" href="http://127.0.0.1:8080/">peerproof<span>.</span></a>
+    <span>Partner lab</span>
+  </header>
+  <main class="partner-workspace">
+    <section class="partner-heading">
+      <h1>Cross-site <span>review.</span></h1>
+      <p>Ask Peerproof for its public security checklist. The visitor's browser loads the other network after consent, and the peer may read only its shared public action.</p>
+      <p>Local development demo: port 8081 calls port 8080. Connect your model provider below to send a real request.</p>
+      <button id="partner-prompt" class="primary" type="button" disabled>Use checklist request</button>
+      <p id="partner-status" role="status">Loading partner network...</p>
+    </section>
+    <section class="panel assistant" aria-label="Partner assistant">
+      <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+    </section>
+    <section class="panel assistant-trace" id="assistant-trace" aria-labelledby="runtime-trace-title">
+      <div class="section-top"><div><h2 id="runtime-trace-title">Cross-site execution trace</h2><p>Runtime metadata from this visitor's assistant turn.</p></div><span id="runtime-trace-status" class="pill neutral" role="status">Awaiting turn</span></div>
+      <div class="runtime-metrics"><div><span>Agent activations</span><strong id="runtime-agent-count">0</strong></div><div><span>Model requests</span><strong id="runtime-model-count">0</strong></div><div><span>Recorded events</span><strong id="runtime-event-count">0</strong></div><button id="runtime-export" class="secondary" type="button" disabled>Export JSON trace &darr;</button></div>
+      <div class="runtime-trace-grid"><div><div class="stack-heading"><span>Runtime events</span></div><div id="runtime-events" class="runtime-events"><p>Send a checklist request to record execution.</p></div></div><div class="runtime-stack"><div class="stack-heading"><span>Selected call stack</span></div><ol id="runtime-trace-stack" class="call-stack"><li>No runtime frame selected.</li></ol><p id="runtime-trace-caption">Select an event to inspect its parent frames.</p></div></div>
+    </section>
+  </main>
+</body>
+</html>

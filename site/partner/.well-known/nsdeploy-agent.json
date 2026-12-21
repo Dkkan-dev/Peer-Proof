@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "reviewer",
+  "front_man": "reviewer",
+  "available": false,
+  "reason": "Static local demo."
+}

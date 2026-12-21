@@ -370,6 +370,9 @@ function initSectionNavigation() {
 }
 
 if (typeof document !== 'undefined') {
+  if (['127.0.0.1', 'localhost'].includes(location.hostname) && location.port === '8080') {
+    $('partner-lab-link').hidden = false;
+  }
   initTelemetry();
   initSectionNavigation();
   try { setTheme(localStorage.getItem('peerproof-appearance') !== 'light'); } catch { setTheme(true); }

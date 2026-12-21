@@ -1,0 +1,60 @@
+{
+  "brand": "Peerproof partner lab",
+  "networks": [
+    {
+      "name": "reviewer",
+      "front_man": "reviewer",
+      "hocon": "./reviewer.network.json",
+      "description": "Requests the public security checklist from Peerproof.",
+      "sample_queries": [
+        "Ask Peerproof for its public security checklist."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "theme": {
+    "primary": "#0879a7"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "reviewer",
+        "front_man": "reviewer",
+        "aliases": [
+          "reviewer"
+        ],
+        "url": "reviewer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "reviewer",
+    "front_man": "reviewer",
+    "available": false,
+    "reason": "Static local demo."
+  }
+}
