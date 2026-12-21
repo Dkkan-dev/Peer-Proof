@@ -114,6 +114,7 @@ function renderFindings() {
 
 function showReport(report) {
   latestReport = report;
+  $('results').classList.add('has-report');
   $('replay-badge').hidden = report.source !== 'local-demo';
   $('report-peer').textContent = report.peerUrl;
   $('verdict').textContent = report.verdict.toUpperCase();
@@ -159,6 +160,7 @@ function showReport(report) {
 }
 
 function clearReport(peerUrl = '') {
+  $('results').classList.remove('has-report');
   latestReport = null;
   passportHash = '';
   $('passport-hash').textContent = 'Awaiting report';
@@ -170,7 +172,7 @@ function clearReport(peerUrl = '') {
   setFilter('all');
   $('expand').disabled = true;
   $('reset').disabled = !peerUrl;
-  $('report-peer').textContent = peerUrl || 'No audit selected';
+  $('report-peer').textContent = peerUrl || 'Replay a demo to follow each request.';
   $('verdict').textContent = peerUrl ? 'Inspecting' : 'Awaiting scan';
   $('verdict').className = 'pill neutral';
   for (const id of ['score', 'passed', 'failed', 'file-count']) $(id).textContent = '—';
@@ -303,7 +305,7 @@ function initSectionNavigation() {
         entry.target.classList.add('section-arrive'); observer.unobserve(entry.target);
       }
     }, { threshold: .1 });
-    for (const section of document.querySelectorAll('.probe-panel, .workspace, .assistant, .assistant-trace')) observer.observe(section);
+    for (const section of document.querySelectorAll('.recorder, .evidence-heading, .verdict-panel, .probe-panel, .assistant>.section-top, .assistant-trace')) observer.observe(section);
   }
 }
 
@@ -336,6 +338,7 @@ if (typeof document !== 'undefined') {
     $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   });
   $('demo').addEventListener('click', replayDemo);
+  document.querySelector('.inline-demo').addEventListener('click', replayDemo);
   for (const button of document.querySelectorAll('[data-preset]')) {
     button.addEventListener('click', () => {
       if ($('run').disabled) return;

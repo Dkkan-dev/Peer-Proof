@@ -97,9 +97,9 @@ export function resetTelemetry(nextMode = 'idle') {
   $('call-stack').replaceChildren();
   const empty = document.createElement('li'); empty.textContent = 'No agent frame selected.'; $('call-stack').append(empty);
   $('trace-steps').replaceChildren();
-  $('trace-caption').textContent = 'Run an inspection or replay a local fixture.';
-  $('event-title').textContent = 'See where trust breaks.';
-  $('event-explanation').textContent = 'The map follows public-file requests and isolated security checks. Select any step to see what was observed.';
+  $('trace-caption').textContent = 'The gate separates your browser from the target peer.';
+  $('event-title').textContent = 'Follow a request.';
+  $('event-explanation').textContent = 'Blue paths show allowed traffic. Red marks a blocked or flagged step. Pause the replay to inspect any event.';
   $('event-phase').textContent = 'READY';
   $('event-index').textContent = '00';
   $('event-story').dataset.tone = 'idle';

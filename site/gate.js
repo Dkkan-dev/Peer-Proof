@@ -53,3 +53,18 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 motion.addEventListener('change', positionScene);
 positionScene();
+
+// Carry the stream motif into the report and the assistant. These paths are
+// decorative, so only the flight map changes color in response to events.
+for (const ribbon of document.querySelectorAll('.ribbon')) {
+  const reverse = ribbon.closest('#assistant');
+  for (let i = -10; i <= 10; i++) {
+    const y = i * 3;
+    draw(ribbon, 'path', {
+      d: 'M0 ' + (64 + y) + ' C155 ' + (115 - y) + ' 190 ' + (5 + y) + ' 320 60 S490 ' + (99 - y * 1.8) + ' 640 ' + (45 + y),
+      fill: 'none', stroke: 'var(--accent)', opacity: i ? .28 : .9,
+      'stroke-width': i ? .7 : 1.6,
+      transform: reverse ? 'translate(0 120) scale(1 -1)' : ''
+    });
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Visual thesis
 
-A focused dark audit workspace where a guided replay and its diagnostic map explain security events as they happen.
+The opening illustration and the recorded exchange share a tilted consent gate. The recorder, findings and assistant use the same large headings and cyan accents. Keep the report on a continuous surface with fine dividers. Reserve recessed surfaces for the map, controls and code.
 
 ## Content plan
 
@@ -15,7 +15,7 @@ A focused dark audit workspace where a guided replay and its diagnostic map expl
 
 - Replay scrolls the user to the recorder and plays back the captured events in order. The active event has a plain-language explanation, relevant call stack, and map highlight. Pause, previous, next, and scrub controls allow the user to explore at their own pace.
 - The assistant trace shows runtime events and selected parent frames, with explicit model-call counts, status, and timing. It preserves a separate evidence stream from the scripted probes.
-- Sticky navigation and focused section links keep the audit context available as the user moves through evidence.
+- Sticky navigation and focused section links keep the audit context available as the user moves through evidence. Decorative streams introduce the findings and assistant as they scroll into view. Hide empty score and probe fields until a report is available.
 - Subtle hover, focus, expansion, and score transitions clarify actionable controls. Respect reduced-motion preferences.
 
 ## Visual system
