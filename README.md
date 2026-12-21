@@ -27,6 +27,10 @@ Run a live inspection or a local demo and download the Trust Passport from the s
 
 Use Verify a passport to check the JSON locally. SHA-256 is computed over the UTF-8 encoding of `JSON.stringify({ version: 1, report })`. The report digest matches the copyable digest in the audit. Preserve the report's JSON key order when exchanging the file. For independent verification, compare with a previously trusted digest. The embedded digest alone can detect accidental changes. A modified report with a recomputed digest requires comparison against an independently trusted digest to detect replacement. Passports are unsigned and record evidence at inspection time. They cannot guarantee current peer safety.
 
+## Drift detection
+
+Verify a saved passport to load its report as the baseline for the session. Re-inspect the same named network using the normal consent-gated workflow, or run a different local fixture to demonstrate drift without a key. The comparison shows byte-level changes to recorded files (including additions and removals), changed security checks, score and verdict changes, and selected scripted probe metrics. Demo comparisons explicitly exclude remote file hashes. An unchanged comparison only describes the recorded evidence.
+
 ## ForgeHacks development record
 
 The pre-event foundation is recorded at commit `3b07967` (public-file inspection, dashboard, static findings and synthetic replay). On 21 December 2026, the execution debugger added worker-based scripted graph traversal, synthetic canary checks, recursion and call-budget stops, an inert action gate, frame-by-frame telemetry and JSON trace export. The diagnostic stack presentation is inspired by [pstack](https://github.com/peadar/pstack); Peerproof uses browser-native implementation code.

@@ -590,3 +590,15 @@ footer a { float: right; color: var(--accent); margin-left: 16px; }
 #passport-verified-hash { display: block; color: var(--accent); margin: 12px 0; font-family: var(--mono); }
 #passport-evidence summary { cursor: pointer; color: var(--accent); }
 #passport-verified-files { padding-left: 20px; font: 12px/1.7 var(--mono); }
+
+.drift-panel { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.drift-panel h3 { font-size: clamp(24px,2.9vw,36px); letter-spacing: -.045em; margin: 0; }
+.drift-panel h4 { font-size: 14px; margin: 20px 0 5px; }
+.drift-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; margin: 20px 0; }
+.drift-score strong { font-size: clamp(23px,3vw,38px); color: var(--accent); font-weight: 610; font-variant-numeric: tabular-nums; }
+.drift-score span { color: var(--muted); }
+.drift-list { list-style: none; padding: 0; margin: 0; }
+.drift-list li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.drift-list li[data-state="regression"] { color: var(--red); }
+.drift-list li[data-state="resolved"] { color: var(--green); }
+.drift-list li:is([data-state="changed"],[data-state="added"],[data-state="removed"]) { color: var(--amber); }

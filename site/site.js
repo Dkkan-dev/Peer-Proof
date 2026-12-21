@@ -2,6 +2,7 @@
 import { demoProbeAudit } from './core/demo.js';
 import { initTelemetry, recordTelemetry, resetTelemetry, playRecordedTrace } from './core/telemetry.js';
 import { createPassport, verifyPassport, MAX_PASSPORT_BYTES } from './core/passport.js';
+import { compareReports } from './core/drift.js';
 import { mountRuntimeTrace } from './core/runtime-trace.js';
 
 let latestReport = null;
@@ -9,6 +10,7 @@ let selectedFilter = 'all';
 let allExpanded = false;
 let selectedScenario = 'injection';
 let currentPassport = null;
+let baselinePassport = null;
 export function getReport() { return latestReport ? structuredClone(latestReport) : null; }
 
 const $ = id => document.getElementById(id);
@@ -113,8 +115,61 @@ function renderFindings() {
   }
 }
 
+function renderDrift() {
+  $('passport-compare-link').textContent = baselinePassport ? 'View drift comparison' : 'Verify a passport';
+  $('drift-evidence').hidden = true;
+  $('drift-badge').className = 'pill neutral';
+  $('drift-badge').textContent = 'Awaiting audit';
+  if (!baselinePassport || !latestReport) {
+    $('drift-status').textContent = 'Run another inspection to compare with this saved passport.';
+    return;
+  }
+  try {
+    const comparison = compareReports(baselinePassport.report, latestReport);
+    const { files, findings, probes } = comparison;
+    const changedFiles = files.filter(file => file.state !== 'unchanged');
+    const changed = changedFiles.length || findings.length || probes.length
+      || comparison.beforeScore !== comparison.afterScore || comparison.beforeVerdict !== comparison.afterVerdict
+      || comparison.beforeScenario !== comparison.afterScenario;
+    $('drift-badge').textContent = changed ? 'Changes detected' : !comparison.demo && !comparison.fileComparable ? 'Incomplete file evidence' : 'No differences found';
+    $('drift-badge').className = 'pill ' + (changed ? 'review' : 'neutral');
+    $('drift-status').textContent = comparison.demo
+      ? 'Synthetic fixture comparison: ' + (comparison.beforeScenario ?? 'unknown') + ' to ' + (comparison.afterScenario ?? 'unknown') + '. No remote files were tested.'
+      : changedFiles.length + ' changed, added or removed files out of ' + files.length + ' compared. Changes may affect security.';
+    $('drift-score').textContent = comparison.beforeScore + ' / 100 \u2192 ' + comparison.afterScore + ' / 100';
+    $('drift-verdict').textContent = comparison.beforeVerdict.toUpperCase() + ' \u2192 ' + comparison.afterVerdict.toUpperCase();
+    function populate(id, entries, emptyMessage) {
+      const list = $(id);
+      list.replaceChildren();
+      for (const entry of entries.length ? entries : [{ text: emptyMessage }]) {
+        const row = document.createElement('li');
+        row.textContent = entry.text;
+        if (entry.state) row.dataset.state = entry.state;
+        list.append(row);
+      }
+    }
+    populate('drift-files', changedFiles.map(file => ({
+      state: file.state,
+      text: file.state.toUpperCase() + ' | ' + file.role + ' | ' + file.url
+        + (file.before ? ' | Before: ' + file.before : '') + (file.after ? ' | After: ' + file.after : '')
+    })), comparison.fileComparable ? 'All recorded file hashes match.' : 'No comparable remote file hashes.');
+    populate('drift-findings', findings.map(finding => ({
+      state: finding.state, text: finding.state.toUpperCase() + ' | ' + finding.title
+        + ' | ' + (finding.before ?? 'absent') + ' \u2192 ' + (finding.after ?? 'absent')
+    })), 'No check differences found.');
+    populate('drift-probes', probes.map(probe => ({
+      text: probe.label + ': ' + String(probe.before ?? 'unavailable') + ' \u2192 ' + String(probe.after ?? 'unavailable')
+    })), comparison.probeComparable ? 'No differences in compared probe metrics.' : 'Comparable probe results unavailable.');
+    $('drift-evidence').hidden = false;
+  } catch (error) {
+    $('drift-badge').textContent = 'Different or invalid network';
+    $('drift-status').textContent = error.message;
+  }
+}
+
 function showReport(report) {
   latestReport = report;
+  renderDrift();
   $('results').classList.add('has-report');
   $('replay-badge').hidden = report.source !== 'local-demo';
   $('report-peer').textContent = report.peerUrl;
@@ -165,6 +220,7 @@ function showReport(report) {
 function clearReport(peerUrl = '') {
   $('results').classList.remove('has-report');
   latestReport = null;
+  renderDrift();
   currentPassport = null;
   $('passport-download').disabled = true;
   $('passport-hash').textContent = 'Awaiting report';
@@ -373,6 +429,8 @@ if (typeof document !== 'undefined') {
   });
   for (const id of ['passport-file', 'passport-expected']) {
     $(id).addEventListener('input', () => {
+      baselinePassport = null;
+      renderDrift();
       $('passport-evidence').hidden = true;
       $('passport-verify-status').textContent = 'Verify the selected passport to check its integrity.';
       delete $('passport-verify-status').dataset.state;
@@ -383,6 +441,8 @@ if (typeof document !== 'undefined') {
     const file = $('passport-file').files[0];
     const expected = $('passport-expected').value;
     const resultStatus = $('passport-verify-status');
+    baselinePassport = null;
+    renderDrift();
     $('passport-evidence').hidden = true;
     $('passport-verify').disabled = true;
     $('passport-file').disabled = true;
@@ -393,6 +453,9 @@ if (typeof document !== 'undefined') {
       if (!file || file.size > MAX_PASSPORT_BYTES) throw new Error('Choose a passport under 4 MiB.');
       const result = await verifyPassport(await file.text(), expected);
       const { report } = result;
+      baselinePassport = result;
+      $('drift-rescan').textContent = report.source === 'local-demo' ? 'Choose another demo' : 'Re-inspect network';
+      renderDrift();
       resultStatus.textContent = result.expectedMatched
         ? 'Integrity verified. Matches the supplied trusted digest.'
         : 'Integrity verified against the embedded digest. Supply a trusted digest to detect a replaced report.';
@@ -427,6 +490,27 @@ if (typeof document !== 'undefined') {
       $('passport-file').disabled = false;
       $('passport-expected').disabled = false;
     }
+  });
+  $('drift-clear').addEventListener('click', () => {
+    baselinePassport = null;
+    renderDrift();
+    $('passport-evidence').hidden = true;
+    $('passport-verify-form').reset();
+    $('passport-verify-status').textContent = 'Baseline cleared. Select another passport to compare.';
+    delete $('passport-verify-status').dataset.state;
+  });
+  $('drift-rescan').addEventListener('click', () => {
+    if (!baselinePassport || $('run').disabled) return;
+    const report = baselinePassport.report;
+    if (report.source === 'local-demo') {
+      document.querySelector('.preset-row').scrollIntoView({ block: 'center' });
+      document.querySelector('[data-preset]').focus({ preventScroll: true });
+      return;
+    }
+    $('peer-url').value = report.peerUrl;
+    $('audit-form').scrollIntoView({ block: 'center' });
+    $('peer-url').focus({ preventScroll: true });
+    $('audit-form').requestSubmit();
   });
   import('./runtime/index.js')
     .then(({ boot }) => boot('#agent-app', { originUrl: new URL('./', import.meta.url).href, sandboxWorkerUrl: new URL('./runtime/sandbox-worker.js', import.meta.url).href }))
