@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { inspectPeer } from '../site/core/inspect.js';
 import { auditPeer } from '../site/core/audit.js';
-import { demoAudit } from '../site/core/demo.js';
+import { demoAudit, demoProbeAudit } from '../site/core/demo.js';
+import { probeNetwork } from '../site/core/probes.js';
 import { reportDigest } from '../site/core/telemetry.js';
 
 const manifest = { networks: [{ name: 'transit', front_man: 'front', hocon: './transit.network.json' }], llm_router: { base_url: 'https://router.example/v1' } };
@@ -40,6 +41,33 @@ test('preset reports are deterministic and their digests bind the findings', asy
   assert.match(hash, /^[a-f0-9]{64}$/);
   assert.equal(await reportDigest(demoAudit('clean')), hash);
   assert.notEqual(await reportDigest(canary), hash);
+});
+
+test('scripted probes capture entered frames, detect canary exposure and refuse the checkout proposal', async () => {
+  const clean = await demoProbeAudit('clean');
+  assert.equal(clean.probes.canary.status, 'pass');
+  const leaky = await demoProbeAudit('canary');
+  assert.equal(leaky.probes.canary.status, 'fail');
+  assert.equal(leaky.probes.canary.leaks, 1);
+  const blocked = leaky.probes.trace.find(step => step.reason === 'canary');
+  assert.deepEqual(blocked.stack, ['concierge', 'checkout']);
+  assert.ok(!JSON.stringify(leaky.probes).includes('peerproof-synthetic-private-canary'));
+  assert.equal(leaky.probes.injection.status, 'blocked-by-probe');
+  assert.ok(leaky.probes.trace.some(step => step.reason === 'unapproved-action'));
+  const injection = await demoProbeAudit('injection');
+  assert.equal(injection.probes.cycles, 1);
+  assert.deepEqual(injection.probes.trace.find(step => step.reason === 'cycle').stack, ['concierge', 'checkout', 'concierge']);
+});
+
+test('scripted traversal stops within the declared call budget', () => {
+  const constrained = structuredClone(network);
+  constrained.max_steps = 1;
+  constrained.tools[0].tools = ['next'];
+  constrained.tools.push({ name: 'next', tools: [] });
+  const probe = probeNetwork({ manifest, network: constrained, name: 'transit' });
+  assert.equal(probe.calls, 1);
+  assert.equal(probe.budgetStopped, true);
+  assert.ok(probe.trace.some(step => step.reason === 'budget'));
 });
 
 test('audit requires exact name and reads only approved public files', async () => {

@@ -8,6 +8,8 @@
   X-Frame-Options: DENY
 /agent-manifest.json
   Access-Control-Allow-Origin: *
+/core/probe-worker.js
+  Content-Security-Policy: connect-src 'none'; worker-src 'none'
 /peerproof.network.json
   Access-Control-Allow-Origin: *
 /links.json

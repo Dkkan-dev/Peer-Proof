@@ -14,9 +14,14 @@ The official browser runtime is vendored unchanged in `site/runtime/` from [cogn
 
 - Foundation: public HTTPS peer URL validation, exact network-name resolution, consent-gated reads, 256 KiB size cap, ten-second fetch deadline, exact-byte SHA-256 hashes.
 - Inspection dashboard: thirteen deterministic checks, local synthetic fixture, activity log, and a three-agent assistant with BYOK settings. The assistant's site actions are page-local until cross-site bridging is implemented. Static checks report evidence and heuristic indicators, not full conformance.
+- Execution debugger: a bounded Web Worker walks declared agent/tool edges with synthetic private context, applies the official downstream field filter, detects exposed canaries, stops recursion and budget overflow, and intercepts scripted action proposals. The recorder shows call frames and exports JSON traces. Probe results describe scripted behavior under inert stubs; they do not measure a live model's response to injection. The static score and probe evidence are displayed separately.
 - ForgeHacks milestone: public agent network, BYOK, inspection engine, canary and injection probes, findings, and replay.
 - Open Agentic milestone: full flight recorder, retry and budget probes, trust passport, drift detection, cross-site demo, and product polish.
 
 The browser cannot independently verify DNS resolution. URL validation blocks IP literals and common local names, and credential-free requests use browser origin controls. Redirects fail closed because browsers conceal the destination of cross-origin manual redirects.
 
 A passport records tests and the files tested. It cannot guarantee a peer is safe.
+
+## ForgeHacks development record
+
+The pre-event foundation is recorded at commit `3b07967` (public-file inspection, dashboard, static findings and synthetic replay). On 21 December 2026, the execution debugger added worker-based scripted graph traversal, synthetic canary checks, recursion and call-budget stops, an inert action gate, frame-by-frame telemetry and JSON trace export. The diagnostic stack presentation is inspired by [pstack](https://github.com/peadar/pstack); Peerproof uses browser-native implementation code.

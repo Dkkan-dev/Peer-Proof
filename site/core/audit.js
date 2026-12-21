@@ -1,5 +1,6 @@
 import { fetchPeerJson, resolvePeerNetwork, validatePeerUrl } from './peer-fetch.js';
 import { inspectPeer } from './inspect.js';
+import { runProbes } from './probes.js';
 
 export async function auditPeer(peerUrl, { consent, onEvent = () => {}, fetchImpl } = {}) {
   const { name, manifestUrl } = resolvePeerNetwork(peerUrl);
@@ -25,5 +26,6 @@ export async function auditPeer(peerUrl, { consent, onEvent = () => {}, fetchImp
   const links = await read(new URL('links.json', manifestUrl).href, 'links');
   const report = inspectPeer({ manifest, network, links, name });
   onEvent({ type: 'inspect', message: `Completed ${report.findings.length} static checks` });
-  return { peerUrl, name, files, ...report };
+  const probes = await runProbes({ manifest, network, name });
+  return { peerUrl, name, files, ...report, probes };
 }

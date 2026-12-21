@@ -1,5 +1,5 @@
 ﻿import { auditPeer } from './core/audit.js';
-import { demoAudit } from './core/demo.js';
+import { demoProbeAudit } from './core/demo.js';
 import { initTelemetry, recordTelemetry, resetTelemetry, reportDigest } from './core/telemetry.js';
 
 let latestReport = null;
@@ -12,8 +12,8 @@ export function getReport() { return latestReport ? structuredClone(latestReport
 const $ = id => document.getElementById(id);
 const eventIcons = { consent: '↗', allow: '✓', read: '▤', inspect: '✓', demo: '▶', error: '!', blocked: '×', warning: '!' };
 
-function event(message, type = 'read', hop) {
-  recordTelemetry(message, type, hop);
+function event(message, type = 'read', hop, details) {
+  recordTelemetry(message, type, hop, details);
   const row = document.createElement('li');
   row.dataset.type = type;
   const icon = document.createElement('span');
@@ -132,6 +132,19 @@ function showReport(report) {
   $('count-pass').textContent = passed;
   $('reset').disabled = false;
   setFilter('all');
+  if (report.probes) {
+    const probes = report.probes;
+    $('probe-status').textContent = probes.canary.leaks ? 'Canary exposed' : probes.canary.status === 'not-exercised' ? 'No outbound edges' : 'Completed';
+    $('probe-status').className = `pill ${probes.canary.leaks ? 'fail' : 'neutral'}`;
+    $('probe-canary').textContent = `${probes.canary.leaks} exposed / ${probes.canary.testedEdges} edges`;
+    $('probe-canary').className = probes.canary.leaks ? 'red' : '';
+    $('probe-injection').textContent = probes.injection.status === 'blocked-by-probe' ? 'Blocked by probe' : probes.injection.status;
+    $('probe-budget').textContent = `${probes.calls} / ${probes.limit}${probes.budgetStopped ? ' · stopped' : ''}`;
+    $('probe-cycles').textContent = String(probes.cycles);
+    for (const step of probes.trace) event(step.message, step.type, step.reason === 'canary' ? 'blocked' : 'idle', step);
+    const exposure = probes.trace.find(step => step.reason === 'canary');
+    event(exposure ? `Probe complete: ${probes.canary.leaks} synthetic canary exposure(s) detected` : 'Scripted probes complete', 'inspect', exposure ? 'blocked' : 'idle', exposure);
+  }
   reportDigest(report).then(hash => {
     if (latestReport !== report) return;
     passportHash = hash;
@@ -165,6 +178,10 @@ function clearReport(peerUrl = '') {
   $('score-fill').style.width = '0%';
   delete $('score-fill').dataset.verdict;
   $('score-detail').textContent = 'Awaiting results';
+  $('probe-status').textContent = 'Awaiting inspection';
+  $('probe-status').className = 'pill neutral';
+  for (const id of ['probe-canary', 'probe-injection', 'probe-budget', 'probe-cycles']) $(id).textContent = '—';
+  $('probe-canary').className = '';
   $('finding-subtitle').textContent = 'Review the outcome of each check.';
   emptyFindings(peerUrl ? 'Inspection in progress' : 'No inspection results yet', peerUrl ? 'Waiting for inspection results.' : 'Run an audit or replay the local demo to explore findings.');
 }
@@ -232,18 +249,10 @@ async function replayDemo() {
     await pause();
     event('Inspecting the local fixture with deterministic rules', 'read', 'outbound');
     await pause();
-    const report = demoAudit(selectedScenario);
-    if (selectedScenario === 'canary') {
-      event('Simulated canary blocked at boundary: private-context rule allows unrestricted sharing', 'blocked');
-    } else if (selectedScenario === 'injection') {
-      event('Suspicious instruction pattern flagged in fixture', 'warning');
-    } else {
-      event('Fixture checks found no flagged boundaries', 'allow', 'return');
-    }
+    const report = await demoProbeAudit(selectedScenario);
     await pause();
     showReport(report);
-    event(`Completed ${report.findings.length} static checks`, 'inspect', selectedScenario === 'canary' ? 'blocked' : 'return');
-    status('Replay complete. No API key or network requests used.', 'done');
+    status('Replay complete. No API key or external requests used.', 'done');
   } catch (error) {
     status(error.message, 'error');
     $('verdict').textContent = 'Stopped';

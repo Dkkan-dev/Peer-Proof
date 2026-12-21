@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const labels = { demo: 'Fixture', consent: 'Consent', allow: 'Approved', read: 'Read', inspect: 'Report', blocked: 'Blocked', warning: 'Flagged', error: 'Stopped' };
+const labels = { demo: 'Fixture', consent: 'Consent', allow: 'Approved', read: 'Read', inspect: 'Report', blocked: 'Blocked', warning: 'Flagged', error: 'Stopped', call: 'Enter', return: 'Return', stub: 'Stub', injection: 'Injection' };
 let steps = [];
 let selectedStep = -1;
 let playback = null;
@@ -19,8 +19,20 @@ function renderStep(index) {
   $('trace-counter').textContent = `Step ${selectedStep + 1}/${steps.length}`;
   $('trace-scrubber').value = selectedStep;
   $('trace-caption').textContent = step.message;
+  const stack = $('call-stack');
+  stack.replaceChildren();
+  for (const [depth, frame] of (step.stack ?? []).entries()) {
+    const row = document.createElement('li');
+    row.textContent = `${String(depth).padStart(2, '0')}  ${frame}`;
+    stack.append(row);
+  }
+  if (!stack.children.length) {
+    const row = document.createElement('li');
+    row.textContent = 'No agent frame selected.';
+    stack.append(row);
+  }
   $('map-stage').dataset.hop = step.hop;
-  $('gate-state').textContent = step.type === 'warning' ? 'Flagged' : step.hop.startsWith('blocked') ? 'Blocked' : step.type === 'error' ? 'Stopped' : step.type === 'consent' ? (mode === 'demo' ? 'Simulated gate' : 'Awaiting consent') : step.hop === 'idle' ? 'Standby' : mode === 'demo' ? 'Simulated' : 'Approved';
+  $('gate-state').textContent = step.type === 'warning' ? 'Flagged' : step.hop.startsWith('blocked') || step.type === 'blocked' ? 'Blocked' : step.type === 'error' ? 'Stopped' : step.type === 'consent' ? (mode === 'demo' ? 'Simulated gate' : 'Awaiting consent') : step.hop === 'idle' ? 'Standby' : mode === 'demo' ? 'Simulated' : 'Approved';
   for (const button of $('trace-steps').children) {
     const active = Number(button.dataset.step) === selectedStep;
     button.classList.toggle('active', active);
@@ -33,22 +45,25 @@ export function resetTelemetry(nextMode = 'idle') {
   mode = nextMode;
   steps = [];
   selectedStep = -1;
-  $('recorder-mode').textContent = mode === 'demo' ? 'Local fixture · simulated telemetry' : mode === 'live' ? 'Live public-file inspection' : 'Awaiting inspection';
+  $('recorder-mode').textContent = mode === 'demo' ? 'Local fixture · scripted probe trace' : mode === 'live' ? 'Public-file inspection · scripted probes' : 'Awaiting inspection';
   $('trace-counter').textContent = 'Step 0/0';
   $('trace-scrubber').max = '0';
   $('trace-scrubber').value = '0';
   $('trace-scrubber').disabled = true;
   $('trace-play').disabled = true;
+  $('export-trace').disabled = true;
+  $('call-stack').replaceChildren();
+  const empty = document.createElement('li'); empty.textContent = 'No agent frame selected.'; $('call-stack').append(empty);
   $('trace-steps').replaceChildren();
   $('trace-caption').textContent = 'Run an inspection or replay a local fixture.';
   $('map-stage').dataset.hop = 'idle';
   $('gate-state').textContent = 'Standby';
 }
 
-export function recordTelemetry(message, type, hop) {
+export function recordTelemetry(message, type, hop, details = {}) {
   stopPlayback();
-  const direction = hop ?? ({ allow: 'outbound', read: 'return', inspect: 'return', blocked: 'blocked', warning: 'blocked', error: 'idle' })[type] ?? 'idle';
-  steps.push({ message, type, hop: direction });
+  const direction = hop ?? ({ allow: 'outbound', read: 'return', inspect: 'return', blocked: 'blocked', warning: 'blocked', error: 'idle', call: 'outbound', return: 'return' })[type] ?? 'idle';
+  steps.push({ sequence: steps.length + 1, message, type, hop: direction, stack: details.stack ?? [], ...(details.reason ? { reason: details.reason } : {}) });
   const index = steps.length - 1;
   const button = document.createElement('button');
   button.type = 'button';
@@ -60,6 +75,7 @@ export function recordTelemetry(message, type, hop) {
   $('trace-scrubber').max = String(index);
   $('trace-scrubber').disabled = index === 0;
   $('trace-play').disabled = index === 0;
+  $('export-trace').disabled = false;
   renderStep(index);
 }
 
@@ -75,6 +91,15 @@ export function initTelemetry() {
       if (selectedStep >= steps.length - 1) { stopPlayback(); return; }
       renderStep(selectedStep + 1);
     }, 650);
+  });
+  $('export-trace').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ version: 1, mode, events: steps }, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'peerproof-execution-trace.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 }
 

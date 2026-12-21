@@ -176,6 +176,14 @@ form label,.passport label { display: block; font-size: 11px; color: var(--muted
 .step-pill.active { border-color: #38bdf8; color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 8px #38bdf81b; }
 .step-pill:hover { color: var(--accent); }
 #trace-caption { font-size: 11px; color: var(--muted); margin-top: 8px; overflow-wrap: anywhere; }
+.stack-heading { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; color: var(--muted); font: 11px var(--mono); }
+.call-stack { padding: 10px; margin: 4px 0 0; list-style: none; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--accent); font: 11px/1.7 var(--mono); max-height: 150px; overflow: auto; overflow-wrap: anywhere; }
+.probe-panel { margin-top: 14px; }
+.probe-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+.probe-metrics>div { background: var(--well); border: 1px solid var(--line); padding: 11px; border-radius: 6px; }
+.probe-metrics span,.probe-metrics strong { display: block; overflow-wrap: anywhere; }
+.probe-metrics span { color: var(--muted); font-size: 11px; }
+.probe-metrics strong { margin-top: 6px; font: 12px var(--mono); }
 .verdict-panel { display: flex; flex-direction: column; }
 .score-ring { display: flex; align-items: baseline; gap: 6px; margin: 20px 0 0; font-variant-numeric: tabular-nums; }
 .score-ring strong { font-size: clamp(47px,5vw,68px); font-weight: 650; line-height: 1; letter-spacing: -3px; }
@@ -273,6 +281,7 @@ dialog code { display: block; background: var(--well); padding: 11px; border: 1p
   main { padding: 17px; }
 }
 @media(max-width: 640px) {
+  .probe-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .top-actions>.live-dot,.top-actions>span:not(.live-dot) { display: none; }
   .workspace-heading { align-items: stretch; flex-direction: column; gap: 12px; }
   .workspace-heading p { line-height: 1.5; }
