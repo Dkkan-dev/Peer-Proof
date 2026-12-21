@@ -129,6 +129,7 @@ form label,.passport label { display: block; font-size: 11px; color: var(--muted
 .recorder-header { padding: 15px 16px 12px; }
 .recorder-header p { margin: 3px 0 0; font-family: var(--mono); font-size: 10px; }
 .recorder-indicator { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-family: var(--mono); font-size: 10px; white-space: nowrap; }
+.recorder-actions { display: flex; align-items: center; gap: 10px; }
 .recorder-indicator i { background: var(--accent); box-shadow: 0 0 8px #38bdf860; }
 .recorder:has(.map-stage[data-hop^="blocked"]) .recorder-indicator { color: var(--red); }
 .recorder:has(.map-stage[data-hop^="blocked"]) .recorder-indicator i { background: var(--red); box-shadow: 0 0 8px #f43f5e80; }
@@ -246,6 +247,22 @@ form label,.passport label { display: block; font-size: 11px; color: var(--muted
 .trace-copy time { display: block; color: var(--muted); font: 10px var(--mono); margin-top: 4px; }
 .muted { color: var(--muted); }
 .assistant { margin-top: 14px; }
+.assistant-trace { margin-top: 14px; }
+.runtime-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; align-items: center; gap: 10px; margin-top: 14px; }
+.runtime-metrics>div { padding: 11px; background: var(--well); border: 1px solid var(--line); border-radius: 6px; }
+.runtime-metrics span,.runtime-metrics strong { display: block; }
+.runtime-metrics span { color: var(--muted); font-size: 11px; }
+.runtime-metrics strong { margin-top: 6px; font: 19px var(--mono); color: var(--accent); }
+.runtime-trace-grid { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 14px; margin-top: 10px; }
+.runtime-events { border: 1px solid var(--line); border-radius: 6px; background: var(--well); max-height: 340px; overflow: auto; min-height: 95px; padding: 5px; }
+.runtime-events>p { padding: 9px; }
+.runtime-event { display: flex; align-items: center; gap: 9px; text-align: left; width: 100%; padding: 9px 7px; background: transparent; border: 1px solid transparent; color: var(--ink); border-radius: 5px; }
+.runtime-event code { color: var(--muted); font: 10px var(--mono); }
+.runtime-event span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+.runtime-event small { color: var(--muted); font: 10px var(--mono); white-space: nowrap; }
+.runtime-event:hover,.runtime-event[aria-pressed="true"] { border-color: var(--line); background: var(--accent-soft); }
+.runtime-event[aria-pressed="true"] span { color: var(--accent); }
+.runtime-stack .call-stack { max-height: 290px; }
 .assistant-note { margin-top: 11px!important; }
 #assistant-status { margin: 6px 0 13px; }
 .assistant-panels { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 12px; }
@@ -281,6 +298,10 @@ dialog code { display: block; background: var(--well); padding: 11px; border: 1p
   main { padding: 17px; }
 }
 @media(max-width: 640px) {
+  .runtime-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .runtime-trace-grid { grid-template-columns: minmax(0,1fr); }
+  .recorder-actions { flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+  .recorder-actions .text-button { padding: 4px; font-size: 10px; }
   .probe-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .top-actions>.live-dot,.top-actions>span:not(.live-dot) { display: none; }
   .workspace-heading { align-items: stretch; flex-direction: column; gap: 12px; }

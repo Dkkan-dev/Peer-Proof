@@ -1,6 +1,7 @@
 ﻿import { auditPeer } from './core/audit.js';
 import { demoProbeAudit } from './core/demo.js';
 import { initTelemetry, recordTelemetry, resetTelemetry, reportDigest } from './core/telemetry.js';
+import { mountRuntimeTrace } from './core/runtime-trace.js';
 
 let latestReport = null;
 let selectedFilter = 'all';
@@ -323,7 +324,11 @@ if (typeof document !== 'undefined') {
   });
   import('./runtime/index.js')
     .then(({ boot }) => boot('#agent-app', { originUrl: new URL('./', import.meta.url).href, sandboxWorkerUrl: new URL('./runtime/sandbox-worker.js', import.meta.url).href }))
-    .then(() => { $('assistant-status').textContent = 'Ready. Add your key in AI model settings to chat.'; })
+    .then(({ engine, trace }) => {
+      const knownNames = engine.top.network.config.tools.map(tool => tool.name);
+      mountRuntimeTrace(trace, knownNames);
+      $('assistant-status').textContent = 'Ready. Add your key in AI model settings to chat.';
+    })
     .catch(error => {
       $('assistant-status').textContent = 'Assistant unavailable. You can still run inspections.';
       console.error(error);

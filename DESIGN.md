@@ -14,6 +14,7 @@ A dark security telemetry cockpit with obsidian surfaces, precise cyan telemetry
 ## Interaction thesis
 
 - Replay reveals fixture activity in sequence, with the map pulse and scrubber matching each event and a final code-computed report.
+- The assistant trace shows runtime events and selected parent frames, with explicit model-call counts, status, and timing. It preserves a separate evidence stream from the scripted probes.
 - Sticky navigation and focused section links keep the audit context available as the user moves through evidence.
 - Subtle hover, focus, expansion, and score transitions clarify actionable controls. Respect reduced-motion preferences.
 

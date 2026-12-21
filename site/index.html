@@ -36,7 +36,7 @@
         <header class="results-header"><div><h2 id="results-title">Audit overview</h2><p id="report-peer">No audit selected</p></div><div class="result-actions"><span id="replay-badge" class="replay-badge" hidden>Demo fixture</span><button id="reset" class="icon-button" type="button" title="Clear audit" aria-label="Clear audit" disabled>↺</button></div></header>
         <div class="cockpit-grid">
           <section class="panel recorder" aria-labelledby="recorder-title">
-            <header class="section-top recorder-header"><div><h2 id="recorder-title">Flight Recorder</h2><p id="recorder-mode">Awaiting inspection</p></div><span class="recorder-indicator"><i></i><span id="gate-state">Standby</span></span></header>
+            <header class="section-top recorder-header"><div><h2 id="recorder-title">Flight Recorder</h2><p id="recorder-mode">Awaiting inspection</p></div><div class="recorder-actions"><a class="text-button" href="#assistant-trace">Assistant trace ↗</a><span class="recorder-indicator"><i></i><span id="gate-state">Standby</span></span></div></header>
             <div class="map-stage" id="map-stage" data-hop="idle">
               <svg id="flight-map" viewBox="0 0 760 342" role="img" aria-labelledby="map-title map-description">
                 <title id="map-title">Peerproof trust boundary</title><desc id="map-description">Host and target security zones separated by a consent gate. Paths highlight the selected inspection event.</desc>
@@ -69,6 +69,12 @@
         </div>
       </section>
       <section class="panel assistant" id="assistant"><div class="section-top"><div><h2>Agent assistant</h2><p>Ask about findings using your chosen model provider.</p></div><span class="safe-label">Bring your own key</span></div><p class="assistant-note">Your chat and tool results go to your selected provider.</p><p id="assistant-status" role="status">Connecting assistant…</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+      <section class="panel assistant-trace" id="assistant-trace" aria-labelledby="runtime-trace-title">
+        <div class="section-top"><div><h2 id="runtime-trace-title">Assistant execution trace</h2><p>Latest assistant turn · runtime span metadata only</p></div><span id="runtime-trace-status" class="pill neutral" role="status">Awaiting turn</span></div>
+        <div class="runtime-metrics"><div><span>Agent activations</span><strong id="runtime-agent-count">0</strong></div><div><span>Model requests</span><strong id="runtime-model-count">0</strong></div><div><span>Recorded events</span><strong id="runtime-event-count">0</strong></div><button id="runtime-export" class="secondary" type="button" disabled>Export JSON trace ↓</button></div>
+        <div class="runtime-trace-grid"><div><div class="stack-heading"><span>Runtime events</span></div><div id="runtime-events" class="runtime-events"><p>Send a message to the agent assistant to record execution.</p></div></div><div class="runtime-stack"><div class="stack-heading"><span>Selected call stack</span></div><ol id="runtime-trace-stack" class="call-stack"><li>No runtime frame selected.</li></ol><p id="runtime-trace-caption">Select an event to inspect its parent frames.</p></div></div>
+        <p class="assistant-note">Export includes span names, timing and status. Prompt content, tool arguments and credentials are excluded.</p>
+      </section>
       <footer>Peerproof · Static inspection results are evidence, not a guarantee of safety.</footer>
     </main>
   </div>
