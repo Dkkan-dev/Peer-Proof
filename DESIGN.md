@@ -6,7 +6,7 @@ A focused dark audit workspace where a guided replay and its diagnostic map expl
 
 ## Content plan
 
-1. **Workspace:** Peerproof navigation, audit title, exact network URL, Run inspection, and Replay Demo (No Key). The first viewport opens directly on the workflow.
+1. **Workspace** opens with a question about privacy and a consent gate illustration. Cyan traffic passes through and private data stops. Keep Replay Demo (No Key) and the exact network URL input within reach. The illustration is a fixed example, separate from recorded evidence.
 2. **Flight recorder:** A recessed SVG map of host and target zones, consent barrier, animated event paths, and a scrubber. Present live events as observed and local replay events as simulated.
 3. **Evidence:** A tabular verdict score, copyable SHA-256 report passport digest, filterable severity-coded findings, and chronological activity log. Findings expand to show the issue and exact remediation text.
 4. **Agent assistant:** Optional BYOK chat below the audit workspace, with clear provider disclosure and settings access.

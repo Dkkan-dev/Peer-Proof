@@ -362,3 +362,67 @@ dialog code { display: block; background: var(--well); padding: 11px; border: 1p
   .finding .result { font-size: 9px; }
 }
 @media(prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms!important; transition-duration: .01ms!important; scroll-behavior: auto!important; } }
+
+/* The opening illustration shares the recorder's gate and traffic colors. */
+.app-shell { overflow-x: clip; }
+main { padding-top: 0; background: none; }
+.workspace-heading {
+  position: relative;
+  isolation: isolate;
+  margin: 0 min(-24px, calc(640px - 50vw));
+  padding: 0 max(24px, calc(50vw - 640px));
+  overflow: clip;
+  background: radial-gradient(ellipse 38% 75% at 72% 47%, #0c8aff20, transparent);
+  border-bottom: 1px solid var(--line);
+}
+.opening-copy { padding: clamp(36px, 5vh, 68px) 0; width: 43%; }
+.workspace-heading h1 {
+  font-size: clamp(45px, 5.5vw, 82px);
+  font-weight: 620;
+  line-height: .99;
+  letter-spacing: -.063em;
+  margin: 0;
+}
+.workspace-heading h1 span { color: var(--accent); }
+.workspace-heading p { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.55; max-width: 43ch; margin: 20px 0 24px; }
+.demo-button { font-size: 14px; min-height: 46px; padding-inline: 20px; border-radius: 10px; }
+.gate-scene {
+  position: absolute;
+  left: calc(50% - min(9vw, 115px));
+  width: min(63%, 810px);
+  height: 98%;
+  max-height: 32vw;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 19%, black 89%, transparent);
+}
+.scene-labels { font: 17px var(--mono); fill: var(--muted); }
+.scene-labels text:first-child { letter-spacing: 2px; font-size: 13px; }
+.intake { padding-top: 22px; }
+.intake .section-top h2 { font-size: 18px; }
+#peer-url { font-size: 14px; padding-block: 15px; }
+.preset-row { gap: 9px; }
+.preset { font-size: 12px; min-height: 34px; }
+.preset-row>span, .intake .safe-label { font-size: 12px; }
+@keyframes transmit { to { stroke-dashoffset: -102; } }
+@keyframes opening { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .packet { animation: transmit 2.45s linear 2; }
+  .opening-copy > * { animation: opening .55s ease-out backwards; }
+  .opening-copy p { animation-delay: .08s; }
+  .opening-copy button { animation-delay: .16s; }
+}
+@media (max-width: 950px) {
+  .workspace-heading { margin-inline: -21px; padding-inline: 21px; }
+}
+@media (max-width: 700px) {
+  .workspace-heading { margin-inline: -15px; padding-inline: 15px; gap: 0; }
+  .opening-copy { width: 100%; padding: 26px 0 0; text-align: center; }
+  .workspace-heading h1 { font-size: clamp(42px, 12vw, 58px); }
+  .workspace-heading p { margin: 14px auto 18px; font-size: 14px; max-width: 39ch; }
+  .gate-scene { position: static; width: min(125%, 540px); height: auto; max-height: none; align-self: center; margin: 6px 0; }
+  .scene-labels { font-size: 21px; }
+  .scene-labels text:first-child { font-size: 17px; }
+  .preset-row { gap: 5px; }
+  .preset-row>span { width: 100%; }
+  .preset { font-size: 11px; padding-inline: 7px; min-height: 40px; }
+}
