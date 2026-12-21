@@ -6,7 +6,7 @@ let playback = null;
 let mode = 'idle';
 
 function stopPlayback() {
-  clearInterval(playback);
+  clearTimeout(playback);
   playback = null;
   $('trace-play').textContent = '▶';
   $('trace-play').setAttribute('aria-label', 'Play recorded events');
@@ -117,6 +117,7 @@ export function recordTelemetry(message, type, hop, details = {}) {
   button.type = 'button';
   button.className = 'step-pill';
   button.dataset.step = index;
+  button.dataset.type = type;
   button.textContent = `${index + 1} ${labels[type] ?? 'Event'}`;
   button.addEventListener('click', () => { stopPlayback(); renderStep(index); });
   $('trace-steps').append(button);
@@ -135,14 +136,19 @@ export function playRecordedTrace(fromStart = false) {
   $('trace-play').textContent = 'Ⅱ';
   $('trace-play').setAttribute('aria-label', 'Pause recorded events');
   $('playback-status').textContent = 'Playing';
-  playback = setInterval(() => {
+  function advance() {
     if (selectedStep >= steps.length - 1) {
       stopPlayback();
       $('playback-status').textContent = 'Complete';
       return;
     }
     renderStep(selectedStep + 1);
-  }, 950);
+    scheduleNext();
+  }
+  function scheduleNext() {
+    playback = setTimeout(advance, steps[selectedStep].type === 'blocked' ? 2800 : 950);
+  }
+  scheduleNext();
 }
 
 export function initTelemetry() {

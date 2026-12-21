@@ -70,6 +70,7 @@
                 <use class="map-rings" href="#gate-rings" transform="translate(380 174) scale(.46 .68) translate(-404 -200)"/>
                 <path class="inner-link" d="M174 150V200 M586 150V200"/><path class="base-hop" d="M266 121H494 M266 229H494"/>
                 <path class="signal signal-local" d="M174 150V200"/>
+                <path class="signal signal-local-blocked" d="M174 150V176"/>
                 <path class="signal signal-normal" d="M266 121H494"/><path class="signal signal-return" d="M494 229H266"/><path class="signal signal-blocked" d="M494 229H380"/><path class="signal signal-denied" d="M266 121H380"/>
                 <line class="gate-line" x1="380" y1="42" x2="380" y2="302"/>
                 <g class="map-node host-top"><rect x="82" y="92" width="184" height="58" rx="8"/><rect class="node-icon" x="94" y="104" width="30" height="30" rx="6"/><path class="node-symbol" d="M103 113h12v12h-12z M107 109v4 M111 109v4 M107 125v4 M111 125v4"/><text x="136" y="117">Inspector</text><text class="node-sub" x="136" y="134">STATIC CHECKS</text></g>
@@ -78,6 +79,10 @@
                 <g class="map-node peer-bottom"><rect x="494" y="200" width="184" height="58" rx="8"/><rect class="node-icon" x="506" y="212" width="30" height="30" rx="6"/><path class="node-symbol" d="m515 220-4 7 4 7 M525 220l4 7-4 7"/><text x="548" y="225">Agent data</text><text class="node-sub" x="548" y="242">UNTRUSTED INPUT</text></g>
                 <g class="gate-badge" transform="translate(380 174)"><rect x="-20" y="-20" width="40" height="40" rx="9"/><path d="M-6-2v-5a6 6 0 0 1 12 0v5 M-9-2h18v14h-18z M0 3v4"/></g>
                 <g class="block-badge" transform="translate(380 229)"><path d="M0-17 15-10v12L0 15-15 2v-12z"/><path d="m-5-5 10 10 M5-5-5 5"/></g>
+                <g class="local-block-marker" transform="translate(174 176)">
+                  <circle r="12"/><path d="M-4-4 4 4 M4-4-4 4"/>
+                  <text x="20" y="4">BLOCKED</text>
+                </g>
                 <text class="gate-label" x="380" y="324" text-anchor="middle">CONSENT GATE</text>
               </svg>
               <div class="map-overlay"><span class="map-scroll-hint">Swipe to pan map</span><span><i class="map-key normal"></i>Allowed traffic</span><span><i class="map-key blocked"></i>Blocked / flagged</span></div>

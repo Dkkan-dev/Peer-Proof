@@ -560,3 +560,16 @@ footer a { float: right; color: var(--accent); margin-left: 16px; }
   .finding summary { transition: padding-left .2s ease; }
   .finding summary:hover { padding-left: 7px; }
 }
+
+/* Keep probe stops visible in the local browser, where the worker runs. */
+.signal-local-blocked { stroke: #f43f5e; stroke-width: 5; stroke-dasharray: 6 4; }
+.local-block-marker { opacity: 0; }
+.local-block-marker circle { fill: #381321; stroke: #fb7185; stroke-width: 2; }
+.local-block-marker path { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.local-block-marker text { fill: #fb7185; font: 700 12px var(--mono); }
+.map-stage[data-hop="blocked-local"] .signal-local-blocked,
+.map-stage[data-hop="blocked-local"] .local-block-marker { opacity: 1; }
+.map-stage[data-hop="blocked-local"] :is(.host-top,.host-bottom)>rect:first-child { stroke: #f43f5e; }
+.map-stage[data-hop="blocked-local"] .map-rings { filter: none; }
+.step-pill[data-type="blocked"] { border-color: #f43f5e88; color: var(--red); }
+.step-pill[data-type="blocked"].active { background: var(--red-soft); border-color: var(--red); box-shadow: 0 0 14px #f43f5e33; }

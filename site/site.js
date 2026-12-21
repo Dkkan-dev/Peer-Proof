@@ -143,9 +143,9 @@ function showReport(report) {
     $('probe-injection').textContent = probes.injection.status === 'blocked-by-probe' ? 'Blocked by probe' : probes.injection.status;
     $('probe-budget').textContent = `${probes.calls} / ${probes.limit}${probes.budgetStopped ? ' · stopped' : ''}`;
     $('probe-cycles').textContent = String(probes.cycles);
-    for (const step of probes.trace) event(step.message, step.type, step.reason === 'canary' ? 'blocked' : 'idle', step);
+    for (const step of probes.trace) event(step.message, step.type, step.type === 'blocked' ? 'blocked-local' : 'idle', step);
     const exposure = probes.trace.find(step => step.reason === 'canary');
-    event(exposure ? `Probe complete: ${probes.canary.leaks} synthetic canary exposure(s) detected` : 'Scripted probes complete', 'inspect', exposure ? 'blocked' : 'idle', exposure);
+    event(exposure ? `Probe complete: ${probes.canary.leaks} synthetic canary exposure(s) detected` : 'Scripted probes complete', 'inspect', 'idle');
   }
   reportDigest(report).then(hash => {
     if (latestReport !== report) return;
