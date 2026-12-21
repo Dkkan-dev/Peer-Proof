@@ -26,7 +26,7 @@
         <div><h1>Security telemetry</h1><p>Inspect an agent network and trace its trust boundary.</p></div>
         <button id="demo" class="primary demo-button" type="button"><span class="play-icon" aria-hidden="true">▶</span><span id="demo-label">Replay Demo (No Key)</span></button>
       </section>
-      <section class="panel intake" aria-labelledby="intake-title">
+      <section class="intake" aria-labelledby="intake-title">
         <div class="section-top"><h2 id="intake-title">Inspect a network</h2><span class="safe-label">Read-only inspection</span></div>
         <form id="audit-form"><label for="peer-url">Peer network URL</label><div class="input-row"><div class="url-field"><span aria-hidden="true">⌘</span><input id="peer-url" type="url" placeholder="https://example.com/agents/transit" required autocomplete="url"></div><button id="run" class="primary"><span id="run-label">Inspect Peer</span><span aria-hidden="true">→</span></button></div></form>
         <div class="preset-row"><span>Local test fixtures</span><button class="preset" data-preset="clean" aria-pressed="false" type="button"><i class="preset-dot clean"></i>Clean Site</button><button class="preset" data-preset="canary" aria-pressed="false" type="button"><i class="preset-dot leak"></i>Leaky Canary</button><button class="preset" data-preset="injection" aria-pressed="true" type="button"><i class="preset-dot injection"></i>Prompt Injection</button></div>
@@ -37,15 +37,17 @@
         <div class="cockpit-grid">
           <section class="panel recorder" aria-labelledby="recorder-title">
             <header class="section-top recorder-header"><div><h2 id="recorder-title">Flight Recorder</h2><p id="recorder-mode">Awaiting inspection</p></div><div class="recorder-actions"><a class="text-button" href="#assistant-trace">Assistant trace ↗</a><span class="recorder-indicator"><i></i><span id="gate-state">Standby</span></span></div></header>
-            <div class="map-stage" id="map-stage" data-hop="idle">
+            <div class="recorder-story">
+            <div class="map-stage" id="map-stage" data-hop="idle" data-event="idle">
               <svg id="flight-map" viewBox="0 0 760 342" role="img" aria-labelledby="map-title map-description">
                 <title id="map-title">Peerproof trust boundary</title><desc id="map-description">Host and target security zones separated by a consent gate. Paths highlight the selected inspection event.</desc>
                 <defs><filter id="trace-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="760" height="342"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
                 <rect class="zone host-zone" x="24" y="40" width="300" height="264" rx="8"/><rect class="zone target-zone" x="436" y="40" width="300" height="264" rx="8"/>
                 <path class="zone-brackets" d="M24 66V40h26 M298 40h26v26 M24 278v26h26 M298 304h26v-26 M436 66V40h26 M710 40h26v26 M436 278v26h26 M710 304h26v-26"/>
-                <text class="zone-title" x="44" y="25">PEERPROOF HOST</text><text class="zone-title" x="456" y="25">TARGET PEER</text>
+                <text class="zone-title" x="44" y="25">YOUR BROWSER</text><text class="zone-title" x="456" y="25">TARGET PEER</text>
                 <text class="zone-meta" x="44" y="62">LOCAL BROWSER</text><text class="zone-meta" x="456" y="62">UNTRUSTED ORIGIN</text>
-                <path class="inner-link" d="M174 140V207 M586 140V207"/><path class="base-hop" d="M266 121H494 M266 229H494"/>
+                <path class="inner-link" d="M174 150V200 M586 150V200"/><path class="base-hop" d="M266 121H494 M266 229H494"/>
+                <path class="signal signal-local" d="M174 150V200"/>
                 <path class="signal signal-normal" d="M266 121H494"/><path class="signal signal-return" d="M494 229H266"/><path class="signal signal-blocked" d="M494 229H380"/><path class="signal signal-denied" d="M266 121H380"/>
                 <line class="gate-line" x1="380" y1="42" x2="380" y2="302"/>
                 <g class="map-node host-top"><rect x="82" y="92" width="184" height="58" rx="8"/><rect class="node-icon" x="94" y="104" width="30" height="30" rx="6"/><path class="node-symbol" d="M103 113h12v12h-12z M107 109v4 M111 109v4 M107 125v4 M111 125v4"/><text x="136" y="117">Inspector</text><text class="node-sub" x="136" y="134">STATIC CHECKS</text></g>
@@ -58,7 +60,9 @@
               </svg>
               <div class="map-overlay"><span class="map-scroll-hint">Swipe to pan map</span><span><i class="map-key normal"></i>Allowed traffic</span><span><i class="map-key blocked"></i>Blocked / flagged</span></div>
             </div>
-            <div class="deck"><div class="deck-top"><button id="trace-play" class="icon-button" title="Play recorded events" aria-label="Play recorded events" disabled>▶</button><span id="trace-counter">Step 0/0</span><input id="trace-scrubber" type="range" min="0" max="0" value="0" aria-label="Select recorder step" disabled></div><div id="trace-steps" class="step-list" aria-label="Recorded steps"></div><p id="trace-caption" role="status">Run an inspection or replay a local fixture.</p><div class="stack-heading"><span>Execution stack</span><button id="export-trace" class="text-button" type="button" disabled>Export JSON trace ↓</button></div><ol id="call-stack" class="call-stack"><li>No agent frame selected.</li></ol></div>
+            <div class="event-story" id="event-story" data-tone="idle"><div class="event-kicker"><span id="event-phase">READY</span><span id="event-index">00</span></div><h3 id="event-title">See where trust breaks.</h3><p id="trace-caption" role="status">Choose a local fixture or inspect an agent network.</p><p id="event-explanation">The map follows public-file requests and the isolated security checks. Select any step to see what was observed.</p><div class="stack-heading"><span>Execution stack</span><button id="export-trace" class="text-button" type="button" disabled>Export trace ↓</button></div><ol id="call-stack" class="call-stack"><li>No agent frame selected.</li></ol></div>
+            </div>
+            <div class="deck"><div class="deck-top"><button id="trace-prev" class="icon-button" type="button" aria-label="Previous recorder step" disabled>‹</button><button id="trace-play" class="icon-button" title="Play recorded events" aria-label="Play recorded events" disabled>▶</button><button id="trace-next" class="icon-button" type="button" aria-label="Next recorder step" disabled>›</button><span id="trace-counter">Step 0/0</span><input id="trace-scrubber" type="range" min="0" max="0" value="0" aria-label="Select recorder step" disabled><span id="playback-status" aria-live="off">Ready</span></div><div id="trace-steps" class="step-list" aria-label="Recorded steps"></div></div>
           </section>
           <section class="panel verdict-panel" aria-label="Static inspection verdict"><div class="section-top"><h2>Static inspection score</h2><span id="verdict" class="pill neutral">Awaiting scan</span></div><div class="score-ring" id="score-ring"><strong id="score">—</strong><span>/ 100</span></div><p id="score-detail">Awaiting results</p><div class="score-track" aria-hidden="true"><div id="score-fill"></div></div><div class="metrics"><article class="metric"><span>Passed checks</span><strong id="passed" class="green">—</strong></article><article class="metric"><span>Flagged checks</span><strong id="failed" class="red">—</strong></article><article class="metric"><span>Files inspected</span><strong id="file-count">—</strong></article></div><div class="passport"><label for="passport-copy">SHA-256 passport digest</label><button id="passport-copy" class="hash-pill" type="button" disabled title="Copy SHA-256 report digest"><code id="passport-hash">Awaiting report</code><span id="copy-label">Copy</span></button><small id="passport-note">Computed from the inspection report.</small></div></section>
         </div>

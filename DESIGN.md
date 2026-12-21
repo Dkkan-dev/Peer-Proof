@@ -2,7 +2,7 @@
 
 ## Visual thesis
 
-A dark security telemetry cockpit with obsidian surfaces, precise cyan telemetry, tactile controls, and crisp diagnostic evidence.
+A focused dark audit workspace where a guided replay and its diagnostic map explain security events as they happen.
 
 ## Content plan
 
@@ -13,7 +13,7 @@ A dark security telemetry cockpit with obsidian surfaces, precise cyan telemetry
 
 ## Interaction thesis
 
-- Replay reveals fixture activity in sequence, with the map pulse and scrubber matching each event and a final code-computed report.
+- Replay scrolls the user to the recorder and plays back the captured events in order. The active event has a plain-language explanation, relevant call stack, and map highlight. Pause, previous, next, and scrub controls allow the user to explore at their own pace.
 - The assistant trace shows runtime events and selected parent frames, with explicit model-call counts, status, and timing. It preserves a separate evidence stream from the scripted probes.
 - Sticky navigation and focused section links keep the audit context available as the user moves through evidence.
 - Subtle hover, focus, expansion, and score transitions clarify actionable controls. Respect reduced-motion preferences.

@@ -1,6 +1,6 @@
 ﻿import { auditPeer } from './core/audit.js';
 import { demoProbeAudit } from './core/demo.js';
-import { initTelemetry, recordTelemetry, resetTelemetry, reportDigest } from './core/telemetry.js';
+import { initTelemetry, recordTelemetry, resetTelemetry, reportDigest, playRecordedTrace } from './core/telemetry.js';
 import { mountRuntimeTrace } from './core/runtime-trace.js';
 
 let latestReport = null;
@@ -242,6 +242,7 @@ async function replayDemo() {
   $('reset').disabled = true;
   $('replay-badge').hidden = false;
   status('Replaying local fixture. No key required.', 'running');
+  $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   const pause = () => new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260));
   try {
     event('Loaded local demo network (synthetic fixture)', 'demo');
@@ -254,6 +255,7 @@ async function replayDemo() {
     await pause();
     showReport(report);
     status('Replay complete. No API key or external requests used.', 'done');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) playRecordedTrace(true);
   } catch (error) {
     status(error.message, 'error');
     $('verdict').textContent = 'Stopped';
@@ -276,15 +278,40 @@ function setTheme(dark) {
   try { localStorage.setItem('peerproof-appearance', dark ? 'dark' : 'light'); } catch { /* storage unavailable */ }
 }
 
-if (typeof document !== 'undefined') {
-  initTelemetry();
-  try { setTheme(localStorage.getItem('peerproof-appearance') !== 'light'); } catch { setTheme(true); }
-  $('theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
-  for (const link of document.querySelectorAll('.nav-link')) {
-    link.addEventListener('click', () => {
-      for (const item of document.querySelectorAll('.nav-link')) item.classList.toggle('active', item === link);
+function initSectionNavigation() {
+  const links = [...document.querySelectorAll('.nav-link')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let pending = false;
+  function update() {
+    pending = false;
+    let activeIndex = 0;
+    const offset = document.querySelector('.sidebar').getBoundingClientRect().height + 55;
+    sections.forEach((section, index) => { if (section.getBoundingClientRect().top <= offset) activeIndex = index; });
+    links.forEach((link, index) => {
+      link.classList.toggle('active', index === activeIndex);
+      if (index === activeIndex) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   }
+  window.addEventListener('scroll', () => {
+    if (!pending) { pending = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.add('section-arrive'); observer.unobserve(entry.target);
+      }
+    }, { threshold: .1 });
+    for (const section of document.querySelectorAll('.probe-panel, .workspace, .assistant, .assistant-trace')) observer.observe(section);
+  }
+}
+
+if (typeof document !== 'undefined') {
+  initTelemetry();
+  initSectionNavigation();
+  try { setTheme(localStorage.getItem('peerproof-appearance') !== 'light'); } catch { setTheme(true); }
+  $('theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme !== 'dark'));
   for (const button of document.querySelectorAll('[data-filter]')) button.addEventListener('click', () => setFilter(button.dataset.filter));
   $('expand').addEventListener('click', () => {
     const details = [...document.querySelectorAll('.finding')];
@@ -303,7 +330,11 @@ if (typeof document !== 'undefined') {
     status('Consent is required before contacting any peer origin.');
     $('peer-url').focus();
   });
-  $('audit-form').addEventListener('submit', async event => { event.preventDefault(); await runAudit($('peer-url').value); });
+  $('audit-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    await runAudit($('peer-url').value);
+    $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+  });
   $('demo').addEventListener('click', replayDemo);
   for (const button of document.querySelectorAll('[data-preset]')) {
     button.addEventListener('click', () => {
