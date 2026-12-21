@@ -171,8 +171,4 @@ export function initTelemetry() {
   });
 }
 
-export async function reportDigest(report) {
-  const payload = JSON.stringify({ version: 1, report });
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
-  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-}
+export { reportDigest } from './passport.js';

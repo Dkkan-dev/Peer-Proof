@@ -1,13 +1,14 @@
 ﻿import { auditPeer } from './core/audit.js';
 import { demoProbeAudit } from './core/demo.js';
-import { initTelemetry, recordTelemetry, resetTelemetry, reportDigest, playRecordedTrace } from './core/telemetry.js';
+import { initTelemetry, recordTelemetry, resetTelemetry, playRecordedTrace } from './core/telemetry.js';
+import { createPassport, verifyPassport, MAX_PASSPORT_BYTES } from './core/passport.js';
 import { mountRuntimeTrace } from './core/runtime-trace.js';
 
 let latestReport = null;
 let selectedFilter = 'all';
 let allExpanded = false;
 let selectedScenario = 'injection';
-let passportHash = '';
+let currentPassport = null;
 export function getReport() { return latestReport ? structuredClone(latestReport) : null; }
 
 const $ = id => document.getElementById(id);
@@ -147,9 +148,11 @@ function showReport(report) {
     const exposure = probes.trace.find(step => step.reason === 'canary');
     event(exposure ? `Probe complete: ${probes.canary.leaks} synthetic canary exposure(s) detected` : 'Scripted probes complete', 'inspect', 'idle');
   }
-  reportDigest(report).then(hash => {
+  createPassport(report).then(passport => {
+    const hash = passport.sha256;
     if (latestReport !== report) return;
-    passportHash = hash;
+    currentPassport = passport;
+    $('passport-download').disabled = false;
     $('passport-hash').textContent = hash;
     $('passport-copy').title = `Copy SHA-256 digest: ${hash}`;
     $('passport-copy').disabled = false;
@@ -162,7 +165,8 @@ function showReport(report) {
 function clearReport(peerUrl = '') {
   $('results').classList.remove('has-report');
   latestReport = null;
-  passportHash = '';
+  currentPassport = null;
+  $('passport-download').disabled = true;
   $('passport-hash').textContent = 'Awaiting report';
   $('passport-copy').disabled = true;
   $('passport-copy').title = 'Copy SHA-256 report digest';
@@ -348,12 +352,80 @@ if (typeof document !== 'undefined') {
     });
   }
   $('passport-copy').addEventListener('click', async () => {
-    if (!passportHash) return;
+    if (!currentPassport) return;
+    const passportHash = currentPassport.sha256;
     try {
       await navigator.clipboard.writeText(passportHash);
       $('copy-label').textContent = 'Copied';
     } catch {
       $('passport-note').textContent = passportHash;
+    }
+  });
+  $('passport-download').addEventListener('click', () => {
+    if (!currentPassport) return;
+    const blob = new Blob([JSON.stringify(currentPassport, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'peerproof-passport.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  for (const id of ['passport-file', 'passport-expected']) {
+    $(id).addEventListener('input', () => {
+      $('passport-evidence').hidden = true;
+      $('passport-verify-status').textContent = 'Verify the selected passport to check its integrity.';
+      delete $('passport-verify-status').dataset.state;
+    });
+  }
+  $('passport-verify-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const file = $('passport-file').files[0];
+    const expected = $('passport-expected').value;
+    const resultStatus = $('passport-verify-status');
+    $('passport-evidence').hidden = true;
+    $('passport-verify').disabled = true;
+    $('passport-file').disabled = true;
+    $('passport-expected').disabled = true;
+    resultStatus.textContent = 'Checking digest...';
+    delete resultStatus.dataset.state;
+    try {
+      if (!file || file.size > MAX_PASSPORT_BYTES) throw new Error('Choose a passport under 4 MiB.');
+      const result = await verifyPassport(await file.text(), expected);
+      const { report } = result;
+      resultStatus.textContent = result.expectedMatched
+        ? 'Integrity verified. Matches the supplied trusted digest.'
+        : 'Integrity verified against the embedded digest. Supply a trusted digest to detect a replaced report.';
+      resultStatus.dataset.state = 'pass';
+      $('passport-verified-peer').textContent = report.peerUrl;
+      $('passport-verified-summary').textContent = [
+        report.source === 'local-demo' ? 'Local synthetic demo' : 'Public-file inspection',
+        'Recorded score ' + report.score + '/100',
+        report.verdict.toUpperCase(),
+        report.findings.length + ' checks',
+        report.files.length + ' files'
+      ].join(' \u00b7 ');
+      $('passport-verified-hash').textContent = result.sha256;
+      const files = $('passport-verified-files');
+      files.replaceChildren();
+      for (const file of report.files) {
+        const row = document.createElement('li');
+        row.textContent = file.role + ' - ' + file.url + ' - SHA-256 ' + file.sha256;
+        files.append(row);
+      }
+      if (!report.files.length) {
+        const row = document.createElement('li');
+        row.textContent = 'No remote file hashes recorded.';
+        files.append(row);
+      }
+      $('passport-evidence').hidden = false;
+    } catch (error) {
+      resultStatus.textContent = error.message;
+      resultStatus.dataset.state = 'fail';
+    } finally {
+      $('passport-verify').disabled = false;
+      $('passport-file').disabled = false;
+      $('passport-expected').disabled = false;
     }
   });
   import('./runtime/index.js')

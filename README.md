@@ -21,7 +21,11 @@ The official browser runtime is vendored unchanged in `site/runtime/` from [cogn
 
 The browser cannot independently verify DNS resolution. URL validation blocks IP literals and common local names, and credential-free requests use browser origin controls. Redirects fail closed because browsers conceal the destination of cross-origin manual redirects.
 
-A passport records tests and the files tested. It cannot guarantee a peer is safe.
+## Trust Passport
+
+Run a live inspection or a local demo and download the Trust Passport from the score area. The version 1 JSON contains the full inspection report, deterministic findings, scripted probe evidence, and hashes of audited public files. Demo passports identify the fixture and contain no remote file hashes.
+
+Use Verify a passport to check the JSON locally. SHA-256 is computed over the UTF-8 encoding of `JSON.stringify({ version: 1, report })`. The report digest matches the copyable digest in the audit. Preserve the report's JSON key order when exchanging the file. For independent verification, compare with a previously trusted digest. The embedded digest alone can detect accidental changes. A modified report with a recomputed digest requires comparison against an independently trusted digest to detect replacement. Passports are unsigned and record evidence at inspection time. They cannot guarantee current peer safety.
 
 ## ForgeHacks development record
 
