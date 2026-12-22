@@ -2,6 +2,14 @@
 
 A browser-based security testing tool for open agentic websites. Peerproof will inspect public network definitions, test agent behavior with deterministic sandbox probes, and record evidence tied to the SHA-256 hashes of audited files.
 
+## Public demo
+
+- Peerproof: https://peerproof-dkkan.pages.dev/
+- Cross-site partner lab: https://peerproof-partner-dkkan.pages.dev/
+- Partner network URL for a live inspection: `https://peerproof-partner-dkkan.pages.dev/reviewer`
+
+Both production sites passed the upstream Stage 1 conformance checker on 22 December 2026 with `--scripted-only`. An additional browser integration test used scripted model responses against the real public HTTPS origins and confirmed the consent-gated checklist call through the action bridge. Peerproof also inspected all three published partner files and produced a 100/100 static inspection score. Real model provider testing remains pending.
+
 ## Development
 
 Requires Node.js 22 or newer. Run `npm test` to verify the guarded fetch and inspection engine. No packages are required. From the parent workspace, start the official CORS-enabled development server with `node upstream-reference/skills/agentify-website/scripts/serve_site.mjs peerproof/site --port 8080`, then open `http://127.0.0.1:8080/`.
