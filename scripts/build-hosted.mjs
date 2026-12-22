@@ -44,6 +44,8 @@ export async function buildHosted(peerValue, partnerValue) {
   await mkdir(path.join(partner, 'core'));
   await cp(path.join(source, 'core', 'runtime-trace.js'), path.join(partner, 'core', 'runtime-trace.js'));
   await cp(path.join(source, 'styles.css'), path.join(partner, 'styles.css'));
+  await cp(path.join(source, 'core', 'quote.js'), path.join(partner, 'core', 'quote.js'));
+  await patch(path.join(partner, 'quote.js'), content => content.replaceAll('../core/', './core/'));
   const config = { peerOrigin, partnerOrigin, partnerPath: '/', local: false, callerOrigins: [partnerOrigin] };
   const configSource = await readFile(path.join(source, 'core', 'deployment.js'), 'utf8');
   const configModule = configSource.replace(/export const deployment = \{[\s\S]*?\n\};/, 'export const deployment = ' + JSON.stringify(config, null, 2) + ';');
@@ -55,7 +57,7 @@ export async function buildHosted(peerValue, partnerValue) {
   }
   await patch(path.join(partner, 'partner.js'), content => content.replaceAll('../runtime/', './runtime/').replaceAll('../core/', './core/'));
   await patch(path.join(partner, 'index.html'), content => content.replace('../styles.css', './styles.css'));
-  await writeFile(path.join(peer, '_headers'), headers('peerproof'));
+  await writeFile(path.join(peer, '_headers'), headers('peerproof', partnerOrigin));
   await writeFile(path.join(partner, '_headers'), headers('reviewer', peerOrigin));
   return { peer, partner, peerOrigin, partnerOrigin };
 }

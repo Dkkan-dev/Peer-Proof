@@ -1,6 +1,14 @@
 # Peerproof
 
-A browser-based security testing tool for open agentic websites. Peerproof will inspect public network definitions, test agent behavior with deterministic sandbox probes, and record evidence tied to the SHA-256 hashes of audited files.
+Peerproof finds the smallest set of private fields that preserves a task's result in a controlled experiment. It also inspects public agent networks, runs deterministic sandbox probes and records evidence tied to audited file hashes.
+
+## Try the minimum-data experiment
+
+Choose **Find minimum data**. The browser uses the reference runtime's downstream filter to test all 256 subsets of eight synthetic fields against three independent expected prices. Standard delivery needs postal code and parcel weight (2/8). Insured delivery adds declared value (3/8). Uncheck a required field to see the failure, then rerun the optimiser.
+
+**Save policy** exports a caller configuration fragment. Review other downstream tasks before using it. **Save evidence** includes synthetic inputs, prices in SGD cents, every trial and the optional partner result. These are separate from audit passports.
+
+With consent, the partner page runs the same deterministic courier code in a separate origin on both sets of synthetic examples. This checks cross-origin reproduction only. The experiment uses no model, commercial courier, personal records or arbitrary third-party workflows. Its minimum applies to the tested tariff and examples. Developers can reuse `site/core/minimum.js` and adapt the fixtures, expected prices and `site/core/quote.js` for other deterministic tasks.
 
 ## Public demo
 

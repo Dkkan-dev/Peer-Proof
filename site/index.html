@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090A0F">
-  <title>Peerproof — Agent security audits</title>
+  <title>Peerproof — Minimum data for agent tasks</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="site.js"></script>
   <script type="module" src="gate.js"></script>
+  <script type="module" src="minimum-ui.js"></script>
+  <link rel="stylesheet" href="minimum.css">
 </head>
 <body>
   <aside class="sidebar" aria-label="Main navigation">
-    <a class="brand" href="#audit"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9v11L16 29 4 20V9z"/><path d="m10 15 4 4 8-8"/></svg>peerproof<span>.</span></a>
+    <a class="brand" href="#minimum"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9v11L16 29 4 20V9z"/><path d="m10 15 4 4 8-8"/></svg>peerproof<span>.</span></a>
     <nav>
-      <a class="nav-link active" href="#audit"><span class="nav-icon" aria-hidden="true">◈</span> Audit workspace</a>
+      <a class="nav-link active" href="#minimum">Minimum data</a>
+      <a class="nav-link" href="#audit"><span class="nav-icon" aria-hidden="true">◈</span> Audit workspace</a>
       <a class="nav-link" href="#results"><span class="nav-icon" aria-hidden="true">▤</span> Flight recorder</a>
       <a class="nav-link" href="#findings-title"><span class="nav-icon" aria-hidden="true">≡</span> Findings</a>
       <a class="nav-link" href="#trust-passport">Passport</a>
@@ -24,11 +27,11 @@
   <div class="app-shell">
     <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> Security audit</span><div class="top-actions"><span class="live-dot"></span><span>Open Agentic Web</span><a href="#assistant" class="top-link">AI settings <span aria-hidden="true">↗</span></a></div></header>
     <main>
-      <section id="audit" class="workspace-heading">
+      <section id="minimum" class="workspace-heading">
         <div class="opening-copy">
-        <h1>What leaves<br>your <span>agent?</span></h1>
-        <p>Peerproof checks an agent network for privacy risks. Replay a simulated exchange to see what crosses the consent gate.</p>
-        <button id="demo" class="primary demo-button" type="button"><span class="play-icon" aria-hidden="true">▶</span><span id="demo-label">Replay Demo (No Key)</span></button>
+        <h1>How little can<br>you <span>share?</span></h1>
+        <p>Find the fewest fields an agent needs to get the same delivery quote. Test every combination locally with synthetic data.</p>
+        <button id="start-min" class="primary demo-button" type="button">Find minimum data &darr;</button>
         </div>
         <svg class="gate-scene" viewBox="0 0 780 400" role="img" aria-label="Illustration of a consent gate. An approved request passes through while private data stops at the boundary.">
           <defs>
@@ -48,8 +51,38 @@
           </g>
         </svg>
       </section>
-      <section class="intake" aria-labelledby="intake-title">
-        <div class="section-top"><h2 id="intake-title">Inspect a <span>network.</span></h2><span class="safe-label">Read-only inspection</span></div>
+      <section id="experiment" aria-labelledby="min-title">
+        <div class="min-head">
+          <h2 id="min-title">Delivery <span>quote.</span></h2>
+          <label>Service <select id="service"><option value="standard">Standard</option><option value="insured">Insured</option></select></label>
+        </div>
+        <div class="min-grid">
+          <div>
+            <p>Toggle fields to test a policy on three parcels.</p>
+            <div id="field-lines"></div>
+          </div>
+          <div class="min-result">
+            <strong id="field-total"></strong>
+            <p id="quote-output" role="status"></p>
+            <div class="price-pair"><span>All fields</span><output id="price-base"></output><span>Selected</span><output id="price-current"></output></div>
+            <button class="primary" id="optimise">Find minimum</button>
+            <button class="preset" id="restore">Share all</button>
+            <div id="proof" hidden>
+              <p id="min-proof"></p>
+              <pre id="min-policy"></pre>
+              <button class="preset" id="save-policy">Save policy</button>
+              <button class="preset" id="save-proof">Save evidence</button>
+              <div id="partner-check" hidden>
+                <p id="partner-scope"></p>
+                <button class="preset" id="verify-quotes">Allow &amp; verify with partner</button>
+                <p id="partner-result" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="audit" class="intake" aria-labelledby="intake-title">
+        <div class="section-top"><h2 id="intake-title">Inspect a <span>network.</span></h2><button id="demo" class="preset" type="button"><span class="play-icon" aria-hidden="true">▶</span><span id="demo-label">Replay Demo (No Key)</span></button></div>
         <form id="audit-form"><label class="sr-only" for="peer-url">Peer network URL</label><div class="input-row"><div class="url-field"><span aria-hidden="true">⌘</span><input id="peer-url" type="url" placeholder="https://example.com/agents/transit" required autocomplete="url"></div><button id="run" class="primary"><span id="run-label">Inspect Peer</span><span aria-hidden="true">→</span></button></div></form>
         <div class="preset-row"><span>Try a demo</span><button class="preset" data-preset="clean" aria-pressed="false" type="button"><i class="preset-dot clean"></i>Clean Site</button><button class="preset" data-preset="canary" aria-pressed="false" type="button"><i class="preset-dot leak"></i>Leaky Canary</button><button class="preset" data-preset="injection" aria-pressed="true" type="button"><i class="preset-dot injection"></i>Prompt Injection</button></div>
         <p id="status" class="status" role="status"><span class="status-dot"></span>Consent is required before contacting any peer origin.</p>
@@ -130,7 +163,7 @@
           </section>
         </div>
       </section>
-      <section class="panel assistant" id="assistant"><div class="section-top"><div><h2>Ask an <span>agent.</span></h2><p>Get help interpreting the findings or choosing a fix.</p><svg class="ribbon" aria-hidden="true" viewBox="0 0 640 120" preserveAspectRatio="none"></svg></div><span class="safe-label">Bring your own key</span></div><p class="assistant-note">Your chat and tool results go to your selected provider.</p><a id="partner-lab-link" class="text-button" href="#assistant" target="_blank" rel="noopener" hidden>Open cross-site partner lab &rarr;</a><p id="assistant-status" role="status">Connecting assistant…</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+      <section class="panel assistant" id="assistant"><div class="section-top"><div><h2>Ask an <span>agent.</span></h2><p>Ask which fields an insured quote needs, or explore your audit findings.</p><svg class="ribbon" aria-hidden="true" viewBox="0 0 640 120" preserveAspectRatio="none"></svg></div><span class="safe-label">Bring your own key</span></div><p class="assistant-note">Your chat and tool results go to your selected provider.</p><a id="partner-lab-link" class="text-button" href="#assistant" target="_blank" rel="noopener" hidden>Open cross-site partner lab &rarr;</a><p id="assistant-status" role="status">Connecting assistant…</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
       <section class="panel assistant-trace" id="assistant-trace" aria-labelledby="runtime-trace-title">
         <div class="section-top"><div><h2 id="runtime-trace-title">Assistant execution trace</h2><p>Latest assistant turn · runtime span metadata only</p></div><span id="runtime-trace-status" class="pill neutral" role="status">Awaiting turn</span></div>
         <div class="runtime-metrics"><div><span>Agent activations</span><strong id="runtime-agent-count">0</strong></div><div><span>Model requests</span><strong id="runtime-model-count">0</strong></div><div><span>Recorded events</span><strong id="runtime-event-count">0</strong></div><button id="runtime-export" class="secondary" type="button" disabled>Export JSON trace ↓</button></div>

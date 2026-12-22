@@ -1,0 +1,38 @@
+#experiment { border-block: 1px solid var(--line); padding: 32px 0 40px; margin-bottom: 26px }
+.min-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+.min-head h2 { font-size:clamp(32px,4vw,58px); letter-spacing:-.055em; line-height:1.1; margin:0 }
+.min-head span, #field-total { color:var(--accent) }
+.min-head select { color:var(--ink); background:var(--surface); padding:10px; border:1px solid var(--line); border-radius:8px; margin-left:6px; font:inherit }
+.min-grid { display:grid; grid-template-columns:1fr 1fr; gap:8%; margin-top:18px }
+.min-grid > div { min-width:0 }
+.min-grid p, .min-head label { color:var(--muted); line-height:1.6; font-size:14px; overflow-wrap:anywhere }
+#field-lines label { display:flex; align-items:center; text-transform:capitalize; min-height:46px; cursor:pointer; gap:12px; border-top:1px solid var(--line) }
+#field-lines input { width:16px; height:16px; margin:0; accent-color:var(--accent); cursor:pointer }
+#field-lines i { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--accent)); transform-origin:left; position:relative; transition:transform .5s ease }
+#field-lines i::after { content:''; position:absolute; right:0; top:-2px; width:5px; height:5px; background:var(--accent); box-shadow:0 0 9px var(--accent); border-radius:50% }
+#field-lines input:not(:checked) ~ i { transform:scaleX(.18); opacity:.4 }
+#field-lines span { color:var(--muted); font:12px var(--mono); text-transform:none; min-width:9ch; text-align:right }
+#field-lines input:checked ~ span { color:var(--accent) }
+#field-total { display:block; font-size:clamp(32px,3.6vw,56px); font-weight:600; letter-spacing:-.05em; font-variant-numeric:tabular-nums }
+#quote-output { color:var(--ink) }
+#quote-output.missing { color:var(--red) }
+.price-pair { display:grid; grid-template-columns: auto 1fr; gap:8px 15px; margin:0 0 14px; font:13px var(--mono); font-variant-numeric:tabular-nums }
+.price-pair span { color:var(--muted) }
+.price-pair output { text-align:right }
+#min-policy { padding:12px; border-radius:8px; background:var(--well); font:12px/1.45 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere }
+#experiment button { min-height:40px; color:var(--ink) }
+#experiment .primary { color:#07131a }
+#partner-scope { font-size:12px }
+@media (prefers-reduced-motion:no-preference) {
+  #proof { animation:opening .35s ease-out }
+  #field-lines label:nth-child(even) i { transition-delay:.08s }
+}
+@media(max-width:760px) {
+  .min-grid { grid-template-columns:100%; gap:16px; margin-top:0 }
+  #experiment { padding-block:20px }
+  #field-lines label { min-height:44px; gap:8px }
+  .min-head label { font-size:12px }
+  .min-head h2 { font-size:28px }
+  #experiment button { min-height:44px }
+  #demo { white-space:normal; flex-shrink:0; font-size:11px }
+}
