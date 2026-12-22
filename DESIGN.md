@@ -6,6 +6,8 @@ The opening illustration and the recorded exchange share a tilted consent gate. 
 
 ## Content plan
 
+Use four navigation destinations in reading order — Playground, Inspector, Evidence and Assistant. Playback and challenge mode share the same field controls. Show the results alongside the scrubber on small screens.
+
 1. **Workspace** opens with a minimum-data experiment and a consent gate illustration. Toggle synthetic fields, compare quote prices and replay the smallest passing policy. Keep the partner check optional and label its scope. Cyan traffic passes through and private data stops. Keep Replay Demo (No Key) and the exact network URL input within reach. The illustration is a fixed example, separate from recorded evidence.
 2. **Flight recorder:** A recessed SVG map of host and target zones, consent barrier, animated event paths, and a scrubber. Present live events as observed and local replay events as simulated.
 3. **Evidence:** A tabular verdict score, copyable SHA-256 report passport digest, filterable severity-coded findings, and chronological activity log. Findings expand to show the issue and exact remediation text.

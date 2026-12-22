@@ -3,6 +3,9 @@ import { scenarios } from './core/scenarios.js';
 import { mountBuilder } from './builder.js';
 import { deployment, isDeploymentOrigin } from './core/deployment.js';
 
+import { framesFor, scoreGuess } from './core/play.js';
+import { verifyDelivery } from './core/assistant-lab.js';
+let timer, frames, replayResult, challenge;
 const el = id => document.getElementById(id);
 const service = el('service');
 const partner = deployment.partnerOrigin;
@@ -13,6 +16,7 @@ let category = 'delivery';
 const task = () => category === 'delivery' ? service.value : category;
 
 function showScenario() {
+  resetMode();
   scenario = experiment(task(), custom);
   el('scenario-view').hidden = false;
   el('service-label').hidden = !scenario.courier;
@@ -28,7 +32,11 @@ function showScenario() {
     const box = document.createElement('input');
     box.type = 'checkbox';
     box.value = key;
-    box.addEventListener('change', () => render());
+    box.addEventListener('change', () => {
+      if (!challenge) resetMode();
+      else el('game-status').textContent = 'Check your answer when ready.';
+      render();
+    });
     const name = document.createElement('b');
     name.textContent = ({ weight_kg: 'Weight (kg)', customer_id: 'Customer ID' })[key] ?? key.replaceAll('_',' ');
     label.append(box, name, document.createElement('i'), document.createElement('span'));
@@ -81,24 +89,31 @@ function setFields(result) {
 function run() {
   setFields(minimise(task(), custom));
 }
-el('optimise').onclick = run;
+el('optimise').onclick = () => {
+  if (challenge) el('game-status').textContent = scoreGuess(task(), boxes.filter(b => b.checked).map(b => b.value), custom);
+  else { resetMode(); run(); }
+};
 el('start-min').onclick = () => {
-  if (!el('scenario-view').hidden) run();
+  el('scenario-list').firstElementChild.click();
+  service.value = 'standard';
+  showScenario();
+  watch();
   el('scenario-list').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
   el('experiment').scrollIntoView({ block: 'start' });
 };
-el('restore').onclick = () => setFields(null);
+el('restore').onclick = () => { if (!challenge) resetMode(); else el('game-status').textContent = 'Try again.'; setFields(null); };
 service.onchange = () => {
   const rerun = Boolean(report);
   showScenario();
   if (rerun) run();
 };
 function clearCustom() {
+  resetMode();
   cancelCheck?.();
   custom = report = null;
   el('scenario-view').hidden = true;
 }
-mountBuilder(clearCustom, value => {
+const applyDraft = mountBuilder(clearCustom, value => {
   custom = value;
   showScenario();
   run();
@@ -152,48 +167,122 @@ el('network-file').onchange = async event => {
 };
 showScenario();
 
-function download(name, data) {
+function download(name, data, id = report.task) {
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  link.download = 'peerproof-' + report.task + '-' + name + '.json';
+  link.download = 'peerproof-' + id + '-' + name + '.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 el('save-policy').onclick = () => download('policy', report.policy);
 el('save-proof').onclick = () => download('evidence', report);
 
-verify.onclick = () => {
+verify.onclick = async () => {
   if (!report || !scenario.courier || cancelCheck) return;
-  const frame = document.createElement('iframe');
-  frame.hidden = true;
-  frame.referrerPolicy = 'no-referrer';
-  frame.src = new URL(deployment.partnerPath + 'quote.html', partner).href;
+  const controller = new AbortController();
   const status = el('partner-result');
   verify.disabled = true;
   delete report.partner;
   status.textContent = 'Waiting for the courier…';
-  const timeout = setTimeout(() => finish('Partner unavailable. Local results are unchanged.'), 10000);
-  function finish(message) {
-    clearTimeout(timeout);
-    window.removeEventListener('message', receive);
-    frame.remove();
+  cancelCheck = () => {
+    controller.abort();
     verify.disabled = false;
     cancelCheck = null;
-    status.textContent = message;
-  }
-  cancelCheck = () => finish('');
-  function receive(event) {
-    if (event.origin !== partner || event.source !== frame.contentWindow || event.data?.type !== 'peerproof:receipt') return;
-    const { cents } = event.data;
-    const expected = [...report.before.cents, ...report.after.cents];
-    const pass = Array.isArray(cents) && cents.length === expected.length && expected.every((n,i) => n === cents[i]);
-    report.partner = { origin: partner, pass, ...(pass && { cents }) };
-    finish(pass ? 'Partner confirmed all three prices before and after.' : 'Partner results did not match.');
-  }
-  window.addEventListener('message', receive);
-  frame.onload = () => {
-    frame.contentWindow?.postMessage({ type: 'peerproof:quote', task: report.task,
-      inputs: [...report.before.payloads, ...report.after.payloads] }, partner);
   };
-  document.body.append(frame);
+  try {
+    const receipt = await verifyDelivery(report.task, controller.signal);
+    if (controller.signal.aborted) return;
+    report.partner = receipt;
+    status.textContent = receipt.pass ? 'Partner confirmed all three prices before and after.' : 'Partner results did not match.';
+  } catch {
+    if (!controller.signal.aborted) status.textContent = 'Partner unavailable. Local results are unchanged.';
+  } finally {
+    if (!controller.signal.aborted) cancelCheck();
+  }
 };
+
+function resetMode() {
+  clearInterval(timer);
+  timer = null;
+  challenge = false;
+  el('film').hidden = true;
+  el('game-status').textContent = '';
+  el('challenge').textContent = 'Challenge yourself';
+  el('optimise').textContent = 'Find minimum';
+}
+function pause() {
+  clearInterval(timer);
+  timer = null;
+  el('pause-film').textContent = 'Play';
+}
+function showFrame(index) {
+  const frame = frames[index];
+  el('frame').value = index;
+  el('frame-count').textContent = (index + 1) + ' / ' + frames.length;
+  el('frame-caption').textContent = frame.caption;
+  for (const box of boxes) box.checked = frame.keys.includes(box.value);
+  const last = index === frames.length - 1;
+  render(last ? replayResult : null);
+  el('film-before').textContent = replayResult.before.keys.length + ' fields · ' + el('price-base').textContent;
+  el('film-now').textContent = frame.keys.length + ' fields · ' + el('price-current').textContent;
+  if (last) pause();
+}
+function play() {
+  if (+el('frame').value === frames.length - 1) showFrame(0);
+  el('pause-film').textContent = 'Pause';
+  timer = setInterval(() => showFrame(+el('frame').value + 1), 1000);
+}
+function watch() {
+  resetMode();
+  replayResult = minimise(task(), custom);
+  frames = framesFor(replayResult, custom);
+  el('film').hidden = false;
+  el('frame').max = frames.length - 1;
+  showFrame(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause();
+  else play();
+}
+el('watch').onclick = watch;
+el('pause-film').onclick = () => timer ? pause() : play();
+el('frame').oninput = e => { pause(); showFrame(+e.target.value); };
+el('challenge').onclick = () => {
+  if (challenge) { resetMode(); run(); return; }
+  resetMode();
+  challenge = true;
+  setFields(null);
+  el('challenge').textContent = 'Reveal minimum';
+  el('optimise').textContent = 'Check my answer';
+  el('game-status').textContent = 'Uncheck as many fields as you can without changing any results.';
+};
+function promptAssistant(message) {
+  const input = document.querySelector('#agent-app .ns-input');
+  el('assistant').scrollIntoView();
+  if (!input) return;
+  input.value = message;
+  input.dispatchEvent(new Event('input', { bubbles:true }));
+  input.focus({ preventScroll:true });
+}
+el('draft-ai').onclick = () => promptAssistant('Draft a fictional scenario using website_draft_scenario for this task: ' +
+  (el('draft-prompt').value.trim() || el('draft-prompt').placeholder));
+el('ask-verify').onclick = () => promptAssistant('Use website_verify_delivery for ' + service.value + ' delivery and compare the partner prices.');
+function offer(text) {
+  el('assistant-offer').hidden = false;
+  el('offer-text').textContent = text;
+  el('load-draft').hidden = el('save-receipt').hidden = true;
+}
+document.addEventListener('lab-draft', ({ detail }) => {
+  offer('Draft ready · ' + detail.title + ' · ' + detail.fields.join(', ') + ' · ' + detail.rows.length + ' examples. Load to edit before testing.');
+  el('load-draft').hidden = false;
+  el('load-draft').onclick = () => {
+    el('scenario-list').lastElementChild.click();
+    applyDraft(detail);
+    el('builder').scrollIntoView();
+  };
+});
+document.addEventListener('lab-receipt', ({ detail }) => {
+  if (!detail) return offer('No new partner comparison yet.');
+  if (detail.status) return offer(detail.status);
+  offer(detail.pass ? 'Partner matched all three ' + detail.task + ' prices with ' + detail.reducedFields.length + ' of 8 fields.' : 'Partner comparison failed.');
+  el('save-receipt').hidden = false;
+  el('save-receipt').onclick = () => download('partner', detail, detail.task);
+});

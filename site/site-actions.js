@@ -1,9 +1,11 @@
+import { labActions } from './core/assistant-lab.js';
 import { summarise } from './core/minimum.js';
 import { getReport, runAudit } from './site.js';
 
 import { publicChecklistAction } from './core/public-checklist.js';
 
 export function registerActions(actions) {
+  labActions(actions);
   actions.register(publicChecklistAction());
   actions.register({
     name: 'minimum_fields', effect: 'read',

@@ -4,6 +4,12 @@ Peerproof finds the smallest set of private fields that preserves a task's resul
 
 ## Try the minimum-data experiment
 
+**Watch the replay** removes one field at a time from the standard delivery example. Scrub the timeline to compare results. **Challenge yourself** checks whether your selection preserves every example and accepts tied minima.
+
+**Draft with AI** prepares a prompt for review. Sending it uses the configured provider. The assistant can propose a fictional table, which the page validates before offering to replace your examples. Review the rows before testing.
+
+**Run with assistant** lets the model request an approved delivery comparison. The browser sends both sets of synthetic parcel inputs to the configured partner iframe. The partner calculates six prices using the same deterministic tariff. The browser compares them against expected prices and offers the receipt for download. This tests the courier action across origins. It does not measure model reasoning or execute an imported network.
+
 Choose delivery, travel, hotel, shopping, appointments or recruitment. Each simulation compares the filtered results with fixed expected outputs. Only delivery supports the optional partner check.
 
 **Create your own** starts with a restaurant lookup. Enter 1–10 fields and 2–12 fictional examples. A subset passes when examples with identical retained values agree on their expected result. The builder lists ties. A unique identifier can appear sufficient by coincidence, so vary one field at a time. This tests consistency on the supplied rows only. Downloaded evidence includes the entered values.

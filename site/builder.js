@@ -91,4 +91,11 @@ export function mountBuilder(onEdit, onSubmit) {
     } catch (err) { el('builder-error').textContent = err.message; }
   };
   draw();
+  return value => {
+    Object.assign(draft, structuredClone(value));
+    el('task-name').value = draft.title;
+    active = 0;
+    draw();
+    invalidate();
+  };
 }

@@ -15,12 +15,10 @@
   <aside class="sidebar" aria-label="Main navigation">
     <a class="brand" href="#minimum"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9v11L16 29 4 20V9z"/><path d="m10 15 4 4 8-8"/></svg>peerproof<span>.</span></a>
     <nav>
-      <a class="nav-link active" href="#minimum">Minimum data</a>
-      <a class="nav-link" href="#audit"><span class="nav-icon" aria-hidden="true">◈</span> Audit workspace</a>
-      <a class="nav-link" href="#results"><span class="nav-icon" aria-hidden="true">▤</span> Flight recorder</a>
-      <a class="nav-link" href="#findings-title"><span class="nav-icon" aria-hidden="true">≡</span> Findings</a>
-      <a class="nav-link" href="#trust-passport">Passport</a>
-      <a class="nav-link" href="#assistant"><span class="nav-icon" aria-hidden="true">✳</span> Agent assistant</a>
+      <a class="nav-link active" href="#minimum">Playground</a>
+      <a class="nav-link" href="#audit">Inspector</a>
+      <a class="nav-link" href="#results">Evidence</a>
+      <a class="nav-link" href="#assistant">Assistant</a>
     </nav>
     <div class="sidebar-bottom"><div class="connection"><span class="live-dot"></span><div><strong>Browser-local</strong><small>Direct peer inspection</small></div></div><button class="theme-button" id="theme" type="button" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span> <span id="theme-label">Dark appearance</span></button></div>
   </aside>
@@ -29,9 +27,9 @@
     <main>
       <section id="minimum" class="workspace-heading">
         <div class="opening-copy">
-        <h1>How little can<br>you <span>share?</span></h1>
-        <p>Find the fewest fields an agent needs for a task. Try a simulated booking, delivery or search, or bring your own examples.</p>
-        <button id="start-min" class="primary demo-button" type="button">Find minimum data &darr;</button>
+        <h1>8 fields shared.<br><span>2 needed.</span></h1>
+        <p>In this delivery demo, an agent gets the same three quotes using only postal code and parcel weight.</p>
+        <button id="start-min" class="primary demo-button" type="button">Watch the replay &darr;</button> <a class="text-button" href="#experiment">Try another task</a>
         </div>
         <svg class="gate-scene" viewBox="0 0 780 400" role="img" aria-label="Illustration of a consent gate. An approved request passes through while private data stops at the boundary.">
           <defs>
@@ -54,6 +52,8 @@
       <section id="experiment" aria-labelledby="min-title">
         <div id="scenario-list" role="group" aria-label="Choose a scenario"></div>
         <form id="builder" hidden>
+          <div class="draft-row"><input id="draft-prompt" maxlength="300" aria-label="Describe a fictional task" placeholder="Find a restaurant without sharing my name"><button type="button" class="preset" id="draft-ai">Draft with AI ↗</button></div>
+          <p>Optional · Review the prompt in Assistant before sending it to your model. Only describe a fictional task.</p>
           <label>Task name <input id="task-name" maxlength="60" required></label>
           <p>Use fictional data only. Give each example an expected result. Change one field at a time to show when the result should change.</p>
           <div id="case-picker">
@@ -74,6 +74,12 @@
           <h2 id="min-title">Delivery <span>quote.</span></h2>
           <label id="service-label">Service <select id="service"><option value="standard">Standard</option><option value="insured">Insured</option></select></label>
         </div>
+        <div class="play-tools"><button id="challenge" class="preset">Challenge yourself</button><button id="watch" class="preset">Replay reduction</button><span id="game-status" role="status"></span></div>
+        <div id="film" hidden>
+          <div class="film-line"><button id="pause-film" class="preset">Pause</button><input type="range" id="frame" min="0" value="0" aria-label="Reduction step"><output id="frame-count"></output></div>
+          <div class="film-compare"><span>Before <strong id="film-before"></strong></span><span>Now <strong id="film-now"></strong></span></div>
+          <p id="frame-caption"></p>
+        </div>
         <div class="min-grid">
           <div>
             <p id="task-goal"></p>
@@ -88,12 +94,12 @@
             <div id="proof" hidden>
               <p id="min-proof"></p>
               <details id="alternatives" hidden><summary>Other minimum policies</summary><div></div></details>
-              <pre id="min-policy"></pre>
+              <details><summary>View sharing rule</summary><pre id="min-policy"></pre></details>
               <button class="preset" id="save-policy">Save policy</button>
               <button class="preset" id="save-proof">Save evidence</button>
               <div id="partner-check" hidden>
                 <p id="partner-scope"></p>
-                <button class="preset" id="verify-quotes">Allow &amp; verify with partner</button>
+                <button class="preset" id="verify-quotes">Allow &amp; verify with partner</button> <button id="ask-verify" class="preset">Run with assistant ↗</button><p>Assistant mode uses your connected model. Review the prompt before sending.</p>
                 <p id="partner-result" role="status"></p>
               </div>
             </div>
@@ -190,7 +196,7 @@
           </section>
         </div>
       </section>
-      <section class="panel assistant" id="assistant"><div class="section-top"><div><h2>Ask an <span>agent.</span></h2><p>Ask which fields an insured quote needs, or explore your audit findings.</p><svg class="ribbon" aria-hidden="true" viewBox="0 0 640 120" preserveAspectRatio="none"></svg></div><span class="safe-label">Bring your own key</span></div><p class="assistant-note">Your chat and tool results go to your selected provider.</p><a id="partner-lab-link" class="text-button" href="#assistant" target="_blank" rel="noopener" hidden>Open cross-site partner lab &rarr;</a><p id="assistant-status" role="status">Connecting assistant…</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+      <section class="panel assistant" id="assistant"><div class="section-top"><div><h2>Ask an <span>agent.</span></h2><p>Ask which fields an insured quote needs, or explore your audit findings.</p><svg class="ribbon" aria-hidden="true" viewBox="0 0 640 120" preserveAspectRatio="none"></svg></div><span class="safe-label">Bring your own key</span></div><p class="assistant-note">Your chat and tool results go to your selected provider.</p><a id="partner-lab-link" class="text-button" href="#assistant" target="_blank" rel="noopener" hidden>Open cross-site partner lab &rarr;</a><p id="assistant-status" role="status">Connecting assistant…</p><div id="assistant-offer" hidden><p id="offer-text" role="status"></p><button id="load-draft" class="primary" hidden>Replace examples with draft</button><button id="save-receipt" class="preset" hidden>Save partner evidence</button></div><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
       <section class="panel assistant-trace" id="assistant-trace" aria-labelledby="runtime-trace-title">
         <div class="section-top"><div><h2 id="runtime-trace-title">Assistant execution trace</h2><p>Latest assistant turn · runtime span metadata only</p></div><span id="runtime-trace-status" class="pill neutral" role="status">Awaiting turn</span></div>
         <div class="runtime-metrics"><div><span>Agent activations</span><strong id="runtime-agent-count">0</strong></div><div><span>Model requests</span><strong id="runtime-model-count">0</strong></div><div><span>Recorded events</span><strong id="runtime-event-count">0</strong></div><button id="runtime-export" class="secondary" type="button" disabled>Export JSON trace ↓</button></div>

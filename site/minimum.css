@@ -1,4 +1,18 @@
 #case-picker { display:none }
+.play-tools,.film-line,.draft-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:14px 0 }
+.draft-row input { flex:1 1 240px; min-width:0 }
+#game-status,#frame-caption,#offer-text { color:var(--accent); line-height:1.55; overflow-wrap:anywhere }
+#game-status { flex:1 1 240px }
+#frame { flex:1; min-width:90px; accent-color:var(--accent); cursor:pointer }
+.film-compare { display:flex; gap:10px 28px; flex-wrap:wrap; font-size:13px; color:var(--muted) }
+.film-compare strong { color:var(--ink); font-weight:550; margin-left:6px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+#frame-count { font:13px var(--mono) }
+#film,#assistant-offer { background:var(--well); border-block:1px solid var(--line); padding:4px 16px 12px; margin-block:12px }
+#proof summary { color:var(--accent); cursor:pointer; padding-block:10px }
+#assistant-offer .preset { color:var(--ink) }
+.opening-copy a { display:inline-block; padding:12px }
+#minimum h1 { font-size:clamp(41px,5vw,76px) }
+@media(max-width:760px) { #minimum h1 { font-size:clamp(38px,11vw,56px) } .play-tools button { flex:auto } }
 #scenario-list, .builder-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
 #scenario-list { margin-bottom:26px; border-bottom:1px solid var(--line); padding-bottom:12px }
 #scenario-list button { background:none; border:none; border-radius:8px; padding:8px 14px; font-weight:550; transition:background .15s }
