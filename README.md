@@ -8,7 +8,7 @@ A browser-based security testing tool for open agentic websites. Peerproof will 
 - Cross-site partner lab: https://peerproof-partner-dkkan.pages.dev/
 - Partner network URL for a live inspection: `https://peerproof-partner-dkkan.pages.dev/reviewer`
 
-Both production sites passed the upstream Stage 1 conformance checker on 22 December 2026 with `--scripted-only`. An additional browser integration test used scripted model responses against the real public HTTPS origins and confirmed the consent-gated checklist call through the action bridge. Peerproof also inspected all three published partner files and produced a 100/100 static inspection score. Real model provider testing remains pending.
+Both production sites passed the upstream Stage 1 conformance checker on 22 December 2026 with `--scripted-only`. An additional browser integration test used scripted model responses against the real public HTTPS origins and confirmed the consent-gated checklist call through the action bridge. Peerproof also inspected all three published partner files and produced a 100/100 static inspection score. Both assistants were then tested with real OpenRouter free models. The partner completed a consent-gated public checklist request using `nvidia/nemotron-3.5-lightning:free` in 29.1 seconds, with two agent activations, four successful non-mock model calls and 22 recorded events. See the [privacy-filtered runtime trace](evidence/live-cross-site-2026-12-22.json). An earlier attempt with the free router timed out during final response generation after successful peer invocation.
 
 ## Development
 
@@ -64,7 +64,7 @@ In Cloudflare Pages, create a Direct Upload project for each name and upload the
 
 After deployment, run the upstream conformance checker on the Peerproof public origin and the partner public origin. Use a real model provider in the browser to confirm the checklist call. The local reviewer uses a checklist-specific partner prompt, so the builder emits advisory warnings about the generic partner-rule template; both generated networks pass the build consistency check.
 
-The browser integration test used scripted model responses to exercise real peer discovery, consent, remote execution and the bridge without an external provider. A live provider test requires a visitor's own model key.
+The browser integration test used scripted model responses to exercise real peer discovery, consent, remote execution and the bridge without an external provider. To reproduce the live provider test, connect a visitor's own model key. The verified free model is `nvidia/nemotron-3.5-lightning:free` where available. Free model availability and latency can vary.
 
 ## ForgeHacks development record
 

@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "source": "assistant-runtime",
+  "state": "complete",
+  "modelCalls": 4,
+  "agentCalls": 2,
+  "truncated": false,
+  "events": [
+    {
+      "sequence": 1,
+      "kind": "run",
+      "phase": "start",
+      "label": "Assistant turn",
+      "stack": [
+        "Assistant turn"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 2,
+      "kind": "agent",
+      "phase": "start",
+      "label": "Agent · reviewer",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 3,
+      "kind": "model_call",
+      "phase": "start",
+      "label": "Model request",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Model request"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 4,
+      "kind": "model_call",
+      "phase": "end",
+      "label": "Model request",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Model request"
+      ],
+      "status": "ok",
+      "durationMs": 4913,
+      "mock": false
+    },
+    {
+      "sequence": 5,
+      "kind": "tool",
+      "phase": "start",
+      "label": "Tool",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 6,
+      "kind": "remote_fetch",
+      "phase": "start",
+      "label": "Peer discovery",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer discovery"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 7,
+      "kind": "remote_fetch",
+      "phase": "end",
+      "label": "Peer discovery",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer discovery"
+      ],
+      "status": "ok",
+      "durationMs": 1543
+    },
+    {
+      "sequence": 8,
+      "kind": "remote_call",
+      "phase": "start",
+      "label": "Peer invocation",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 9,
+      "kind": "agent",
+      "phase": "start",
+      "label": "Agent · front_desk",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation",
+        "Agent · front_desk"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 10,
+      "kind": "model_call",
+      "phase": "start",
+      "label": "Model request",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation",
+        "Agent · front_desk",
+        "Model request"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 11,
+      "kind": "model_call",
+      "phase": "end",
+      "label": "Model request",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation",
+        "Agent · front_desk",
+        "Model request"
+      ],
+      "status": "ok",
+      "durationMs": 1603,
+      "mock": false
+    },
+    {
+      "sequence": 12,
+      "kind": "tool",
+      "phase": "start",
+      "label": "Tool · website_get_security_checklist",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation",
+        "Agent · front_desk",
+        "Tool · website_get_security_checklist"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 13,
+      "kind": "tool",
+      "phase": "end",
+      "label": "Tool · website_get_security_checklist",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation",
+        "Agent · front_desk",
+        "Tool · website_get_security_checklist"
+      ],
+      "status": "ok",
+      "durationMs": 677
+    },
+    {
+      "sequence": 14,
+      "kind": "model_call",
+      "phase": "start",
+      "label": "Model request",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation",
+        "Agent · front_desk",
+        "Model request"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 15,
+      "kind": "model_call",
+      "phase": "end",
+      "label": "Model request",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation",
+        "Agent · front_desk",
+        "Model request"
+      ],
+      "status": "ok",
+      "durationMs": 6164,
+      "mock": false
+    },
+    {
+      "sequence": 16,
+      "kind": "agent",
+      "phase": "end",
+      "label": "Agent · front_desk",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation",
+        "Agent · front_desk"
+      ],
+      "status": "ok",
+      "durationMs": 8450
+    },
+    {
+      "sequence": 17,
+      "kind": "remote_call",
+      "phase": "end",
+      "label": "Peer invocation",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool",
+        "Peer invocation"
+      ],
+      "status": "ok",
+      "durationMs": 8452
+    },
+    {
+      "sequence": 18,
+      "kind": "tool",
+      "phase": "end",
+      "label": "Tool",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Tool"
+      ],
+      "status": "ok",
+      "durationMs": 20179
+    },
+    {
+      "sequence": 19,
+      "kind": "model_call",
+      "phase": "start",
+      "label": "Model request",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Model request"
+      ],
+      "status": "running"
+    },
+    {
+      "sequence": 20,
+      "kind": "model_call",
+      "phase": "end",
+      "label": "Model request",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer",
+        "Model request"
+      ],
+      "status": "ok",
+      "durationMs": 3974,
+      "mock": false
+    },
+    {
+      "sequence": 21,
+      "kind": "agent",
+      "phase": "end",
+      "label": "Agent · reviewer",
+      "stack": [
+        "Assistant turn",
+        "Agent · reviewer"
+      ],
+      "status": "ok",
+      "durationMs": 29070
+    },
+    {
+      "sequence": 22,
+      "kind": "run",
+      "phase": "end",
+      "label": "Assistant turn",
+      "stack": [
+        "Assistant turn"
+      ],
+      "status": "ok",
+      "durationMs": 29073
+    }
+  ]
+}
