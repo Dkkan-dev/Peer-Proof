@@ -1,11 +1,14 @@
 import { boot } from '../runtime/index.js';
+import { deployment, isDeploymentOrigin } from '../core/deployment.js';
 import { mountRuntimeTrace } from '../core/runtime-trace.js';
 
 const $ = id => document.getElementById(id);
 try {
-  if (!['127.0.0.1', 'localhost'].includes(location.hostname) || location.port !== '8081') {
-    throw new Error('The local partner lab requires port 8081.');
+  if (!isDeploymentOrigin(location, deployment.partnerOrigin)) {
+    throw new Error('This page must be opened on its configured partner origin.');
   }
+  $('partner-peer-link').href = deployment.peerOrigin + '/';
+  $('partner-destination').textContent = 'Destination: ' + deployment.peerOrigin + '/peerproof. Connect a model provider to send a request.';
   const { trace } = await boot('#agent-app', {
     originUrl: new URL('./', import.meta.url).href,
     sandboxWorkerUrl: new URL('../runtime/sandbox-worker.js', import.meta.url).href
@@ -21,6 +24,6 @@ try {
     input.focus();
   });
 } catch (error) {
-  $('partner-status').textContent = 'The partner network could not start. Use the local servers described in the README.';
+  $('partner-status').textContent = 'The partner network could not start. Open the configured partner site or check the deployment.';
   console.error(error);
 }

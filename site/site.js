@@ -1,4 +1,5 @@
-﻿import { auditPeer } from './core/audit.js';
+﻿import { deployment, isDeploymentOrigin } from './core/deployment.js';
+import { auditPeer } from './core/audit.js';
 import { demoProbeAudit } from './core/demo.js';
 import { initTelemetry, recordTelemetry, resetTelemetry, playRecordedTrace } from './core/telemetry.js';
 import { createPassport, verifyPassport, MAX_PASSPORT_BYTES } from './core/passport.js';
@@ -370,7 +371,8 @@ function initSectionNavigation() {
 }
 
 if (typeof document !== 'undefined') {
-  if (['127.0.0.1', 'localhost'].includes(location.hostname) && location.port === '8080') {
+  if (isDeploymentOrigin(location, deployment.peerOrigin)) {
+    $('partner-lab-link').href = new URL(deployment.partnerPath, deployment.partnerOrigin).href;
     $('partner-lab-link').hidden = false;
   }
   initTelemetry();

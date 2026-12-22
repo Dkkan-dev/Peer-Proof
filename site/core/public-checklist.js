@@ -1,4 +1,5 @@
 import { inspectPeer } from './inspect.js';
+import { deployment } from './deployment.js';
 
 export function publicChecklistAction({ bridge = false } = {}) {
   return {
@@ -6,7 +7,7 @@ export function publicChecklistAction({ bridge = false } = {}) {
     effect: 'read',
     description: 'Read Peerproof public security check names, severity and audit scope.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-    ...(bridge ? { availability: 'bridge', callerOrigins: ['http://127.0.0.1:8081', 'http://localhost:8081'] } : {}),
+    ...(bridge ? { availability: 'bridge', callerOrigins: [...deployment.callerOrigins] } : {}),
     execute: () => ({
       product: 'Peerproof',
       scope: 'Public declarative network inspection and bounded synthetic probes',

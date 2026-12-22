@@ -9,14 +9,14 @@
 </head>
 <body>
   <header class="sidebar">
-    <a class="brand" href="http://127.0.0.1:8080/">peerproof<span>.</span></a>
+    <a id="partner-peer-link" class="brand" href="#">peerproof<span>.</span></a>
     <span>Partner lab</span>
   </header>
   <main class="partner-workspace">
     <section class="partner-heading">
       <h1>Cross-site <span>review.</span></h1>
       <p>Ask Peerproof for its public security checklist. The visitor's browser loads the other network after consent, and the peer may read only its shared public action.</p>
-      <p>Local development demo: port 8081 calls port 8080. Connect your model provider below to send a real request.</p>
+      <p id="partner-destination">Connect your model provider below to send a real request.</p>
       <button id="partner-prompt" class="primary" type="button" disabled>Use checklist request</button>
       <p id="partner-status" role="status">Loading partner network...</p>
     </section>
