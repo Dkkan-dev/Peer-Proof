@@ -7,8 +7,8 @@ export function registerActions(actions) {
   actions.register(publicChecklistAction());
   actions.register({
     name: 'minimum_fields', effect: 'read',
-    description: 'Test all field subsets for three synthetic local courier quotes. No network requests.',
-    inputSchema: { type: 'object', required: ['task'], properties: { task: { type: 'string', enum: ['standard','insured'] } }, additionalProperties: false },
+    description: 'Test all field subsets for the selected synthetic playground task. No network requests.',
+    inputSchema: { type: 'object', required: ['task'], properties: { task: { type: 'string', enum: ['standard','insured','travel','hotel','shopping','appointments','recruitment'] } }, additionalProperties: false },
     execute: ({ task }) => summarise(task)
   });
   actions.register({ name: 'get_report', effect: 'read', description: 'Read the most recent audit report, including the exact static score, findings, and scripted sandbox probe trace.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, execute: () => getReport() ?? { ok: false, reason: 'No audit has been completed.' } });

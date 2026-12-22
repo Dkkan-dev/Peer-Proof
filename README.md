@@ -4,6 +4,14 @@ Peerproof finds the smallest set of private fields that preserves a task's resul
 
 ## Try the minimum-data experiment
 
+Choose delivery, travel, hotel, shopping, appointments or recruitment. Each simulation compares the filtered results with fixed expected outputs. Only delivery supports the optional partner check.
+
+**Create your own** starts with a restaurant lookup. Enter 1–10 fields and 2–12 fictional examples. A subset passes when examples with identical retained values agree on their expected result. The builder lists ties. A unique identifier can appear sufficient by coincidence, so vary one field at a time. This tests consistency on the supplied rows only. Downloaded evidence includes the entered values.
+
+**Check a network’s sharing rule** reads a local network JSON and applies a selected caller's downstream filter to the current examples. No imported code runs and the network is never contacted.
+
+### Delivery example
+
 Choose **Find minimum data**. The browser uses the reference runtime's downstream filter to test all 256 subsets of eight synthetic fields against three independent expected prices. Standard delivery needs postal code and parcel weight (2/8). Insured delivery adds declared value (3/8). Uncheck a required field to see the failure, then rerun the optimiser.
 
 **Save policy** exports a caller configuration fragment. Review other downstream tasks before using it. **Save evidence** includes synthetic inputs, prices in SGD cents, every trial and the optional partner result. These are separate from audit passports.

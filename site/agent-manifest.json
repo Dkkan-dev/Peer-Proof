@@ -4,7 +4,7 @@
     "name": "peerproof",
     "front_man": "front_desk",
     "hocon": "./peerproof.network.json",
-    "description": "Find the minimum fields for a synthetic courier quote and inspect public agent networks.",
+    "description": "Compare minimum field policies across simulated tasks and inspect public agent networks.",
     "sample_queries": ["Which fields does an insured quote need?", "Explain my latest audit", "Can you guarantee a peer is safe?"]
   }],
   "llm_router": {

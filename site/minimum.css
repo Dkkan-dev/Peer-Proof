@@ -1,3 +1,41 @@
+#case-picker { display:none }
+#scenario-list, .builder-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
+#scenario-list { margin-bottom:26px; border-bottom:1px solid var(--line); padding-bottom:12px }
+#scenario-list button { background:none; border:none; border-radius:8px; padding:8px 14px; font-weight:550; transition:background .15s }
+#scenario-list button:last-child { margin-left:auto; color:var(--accent) }
+#scenario-list button:hover { background:var(--surface) }
+#scenario-list button[aria-pressed=true] { background:var(--accent-soft); color:var(--accent) }
+#builder, .inspect-rule { padding:20px 0; border-top:1px solid var(--line) }
+#builder { padding-top:0; border:0 }
+#builder p, .inspect-rule p { color:var(--muted); line-height:1.6; overflow-wrap:anywhere }
+#builder #builder-error { color:var(--red) }
+#builder input, .inspect-rule select { font:inherit; color:var(--ink); background:var(--well); padding:10px; border:1px solid var(--line); border-radius:7px; max-width:100% }
+#task-name { margin:5px 0; width:min(330px,100%) }
+.table-wrap { overflow:auto; margin-bottom:16px }
+#example-grid { border-spacing:0 5px; width:100%; font-size:13px }
+#example-grid td { position:relative; min-width:132px; padding-right:6px }
+#example-grid td:first-child { min-width:160px }
+#example-grid input { width:100% }
+#example-grid td:first-child input { padding-right:34px; color:var(--accent) }
+#example-grid tr:first-child td { height:40px; color:var(--muted) }
+#example-grid tr:last-child td { color:var(--green) }
+#example-grid button { position:absolute; right:6px; top:0; width:34px; background:none; border:none; font-size:18px }
+#example-grid button:hover { color:var(--red) }
+.inspect-rule { margin-top:24px }
+.inspect-rule input, .inspect-rule select { max-width:100%; margin:4px 0 }
+.inspect-rule summary, #alternatives summary { cursor:pointer; color:var(--accent); padding:6px 0 }
+#alternatives button { margin:3px; white-space:normal; overflow-wrap:anywhere }
+#field-lines b { font-weight:400; overflow-wrap:anywhere; max-width:60% }
+#min-title, .price-pair output { overflow-wrap:anywhere; min-width:0 }
+@media(max-width:760px) {
+  #scenario-list { gap:2px; margin-bottom:16px }
+  #scenario-list button { padding:6px 9px; font-size:13px }
+  #scenario-list button:last-child { margin-left:0 }
+  #case-picker { display:flex; justify-content:space-between; align-items:center; font-size:13px }
+  #example-grid td:not(:first-child):not(.current-case) { display:none }
+  #example-grid td:first-child { min-width:138px }
+  #example-grid { table-layout:fixed }
+}
 #experiment { border-block: 1px solid var(--line); padding: 32px 0 40px; margin-bottom: 26px }
 .min-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
 .min-head h2 { font-size:clamp(32px,4vw,58px); letter-spacing:-.055em; line-height:1.1; margin:0 }

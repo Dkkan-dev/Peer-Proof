@@ -30,7 +30,7 @@
       <section id="minimum" class="workspace-heading">
         <div class="opening-copy">
         <h1>How little can<br>you <span>share?</span></h1>
-        <p>Find the fewest fields an agent needs to get the same delivery quote. Test every combination locally with synthetic data.</p>
+        <p>Find the fewest fields an agent needs for a task. Try a simulated booking, delivery or search, or bring your own examples.</p>
         <button id="start-min" class="primary demo-button" type="button">Find minimum data &darr;</button>
         </div>
         <svg class="gate-scene" viewBox="0 0 780 400" role="img" aria-label="Illustration of a consent gate. An approved request passes through while private data stops at the boundary.">
@@ -52,23 +52,42 @@
         </svg>
       </section>
       <section id="experiment" aria-labelledby="min-title">
+        <div id="scenario-list" role="group" aria-label="Choose a scenario"></div>
+        <form id="builder" hidden>
+          <label>Task name <input id="task-name" maxlength="60" required></label>
+          <p>Use fictional data only. Give each example an expected result. Change one field at a time to show when the result should change.</p>
+          <div id="case-picker">
+            <button type="button" class="preset" id="previous-case">Previous</button>
+            <span id="case-count" aria-live="polite"></span>
+            <button type="button" class="preset" id="next-case">Next</button>
+          </div>
+          <div class="table-wrap"><table id="example-grid"></table></div>
+          <div class="builder-bar">
+            <button type="button" class="preset" id="add-field">+ Field</button>
+            <button type="button" class="preset" id="add-case">+ Example</button>
+            <button class="primary">Test my examples</button>
+          </div>
+          <p id="builder-error" role="alert"></p>
+        </form>
+        <div id="scenario-view">
         <div class="min-head">
           <h2 id="min-title">Delivery <span>quote.</span></h2>
-          <label>Service <select id="service"><option value="standard">Standard</option><option value="insured">Insured</option></select></label>
+          <label id="service-label">Service <select id="service"><option value="standard">Standard</option><option value="insured">Insured</option></select></label>
         </div>
         <div class="min-grid">
           <div>
-            <p>Toggle fields to test a policy on three parcels.</p>
+            <p id="task-goal"></p>
             <div id="field-lines"></div>
           </div>
           <div class="min-result">
             <strong id="field-total"></strong>
             <p id="quote-output" role="status"></p>
-            <div class="price-pair"><span>All fields</span><output id="price-base"></output><span>Selected</span><output id="price-current"></output></div>
+            <div class="price-pair"><span>Expected</span><output id="price-base"></output><span>Selected</span><output id="price-current"></output></div>
             <button class="primary" id="optimise">Find minimum</button>
             <button class="preset" id="restore">Share all</button>
             <div id="proof" hidden>
               <p id="min-proof"></p>
+              <details id="alternatives" hidden><summary>Other minimum policies</summary><div></div></details>
               <pre id="min-policy"></pre>
               <button class="preset" id="save-policy">Save policy</button>
               <button class="preset" id="save-proof">Save evidence</button>
@@ -79,6 +98,14 @@
               </div>
             </div>
           </div>
+        </div>
+        <details class="inspect-rule">
+          <summary>Check a network’s sharing rule</summary>
+          <p>Choose a local .network.json file and a caller to try its downstream rule on these examples. Only the field filter runs. The file stays in your browser.</p>
+          <input type="file" id="network-file" accept=".json,application/json" aria-label="Network JSON">
+          <select id="caller" hidden aria-label="Caller"></select>
+          <p role="status" id="caller-output"></p>
+        </details>
         </div>
       </section>
       <section id="audit" class="intake" aria-labelledby="intake-title">
