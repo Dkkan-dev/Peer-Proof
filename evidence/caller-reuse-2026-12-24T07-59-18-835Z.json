@@ -1,0 +1,4126 @@
+{
+  "recordedAt": "2026-12-24T07:59:18.835Z",
+  "host": "http://127.0.0.1:8200",
+  "catalog": false,
+  "results": [
+    {
+      "name": "mixedRisk",
+      "root": "https://lotgate-oracle.pages.dev/",
+      "initial": {
+        "recordedAt": "2026-12-24T07:59:17.269Z",
+        "target": "https://lotgate-oracle.pages.dev/",
+        "manifestHash": "2cd53d297401eafcbd325a33b32857c83e9b2758371ee4e4a5f9e11357753e2c",
+        "excludedActions": [],
+        "action": "design_plan",
+        "training": [
+          {
+            "p1": 0.01,
+            "p2": 0.06,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.02,
+            "p2": 0.09,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          }
+        ],
+        "holdouts": [
+          {
+            "p1": 0.01,
+            "p2": 0.08,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.015,
+            "p2": 0.1,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.025,
+            "p2": 0.12,
+            "alpha": 0.05,
+            "beta": 0.05,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.03,
+            "p2": 0.15,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          }
+        ],
+        "result": {
+          "verified": false,
+          "reason": "At least one unseen example changed or failed.",
+          "policy": null,
+          "candidate": [
+            "p1",
+            "p2"
+          ],
+          "fields": [
+            "p1",
+            "p2",
+            "alpha",
+            "beta"
+          ],
+          "localFields": [
+            "email",
+            "customerRef"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 110,
+                "c": 3,
+                "model": "binomial",
+                "paAtP1": 0.974961854,
+                "paAtP2": 0.098030381,
+                "producersRisk": 0.025038146,
+                "consumersRisk": 0.098030381,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 2
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 87,
+                "c": 4,
+                "model": "binomial",
+                "paAtP1": 0.969296892,
+                "paAtP2": 0.098844142,
+                "producersRisk": 0.030703108,
+                "consumersRisk": 0.098844142,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 1
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 65,
+                "c": 2,
+                "model": "binomial",
+                "paAtP1": 0.972406592,
+                "paAtP2": 0.099098738,
+                "producersRisk": 0.027593408,
+                "consumersRisk": 0.099098738,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 52,
+                "c": 2,
+                "model": "binomial",
+                "paAtP1": 0.956700284,
+                "paAtP2": 0.096633285,
+                "producersRisk": 0.043299716,
+                "consumersRisk": 0.096633285,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 74,
+                "c": 4,
+                "model": "binomial",
+                "paAtP1": 0.961949821,
+                "paAtP2": 0.048594547,
+                "producersRisk": 0.038050179,
+                "consumersRisk": 0.048594547,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 43,
+                "c": 3,
+                "model": "binomial",
+                "paAtP1": 0.960461681,
+                "paAtP2": 0.096440229,
+                "producersRisk": 0.039538319,
+                "consumersRisk": 0.096440229,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p1"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p2"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "alpha"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "beta"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p1",
+                "p2"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 110,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.974961854,
+                    "paAtP2": 0.098030381,
+                    "producersRisk": 0.025038146,
+                    "consumersRisk": 0.098030381,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 87,
+                    "c": 4,
+                    "model": "binomial",
+                    "paAtP1": 0.969296892,
+                    "paAtP2": 0.098844142,
+                    "producersRisk": 0.030703108,
+                    "consumersRisk": 0.098844142,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 65,
+                  "c": 2,
+                  "model": "binomial",
+                  "paAtP1": 0.972406592,
+                  "paAtP2": 0.099098738,
+                  "producersRisk": 0.027593408,
+                  "consumersRisk": 0.099098738,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 65,
+                  "c": 2,
+                  "model": "binomial",
+                  "paAtP1": 0.972406592,
+                  "paAtP2": 0.099098738,
+                  "producersRisk": 0.027593408,
+                  "consumersRisk": 0.099098738,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 52,
+                  "c": 2,
+                  "model": "binomial",
+                  "paAtP1": 0.956700284,
+                  "paAtP2": 0.096633285,
+                  "producersRisk": 0.043299716,
+                  "consumersRisk": 0.096633285,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 52,
+                  "c": 2,
+                  "model": "binomial",
+                  "paAtP1": 0.956700284,
+                  "paAtP2": 0.096633285,
+                  "producersRisk": 0.043299716,
+                  "consumersRisk": 0.096633285,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 74,
+                  "c": 4,
+                  "model": "binomial",
+                  "paAtP1": 0.961949821,
+                  "paAtP2": 0.048594547,
+                  "producersRisk": 0.038050179,
+                  "consumersRisk": 0.048594547,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 54,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.953976104,
+                  "paAtP2": 0.098334629,
+                  "producersRisk": 0.046023896,
+                  "consumersRisk": 0.098334629,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "match": false
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 43,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.960461681,
+                  "paAtP2": 0.096440229,
+                  "producersRisk": 0.039538319,
+                  "consumersRisk": 0.096440229,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 43,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.960461681,
+                  "paAtP2": 0.096440229,
+                  "producersRisk": 0.039538319,
+                  "consumersRisk": 0.096440229,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 1
+              },
+              "match": true
+            }
+          ],
+          "calls": 12
+        }
+      },
+      "revised": {
+        "recordedAt": "2026-12-24T07:59:17.375Z",
+        "target": "https://lotgate-oracle.pages.dev/",
+        "manifestHash": "2cd53d297401eafcbd325a33b32857c83e9b2758371ee4e4a5f9e11357753e2c",
+        "excludedActions": [],
+        "action": "design_plan",
+        "training": [
+          {
+            "p1": 0.01,
+            "p2": 0.06,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.02,
+            "p2": 0.09,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.025,
+            "p2": 0.12,
+            "alpha": 0.05,
+            "beta": 0.05,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          }
+        ],
+        "holdouts": [
+          {
+            "p1": 0.012,
+            "p2": 0.075,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.012,
+            "p2": 0.075,
+            "alpha": 0.05,
+            "beta": 0.05,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.018,
+            "p2": 0.085,
+            "alpha": 0.05,
+            "beta": 0.1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "p1": 0.018,
+            "p2": 0.085,
+            "alpha": 0.05,
+            "beta": 0.05,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          }
+        ],
+        "result": {
+          "verified": true,
+          "reason": "All training outcomes and held-out outcomes preserved.",
+          "policy": {
+            "allow": {
+              "to_downstream": {
+                "sly_data": [
+                  "p1",
+                  "p2",
+                  "beta"
+                ]
+              }
+            }
+          },
+          "candidate": [
+            "p1",
+            "p2",
+            "beta"
+          ],
+          "fields": [
+            "p1",
+            "p2",
+            "alpha",
+            "beta"
+          ],
+          "localFields": [
+            "email",
+            "customerRef"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 110,
+                "c": 3,
+                "model": "binomial",
+                "paAtP1": 0.974961854,
+                "paAtP2": 0.098030381,
+                "producersRisk": 0.025038146,
+                "consumersRisk": 0.098030381,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 87,
+                "c": 4,
+                "model": "binomial",
+                "paAtP1": 0.969296892,
+                "paAtP2": 0.098844142,
+                "producersRisk": 0.030703108,
+                "consumersRisk": 0.098844142,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 74,
+                "c": 4,
+                "model": "binomial",
+                "paAtP1": 0.961949821,
+                "paAtP2": 0.048594547,
+                "producersRisk": 0.038050179,
+                "consumersRisk": 0.048594547,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 88,
+                "c": 3,
+                "model": "binomial",
+                "paAtP1": 0.978182986,
+                "paAtP2": 0.096225233,
+                "producersRisk": 0.021817014,
+                "consumersRisk": 0.096225233,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 101,
+                "c": 3,
+                "model": "binomial",
+                "paAtP1": 0.966133121,
+                "paAtP2": 0.049924451,
+                "producersRisk": 0.033866879,
+                "consumersRisk": 0.049924451,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 93,
+                "c": 4,
+                "model": "binomial",
+                "paAtP1": 0.973298559,
+                "paAtP2": 0.095068735,
+                "producersRisk": 0.026701441,
+                "consumersRisk": 0.095068735,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "p1",
+                "p2",
+                "alpha",
+                "beta"
+              ],
+              "value": {
+                "found": true,
+                "n": 106,
+                "c": 4,
+                "model": "binomial",
+                "paAtP1": 0.956820725,
+                "paAtP2": 0.047496623,
+                "producersRisk": 0.043179275,
+                "consumersRisk": 0.047496623,
+                "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p1"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p2"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "alpha"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "beta"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p1",
+                "p2"
+              ],
+              "status": "changed",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 110,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.974961854,
+                    "paAtP2": 0.098030381,
+                    "producersRisk": 0.025038146,
+                    "consumersRisk": 0.098030381,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 87,
+                    "c": 4,
+                    "model": "binomial",
+                    "paAtP1": 0.969296892,
+                    "paAtP2": 0.098844142,
+                    "producersRisk": 0.030703108,
+                    "consumersRisk": 0.098844142,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 54,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.953976104,
+                    "paAtP2": 0.098334629,
+                    "producersRisk": 0.046023896,
+                    "consumersRisk": 0.098334629,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                }
+              ]
+            },
+            {
+              "keys": [
+                "p1",
+                "alpha"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p2",
+                "alpha"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p1",
+                "beta"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p2",
+                "beta"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "alpha",
+                "beta"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "p1",
+                "p2",
+                "alpha"
+              ],
+              "status": "changed",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "alpha"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 110,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.974961854,
+                    "paAtP2": 0.098030381,
+                    "producersRisk": 0.025038146,
+                    "consumersRisk": 0.098030381,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 1
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "alpha"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 87,
+                    "c": 4,
+                    "model": "binomial",
+                    "paAtP1": 0.969296892,
+                    "paAtP2": 0.098844142,
+                    "producersRisk": 0.030703108,
+                    "consumersRisk": 0.098844142,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "alpha"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 54,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.953976104,
+                    "paAtP2": 0.098334629,
+                    "producersRisk": 0.046023896,
+                    "consumersRisk": 0.098334629,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                }
+              ]
+            },
+            {
+              "keys": [
+                "p1",
+                "p2",
+                "beta"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "beta"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 110,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.974961854,
+                    "paAtP2": 0.098030381,
+                    "producersRisk": 0.025038146,
+                    "consumersRisk": 0.098030381,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "beta"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 87,
+                    "c": 4,
+                    "model": "binomial",
+                    "paAtP1": 0.969296892,
+                    "paAtP2": 0.098844142,
+                    "producersRisk": 0.030703108,
+                    "consumersRisk": 0.098844142,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "beta"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 74,
+                    "c": 4,
+                    "model": "binomial",
+                    "paAtP1": 0.961949821,
+                    "paAtP2": 0.048594547,
+                    "producersRisk": 0.038050179,
+                    "consumersRisk": 0.048594547,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 88,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.978182986,
+                  "paAtP2": 0.096225233,
+                  "producersRisk": 0.021817014,
+                  "consumersRisk": 0.096225233,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 88,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.978182986,
+                  "paAtP2": 0.096225233,
+                  "producersRisk": 0.021817014,
+                  "consumersRisk": 0.096225233,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 101,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.966133121,
+                  "paAtP2": 0.049924451,
+                  "producersRisk": 0.033866879,
+                  "consumersRisk": 0.049924451,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 101,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.966133121,
+                  "paAtP2": 0.049924451,
+                  "producersRisk": 0.033866879,
+                  "consumersRisk": 0.049924451,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 93,
+                  "c": 4,
+                  "model": "binomial",
+                  "paAtP1": 0.973298559,
+                  "paAtP2": 0.095068735,
+                  "producersRisk": 0.026701441,
+                  "consumersRisk": 0.095068735,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 93,
+                  "c": 4,
+                  "model": "binomial",
+                  "paAtP1": 0.973298559,
+                  "paAtP2": 0.095068735,
+                  "producersRisk": 0.026701441,
+                  "consumersRisk": 0.095068735,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 106,
+                  "c": 4,
+                  "model": "binomial",
+                  "paAtP1": 0.956820725,
+                  "paAtP2": 0.047496623,
+                  "producersRisk": 0.043179275,
+                  "consumersRisk": 0.047496623,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 106,
+                  "c": 4,
+                  "model": "binomial",
+                  "paAtP1": 0.956820725,
+                  "paAtP2": 0.047496623,
+                  "producersRisk": 0.043179275,
+                  "consumersRisk": 0.047496623,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            }
+          ],
+          "calls": 20
+        },
+        "previousFailure": {
+          "recordedAt": "2026-12-24T07:59:17.269Z",
+          "target": "https://lotgate-oracle.pages.dev/",
+          "manifestHash": "2cd53d297401eafcbd325a33b32857c83e9b2758371ee4e4a5f9e11357753e2c",
+          "excludedActions": [],
+          "action": "design_plan",
+          "training": [
+            {
+              "p1": 0.01,
+              "p2": 0.06,
+              "alpha": 0.05,
+              "beta": 0.1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            },
+            {
+              "p1": 0.02,
+              "p2": 0.09,
+              "alpha": 0.05,
+              "beta": 0.1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            }
+          ],
+          "holdouts": [
+            {
+              "p1": 0.01,
+              "p2": 0.08,
+              "alpha": 0.05,
+              "beta": 0.1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            },
+            {
+              "p1": 0.015,
+              "p2": 0.1,
+              "alpha": 0.05,
+              "beta": 0.1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            },
+            {
+              "p1": 0.025,
+              "p2": 0.12,
+              "alpha": 0.05,
+              "beta": 0.05,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            },
+            {
+              "p1": 0.03,
+              "p2": 0.15,
+              "alpha": 0.05,
+              "beta": 0.1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            }
+          ],
+          "result": {
+            "verified": false,
+            "reason": "At least one unseen example changed or failed.",
+            "policy": null,
+            "candidate": [
+              "p1",
+              "p2"
+            ],
+            "fields": [
+              "p1",
+              "p2",
+              "alpha",
+              "beta"
+            ],
+            "localFields": [
+              "email",
+              "customerRef"
+            ],
+            "baseline": [
+              {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 110,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.974961854,
+                  "paAtP2": 0.098030381,
+                  "producersRisk": 0.025038146,
+                  "consumersRisk": 0.098030381,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 2
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 87,
+                  "c": 4,
+                  "model": "binomial",
+                  "paAtP1": 0.969296892,
+                  "paAtP2": 0.098844142,
+                  "producersRisk": 0.030703108,
+                  "consumersRisk": 0.098844142,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 1
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 65,
+                  "c": 2,
+                  "model": "binomial",
+                  "paAtP1": 0.972406592,
+                  "paAtP2": 0.099098738,
+                  "producersRisk": 0.027593408,
+                  "consumersRisk": 0.099098738,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 52,
+                  "c": 2,
+                  "model": "binomial",
+                  "paAtP1": 0.956700284,
+                  "paAtP2": 0.096633285,
+                  "producersRisk": 0.043299716,
+                  "consumersRisk": 0.096633285,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 74,
+                  "c": 4,
+                  "model": "binomial",
+                  "paAtP1": 0.961949821,
+                  "paAtP2": 0.048594547,
+                  "producersRisk": 0.038050179,
+                  "consumersRisk": 0.048594547,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "p1",
+                  "p2",
+                  "alpha",
+                  "beta"
+                ],
+                "value": {
+                  "found": true,
+                  "n": 43,
+                  "c": 3,
+                  "model": "binomial",
+                  "paAtP1": 0.960461681,
+                  "paAtP2": 0.096440229,
+                  "producersRisk": 0.039538319,
+                  "consumersRisk": 0.096440229,
+                  "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                },
+                "durationMs": 0
+              }
+            ],
+            "attempts": [
+              {
+                "keys": [],
+                "status": "schema rejected"
+              },
+              {
+                "keys": [
+                  "p1"
+                ],
+                "status": "schema rejected"
+              },
+              {
+                "keys": [
+                  "p2"
+                ],
+                "status": "schema rejected"
+              },
+              {
+                "keys": [
+                  "alpha"
+                ],
+                "status": "schema rejected"
+              },
+              {
+                "keys": [
+                  "beta"
+                ],
+                "status": "schema rejected"
+              },
+              {
+                "keys": [
+                  "p1",
+                  "p2"
+                ],
+                "status": "matched",
+                "results": [
+                  {
+                    "ok": true,
+                    "fields": [
+                      "p1",
+                      "p2"
+                    ],
+                    "value": {
+                      "found": true,
+                      "n": 110,
+                      "c": 3,
+                      "model": "binomial",
+                      "paAtP1": 0.974961854,
+                      "paAtP2": 0.098030381,
+                      "producersRisk": 0.025038146,
+                      "consumersRisk": 0.098030381,
+                      "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                    },
+                    "durationMs": 0
+                  },
+                  {
+                    "ok": true,
+                    "fields": [
+                      "p1",
+                      "p2"
+                    ],
+                    "value": {
+                      "found": true,
+                      "n": 87,
+                      "c": 4,
+                      "model": "binomial",
+                      "paAtP1": 0.969296892,
+                      "paAtP2": 0.098844142,
+                      "producersRisk": 0.030703108,
+                      "consumersRisk": 0.098844142,
+                      "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                    },
+                    "durationMs": 0
+                  }
+                ]
+              }
+            ],
+            "pairs": [
+              {
+                "expected": {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "alpha",
+                    "beta"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 65,
+                    "c": 2,
+                    "model": "binomial",
+                    "paAtP1": 0.972406592,
+                    "paAtP2": 0.099098738,
+                    "producersRisk": 0.027593408,
+                    "consumersRisk": 0.099098738,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                "actual": {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 65,
+                    "c": 2,
+                    "model": "binomial",
+                    "paAtP1": 0.972406592,
+                    "paAtP2": 0.099098738,
+                    "producersRisk": 0.027593408,
+                    "consumersRisk": 0.099098738,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                "match": true
+              },
+              {
+                "expected": {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "alpha",
+                    "beta"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 52,
+                    "c": 2,
+                    "model": "binomial",
+                    "paAtP1": 0.956700284,
+                    "paAtP2": 0.096633285,
+                    "producersRisk": 0.043299716,
+                    "consumersRisk": 0.096633285,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                "actual": {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 52,
+                    "c": 2,
+                    "model": "binomial",
+                    "paAtP1": 0.956700284,
+                    "paAtP2": 0.096633285,
+                    "producersRisk": 0.043299716,
+                    "consumersRisk": 0.096633285,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                "match": true
+              },
+              {
+                "expected": {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "alpha",
+                    "beta"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 74,
+                    "c": 4,
+                    "model": "binomial",
+                    "paAtP1": 0.961949821,
+                    "paAtP2": 0.048594547,
+                    "producersRisk": 0.038050179,
+                    "consumersRisk": 0.048594547,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                "actual": {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 54,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.953976104,
+                    "paAtP2": 0.098334629,
+                    "producersRisk": 0.046023896,
+                    "consumersRisk": 0.098334629,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                "match": false
+              },
+              {
+                "expected": {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2",
+                    "alpha",
+                    "beta"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 43,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.960461681,
+                    "paAtP2": 0.096440229,
+                    "producersRisk": 0.039538319,
+                    "consumersRisk": 0.096440229,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 0
+                },
+                "actual": {
+                  "ok": true,
+                  "fields": [
+                    "p1",
+                    "p2"
+                  ],
+                  "value": {
+                    "found": true,
+                    "n": 43,
+                    "c": 3,
+                    "model": "binomial",
+                    "paAtP1": 0.960461681,
+                    "paAtP2": 0.096440229,
+                    "producersRisk": 0.039538319,
+                    "consumersRisk": 0.096440229,
+                    "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+                  },
+                  "durationMs": 1
+                },
+                "match": true
+              }
+            ],
+            "calls": 12
+          }
+        }
+      },
+      "callerSpec": {
+        "name": "quality_planner",
+        "allow": {
+          "to_downstream": {
+            "sly_data": [
+              "p1",
+              "p2",
+              "beta"
+            ]
+          }
+        }
+      },
+      "deliveries": [
+        {
+          "input": {
+            "p1": 0.022,
+            "p2": 0.095,
+            "alpha": 0.05,
+            "beta": 0.1
+          },
+          "sent": {
+            "p1": 0.022,
+            "p2": 0.095,
+            "beta": 0.1
+          },
+          "expected": {
+            "found": true,
+            "n": 83,
+            "c": 4,
+            "model": "binomial",
+            "paAtP1": 0.963482095,
+            "paAtP2": 0.095002529,
+            "producersRisk": 0.036517905,
+            "consumersRisk": 0.095002529,
+            "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+          },
+          "actual": {
+            "found": true,
+            "n": 83,
+            "c": 4,
+            "model": "binomial",
+            "paAtP1": 0.963482095,
+            "paAtP2": 0.095002529,
+            "producersRisk": 0.036517905,
+            "consumersRisk": 0.095002529,
+            "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+          },
+          "match": true
+        },
+        {
+          "input": {
+            "p1": 0.022,
+            "p2": 0.095,
+            "alpha": 0.05,
+            "beta": 0.05
+          },
+          "sent": {
+            "p1": 0.022,
+            "p2": 0.095,
+            "beta": 0.05
+          },
+          "expected": {
+            "found": true,
+            "n": 108,
+            "c": 5,
+            "model": "binomial",
+            "paAtP1": 0.967455076,
+            "paAtP2": 0.049578249,
+            "producersRisk": 0.032544924,
+            "consumersRisk": 0.049578249,
+            "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+          },
+          "actual": {
+            "found": true,
+            "n": 108,
+            "c": 5,
+            "model": "binomial",
+            "paAtP1": 0.967455076,
+            "paAtP2": 0.049578249,
+            "producersRisk": 0.032544924,
+            "consumersRisk": 0.049578249,
+            "note": "Smallest n, then smallest c, with Pa(p1) >= 1-alpha and Pa(p2) <= beta. Computed from first principles."
+          },
+          "match": true
+        }
+      ],
+      "scope": "Scripted caller in the local browser, reference remote dispatcher, local adapter, fresh independent HTTPS action bridge. No external developer or model."
+    },
+    {
+      "name": "mixedLoad",
+      "root": "https://modelspec-atlas.vercel.app/",
+      "initial": {
+        "recordedAt": "2026-12-24T07:59:18.383Z",
+        "target": "https://modelspec-atlas.vercel.app/",
+        "manifestHash": "10e52918f65b314b4717dabb73b5334341d3f6a246f1181250a90cecb822983b",
+        "excludedActions": [],
+        "action": "calculate_model_vram",
+        "training": [
+          {
+            "modelId": "qwen3-8b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "gemma-3-12b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          }
+        ],
+        "holdouts": [
+          {
+            "modelId": "qwen3-14b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "mistral-small-3.1-24b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "llama-3.3-70b",
+            "kvQuant": "FP16",
+            "concurrency": 4,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "qwen3-30b-a3b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          }
+        ],
+        "result": {
+          "verified": false,
+          "reason": "At least one unseen example changed or failed.",
+          "policy": null,
+          "candidate": [
+            "modelId"
+          ],
+          "fields": [
+            "modelId",
+            "kvQuant",
+            "concurrency"
+          ],
+          "localFields": [
+            "email",
+            "customerRef"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 0.35,
+                "modelId": "qwen3-8b",
+                "modelName": "Qwen3-8B",
+                "architecture": "Dense",
+                "totalParamsB": 8.2,
+                "activeParamsB": 8.2,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 147456,
+                "weightsGb": 4.97,
+                "activeWeightsGb": 4.97,
+                "kvCacheGb": 1.21,
+                "runtimeOverheadGb": 0.95,
+                "totalRequiredGb": 7.13,
+                "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+              },
+              "durationMs": 2
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Gemma Terms",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 0.5,
+                "modelId": "gemma-3-12b",
+                "modelName": "Gemma-3-12B-IT",
+                "architecture": "Dense",
+                "totalParamsB": 12.2,
+                "activeParamsB": 12.2,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 393216,
+                "weightsGb": 7.4,
+                "activeWeightsGb": 7.4,
+                "kvCacheGb": 3.22,
+                "runtimeOverheadGb": 1.01,
+                "totalRequiredGb": 11.63,
+                "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 0.65,
+                "modelId": "qwen3-14b",
+                "modelName": "Qwen3-14B",
+                "architecture": "Dense",
+                "totalParamsB": 14.8,
+                "activeParamsB": 14.8,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 163840,
+                "weightsGb": 8.97,
+                "activeWeightsGb": 8.97,
+                "kvCacheGb": 1.34,
+                "runtimeOverheadGb": 1.05,
+                "totalRequiredGb": 11.37,
+                "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1,
+                "modelId": "mistral-small-3.1-24b",
+                "modelName": "Mistral-Small-3.1-24B",
+                "architecture": "Dense",
+                "totalParamsB": 24,
+                "activeParamsB": 24,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 163840,
+                "weightsGb": 14.55,
+                "activeWeightsGb": 14.55,
+                "kvCacheGb": 1.34,
+                "runtimeOverheadGb": 1.19,
+                "totalRequiredGb": 17.08,
+                "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Llama 3.3 Community",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.95,
+                "modelId": "llama-3.3-70b",
+                "modelName": "Llama-3.3-70B-Instruct",
+                "architecture": "Dense",
+                "totalParamsB": 70.6,
+                "activeParamsB": 70.6,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 4,
+                "gpuCount": 1,
+                "kvBytesPerToken": 327680,
+                "weightsGb": 42.8,
+                "activeWeightsGb": 42.8,
+                "kvCacheGb": 10.74,
+                "runtimeOverheadGb": 2.43,
+                "totalRequiredGb": 55.97,
+                "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 0.75,
+                "modelId": "qwen3-30b-a3b",
+                "modelName": "Qwen3-30B-A3B",
+                "architecture": "MoE",
+                "totalParamsB": 30.5,
+                "activeParamsB": 3.3,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 98304,
+                "weightsGb": 18.49,
+                "activeWeightsGb": 2,
+                "kvCacheGb": 0.81,
+                "runtimeOverheadGb": 0.88,
+                "totalRequiredGb": 20.18,
+                "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "modelId"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.35,
+                    "modelId": "qwen3-8b",
+                    "modelName": "Qwen3-8B",
+                    "architecture": "Dense",
+                    "totalParamsB": 8.2,
+                    "activeParamsB": 8.2,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 147456,
+                    "weightsGb": 4.97,
+                    "activeWeightsGb": 4.97,
+                    "kvCacheGb": 1.21,
+                    "runtimeOverheadGb": 0.95,
+                    "totalRequiredGb": 7.13,
+                    "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Gemma Terms",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.5,
+                    "modelId": "gemma-3-12b",
+                    "modelName": "Gemma-3-12B-IT",
+                    "architecture": "Dense",
+                    "totalParamsB": 12.2,
+                    "activeParamsB": 12.2,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 393216,
+                    "weightsGb": 7.4,
+                    "activeWeightsGb": 7.4,
+                    "kvCacheGb": 3.22,
+                    "runtimeOverheadGb": 1.01,
+                    "totalRequiredGb": 11.63,
+                    "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.65,
+                  "modelId": "qwen3-14b",
+                  "modelName": "Qwen3-14B",
+                  "architecture": "Dense",
+                  "totalParamsB": 14.8,
+                  "activeParamsB": 14.8,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 163840,
+                  "weightsGb": 8.97,
+                  "activeWeightsGb": 8.97,
+                  "kvCacheGb": 1.34,
+                  "runtimeOverheadGb": 1.05,
+                  "totalRequiredGb": 11.37,
+                  "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "modelId"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.65,
+                  "modelId": "qwen3-14b",
+                  "modelName": "Qwen3-14B",
+                  "architecture": "Dense",
+                  "totalParamsB": 14.8,
+                  "activeParamsB": 14.8,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 163840,
+                  "weightsGb": 8.97,
+                  "activeWeightsGb": 8.97,
+                  "kvCacheGb": 1.34,
+                  "runtimeOverheadGb": 1.05,
+                  "totalRequiredGb": 11.37,
+                  "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                },
+                "durationMs": 1
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1,
+                  "modelId": "mistral-small-3.1-24b",
+                  "modelName": "Mistral-Small-3.1-24B",
+                  "architecture": "Dense",
+                  "totalParamsB": 24,
+                  "activeParamsB": 24,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 163840,
+                  "weightsGb": 14.55,
+                  "activeWeightsGb": 14.55,
+                  "kvCacheGb": 1.34,
+                  "runtimeOverheadGb": 1.19,
+                  "totalRequiredGb": 17.08,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "modelId"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1,
+                  "modelId": "mistral-small-3.1-24b",
+                  "modelName": "Mistral-Small-3.1-24B",
+                  "architecture": "Dense",
+                  "totalParamsB": 24,
+                  "activeParamsB": 24,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 163840,
+                  "weightsGb": 14.55,
+                  "activeWeightsGb": 14.55,
+                  "kvCacheGb": 1.34,
+                  "runtimeOverheadGb": 1.19,
+                  "totalRequiredGb": 17.08,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Llama 3.3 Community",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.95,
+                  "modelId": "llama-3.3-70b",
+                  "modelName": "Llama-3.3-70B-Instruct",
+                  "architecture": "Dense",
+                  "totalParamsB": 70.6,
+                  "activeParamsB": 70.6,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 4,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 327680,
+                  "weightsGb": 42.8,
+                  "activeWeightsGb": 42.8,
+                  "kvCacheGb": 10.74,
+                  "runtimeOverheadGb": 2.43,
+                  "totalRequiredGb": 55.97,
+                  "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "modelId"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Llama 3.3 Community",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.95,
+                  "modelId": "llama-3.3-70b",
+                  "modelName": "Llama-3.3-70B-Instruct",
+                  "architecture": "Dense",
+                  "totalParamsB": 70.6,
+                  "activeParamsB": 70.6,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 327680,
+                  "weightsGb": 42.8,
+                  "activeWeightsGb": 42.8,
+                  "kvCacheGb": 2.68,
+                  "runtimeOverheadGb": 1.89,
+                  "totalRequiredGb": 47.37,
+                  "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                },
+                "durationMs": 0
+              },
+              "match": false
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.75,
+                  "modelId": "qwen3-30b-a3b",
+                  "modelName": "Qwen3-30B-A3B",
+                  "architecture": "MoE",
+                  "totalParamsB": 30.5,
+                  "activeParamsB": 3.3,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 98304,
+                  "weightsGb": 18.49,
+                  "activeWeightsGb": 2,
+                  "kvCacheGb": 0.81,
+                  "runtimeOverheadGb": 0.88,
+                  "totalRequiredGb": 20.18,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "modelId"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.75,
+                  "modelId": "qwen3-30b-a3b",
+                  "modelName": "Qwen3-30B-A3B",
+                  "architecture": "MoE",
+                  "totalParamsB": 30.5,
+                  "activeParamsB": 3.3,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 98304,
+                  "weightsGb": 18.49,
+                  "activeWeightsGb": 2,
+                  "kvCacheGb": 0.81,
+                  "runtimeOverheadGb": 0.88,
+                  "totalRequiredGb": 20.18,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            }
+          ],
+          "calls": 12
+        }
+      },
+      "revised": {
+        "recordedAt": "2026-12-24T07:59:18.487Z",
+        "target": "https://modelspec-atlas.vercel.app/",
+        "manifestHash": "10e52918f65b314b4717dabb73b5334341d3f6a246f1181250a90cecb822983b",
+        "excludedActions": [],
+        "action": "calculate_model_vram",
+        "training": [
+          {
+            "modelId": "qwen3-8b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "gemma-3-12b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "llama-3.3-70b",
+            "kvQuant": "FP16",
+            "concurrency": 4,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          }
+        ],
+        "holdouts": [
+          {
+            "modelId": "gemma-3-27b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "gemma-3-27b",
+            "kvQuant": "FP16",
+            "concurrency": 4,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "qwen3-32b",
+            "kvQuant": "FP16",
+            "concurrency": 1,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          },
+          {
+            "modelId": "qwen3-32b",
+            "kvQuant": "FP16",
+            "concurrency": 4,
+            "email": "sample@example.invalid",
+            "customerRef": "SYNTHETIC-ONLY"
+          }
+        ],
+        "result": {
+          "verified": true,
+          "reason": "All training outcomes and held-out outcomes preserved.",
+          "policy": {
+            "allow": {
+              "to_downstream": {
+                "sly_data": [
+                  "modelId",
+                  "concurrency"
+                ]
+              }
+            }
+          },
+          "candidate": [
+            "modelId",
+            "concurrency"
+          ],
+          "fields": [
+            "modelId",
+            "kvQuant",
+            "concurrency"
+          ],
+          "localFields": [
+            "email",
+            "customerRef"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 0.35,
+                "modelId": "qwen3-8b",
+                "modelName": "Qwen3-8B",
+                "architecture": "Dense",
+                "totalParamsB": 8.2,
+                "activeParamsB": 8.2,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 147456,
+                "weightsGb": 4.97,
+                "activeWeightsGb": 4.97,
+                "kvCacheGb": 1.21,
+                "runtimeOverheadGb": 0.95,
+                "totalRequiredGb": 7.13,
+                "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+              },
+              "durationMs": 1
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Gemma Terms",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 0.5,
+                "modelId": "gemma-3-12b",
+                "modelName": "Gemma-3-12B-IT",
+                "architecture": "Dense",
+                "totalParamsB": 12.2,
+                "activeParamsB": 12.2,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 393216,
+                "weightsGb": 7.4,
+                "activeWeightsGb": 7.4,
+                "kvCacheGb": 3.22,
+                "runtimeOverheadGb": 1.01,
+                "totalRequiredGb": 11.63,
+                "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Llama 3.3 Community",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.95,
+                "modelId": "llama-3.3-70b",
+                "modelName": "Llama-3.3-70B-Instruct",
+                "architecture": "Dense",
+                "totalParamsB": 70.6,
+                "activeParamsB": 70.6,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 4,
+                "gpuCount": 1,
+                "kvBytesPerToken": 327680,
+                "weightsGb": 42.8,
+                "activeWeightsGb": 42.8,
+                "kvCacheGb": 10.74,
+                "runtimeOverheadGb": 2.43,
+                "totalRequiredGb": 55.97,
+                "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Gemma Terms",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.15,
+                "modelId": "gemma-3-27b",
+                "modelName": "Gemma-3-27B-IT",
+                "architecture": "Dense",
+                "totalParamsB": 27.4,
+                "activeParamsB": 27.4,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 507904,
+                "weightsGb": 16.61,
+                "activeWeightsGb": 16.61,
+                "kvCacheGb": 4.16,
+                "runtimeOverheadGb": 1.24,
+                "totalRequiredGb": 22.01,
+                "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Gemma Terms",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.15,
+                "modelId": "gemma-3-27b",
+                "modelName": "Gemma-3-27B-IT",
+                "architecture": "Dense",
+                "totalParamsB": 27.4,
+                "activeParamsB": 27.4,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 4,
+                "gpuCount": 1,
+                "kvBytesPerToken": 507904,
+                "weightsGb": 16.61,
+                "activeWeightsGb": 16.61,
+                "kvCacheGb": 16.64,
+                "runtimeOverheadGb": 1.78,
+                "totalRequiredGb": 35.04,
+                "recommendedTier": "48 GB VRAM (Dual 24 GB or 64 GB Unified)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.4,
+                "modelId": "qwen3-32b",
+                "modelName": "Qwen3-32B",
+                "architecture": "Dense",
+                "totalParamsB": 32.8,
+                "activeParamsB": 32.8,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 262144,
+                "weightsGb": 19.88,
+                "activeWeightsGb": 19.88,
+                "kvCacheGb": 2.15,
+                "runtimeOverheadGb": 1.32,
+                "totalRequiredGb": 23.35,
+                "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.4,
+                "modelId": "qwen3-32b",
+                "modelName": "Qwen3-32B",
+                "architecture": "Dense",
+                "totalParamsB": 32.8,
+                "activeParamsB": 32.8,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 4,
+                "gpuCount": 1,
+                "kvBytesPerToken": 262144,
+                "weightsGb": 19.88,
+                "activeWeightsGb": 19.88,
+                "kvCacheGb": 8.59,
+                "runtimeOverheadGb": 1.86,
+                "totalRequiredGb": 30.34,
+                "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "modelId"
+              ],
+              "status": "changed",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.35,
+                    "modelId": "qwen3-8b",
+                    "modelName": "Qwen3-8B",
+                    "architecture": "Dense",
+                    "totalParamsB": 8.2,
+                    "activeParamsB": 8.2,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 147456,
+                    "weightsGb": 4.97,
+                    "activeWeightsGb": 4.97,
+                    "kvCacheGb": 1.21,
+                    "runtimeOverheadGb": 0.95,
+                    "totalRequiredGb": 7.13,
+                    "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Gemma Terms",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.5,
+                    "modelId": "gemma-3-12b",
+                    "modelName": "Gemma-3-12B-IT",
+                    "architecture": "Dense",
+                    "totalParamsB": 12.2,
+                    "activeParamsB": 12.2,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 393216,
+                    "weightsGb": 7.4,
+                    "activeWeightsGb": 7.4,
+                    "kvCacheGb": 3.22,
+                    "runtimeOverheadGb": 1.01,
+                    "totalRequiredGb": 11.63,
+                    "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Llama 3.3 Community",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 1.95,
+                    "modelId": "llama-3.3-70b",
+                    "modelName": "Llama-3.3-70B-Instruct",
+                    "architecture": "Dense",
+                    "totalParamsB": 70.6,
+                    "activeParamsB": 70.6,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 327680,
+                    "weightsGb": 42.8,
+                    "activeWeightsGb": 42.8,
+                    "kvCacheGb": 2.68,
+                    "runtimeOverheadGb": 1.89,
+                    "totalRequiredGb": 47.37,
+                    "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                  },
+                  "durationMs": 0
+                }
+              ]
+            },
+            {
+              "keys": [
+                "kvQuant"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "concurrency"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "modelId",
+                "kvQuant"
+              ],
+              "status": "changed",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "kvQuant"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.35,
+                    "modelId": "qwen3-8b",
+                    "modelName": "Qwen3-8B",
+                    "architecture": "Dense",
+                    "totalParamsB": 8.2,
+                    "activeParamsB": 8.2,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 147456,
+                    "weightsGb": 4.97,
+                    "activeWeightsGb": 4.97,
+                    "kvCacheGb": 1.21,
+                    "runtimeOverheadGb": 0.95,
+                    "totalRequiredGb": 7.13,
+                    "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "kvQuant"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Gemma Terms",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.5,
+                    "modelId": "gemma-3-12b",
+                    "modelName": "Gemma-3-12B-IT",
+                    "architecture": "Dense",
+                    "totalParamsB": 12.2,
+                    "activeParamsB": 12.2,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 393216,
+                    "weightsGb": 7.4,
+                    "activeWeightsGb": 7.4,
+                    "kvCacheGb": 3.22,
+                    "runtimeOverheadGb": 1.01,
+                    "totalRequiredGb": 11.63,
+                    "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "kvQuant"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Llama 3.3 Community",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 1.95,
+                    "modelId": "llama-3.3-70b",
+                    "modelName": "Llama-3.3-70B-Instruct",
+                    "architecture": "Dense",
+                    "totalParamsB": 70.6,
+                    "activeParamsB": 70.6,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 327680,
+                    "weightsGb": 42.8,
+                    "activeWeightsGb": 42.8,
+                    "kvCacheGb": 2.68,
+                    "runtimeOverheadGb": 1.89,
+                    "totalRequiredGb": 47.37,
+                    "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                  },
+                  "durationMs": 0
+                }
+              ]
+            },
+            {
+              "keys": [
+                "modelId",
+                "concurrency"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "concurrency"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.35,
+                    "modelId": "qwen3-8b",
+                    "modelName": "Qwen3-8B",
+                    "architecture": "Dense",
+                    "totalParamsB": 8.2,
+                    "activeParamsB": 8.2,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 147456,
+                    "weightsGb": 4.97,
+                    "activeWeightsGb": 4.97,
+                    "kvCacheGb": 1.21,
+                    "runtimeOverheadGb": 0.95,
+                    "totalRequiredGb": 7.13,
+                    "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "concurrency"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Gemma Terms",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.5,
+                    "modelId": "gemma-3-12b",
+                    "modelName": "Gemma-3-12B-IT",
+                    "architecture": "Dense",
+                    "totalParamsB": 12.2,
+                    "activeParamsB": 12.2,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 393216,
+                    "weightsGb": 7.4,
+                    "activeWeightsGb": 7.4,
+                    "kvCacheGb": 3.22,
+                    "runtimeOverheadGb": 1.01,
+                    "totalRequiredGb": 11.63,
+                    "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "concurrency"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Llama 3.3 Community",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 1.95,
+                    "modelId": "llama-3.3-70b",
+                    "modelName": "Llama-3.3-70B-Instruct",
+                    "architecture": "Dense",
+                    "totalParamsB": 70.6,
+                    "activeParamsB": 70.6,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 4,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 327680,
+                    "weightsGb": 42.8,
+                    "activeWeightsGb": 42.8,
+                    "kvCacheGb": 10.74,
+                    "runtimeOverheadGb": 2.43,
+                    "totalRequiredGb": 55.97,
+                    "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Gemma Terms",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.15,
+                  "modelId": "gemma-3-27b",
+                  "modelName": "Gemma-3-27B-IT",
+                  "architecture": "Dense",
+                  "totalParamsB": 27.4,
+                  "activeParamsB": 27.4,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 507904,
+                  "weightsGb": 16.61,
+                  "activeWeightsGb": 16.61,
+                  "kvCacheGb": 4.16,
+                  "runtimeOverheadGb": 1.24,
+                  "totalRequiredGb": 22.01,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Gemma Terms",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.15,
+                  "modelId": "gemma-3-27b",
+                  "modelName": "Gemma-3-27B-IT",
+                  "architecture": "Dense",
+                  "totalParamsB": 27.4,
+                  "activeParamsB": 27.4,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 507904,
+                  "weightsGb": 16.61,
+                  "activeWeightsGb": 16.61,
+                  "kvCacheGb": 4.16,
+                  "runtimeOverheadGb": 1.24,
+                  "totalRequiredGb": 22.01,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Gemma Terms",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.15,
+                  "modelId": "gemma-3-27b",
+                  "modelName": "Gemma-3-27B-IT",
+                  "architecture": "Dense",
+                  "totalParamsB": 27.4,
+                  "activeParamsB": 27.4,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 4,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 507904,
+                  "weightsGb": 16.61,
+                  "activeWeightsGb": 16.61,
+                  "kvCacheGb": 16.64,
+                  "runtimeOverheadGb": 1.78,
+                  "totalRequiredGb": 35.04,
+                  "recommendedTier": "48 GB VRAM (Dual 24 GB or 64 GB Unified)"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Gemma Terms",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.15,
+                  "modelId": "gemma-3-27b",
+                  "modelName": "Gemma-3-27B-IT",
+                  "architecture": "Dense",
+                  "totalParamsB": 27.4,
+                  "activeParamsB": 27.4,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 4,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 507904,
+                  "weightsGb": 16.61,
+                  "activeWeightsGb": 16.61,
+                  "kvCacheGb": 16.64,
+                  "runtimeOverheadGb": 1.78,
+                  "totalRequiredGb": 35.04,
+                  "recommendedTier": "48 GB VRAM (Dual 24 GB or 64 GB Unified)"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.4,
+                  "modelId": "qwen3-32b",
+                  "modelName": "Qwen3-32B",
+                  "architecture": "Dense",
+                  "totalParamsB": 32.8,
+                  "activeParamsB": 32.8,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 262144,
+                  "weightsGb": 19.88,
+                  "activeWeightsGb": 19.88,
+                  "kvCacheGb": 2.15,
+                  "runtimeOverheadGb": 1.32,
+                  "totalRequiredGb": 23.35,
+                  "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.4,
+                  "modelId": "qwen3-32b",
+                  "modelName": "Qwen3-32B",
+                  "architecture": "Dense",
+                  "totalParamsB": 32.8,
+                  "activeParamsB": 32.8,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 262144,
+                  "weightsGb": 19.88,
+                  "activeWeightsGb": 19.88,
+                  "kvCacheGb": 2.15,
+                  "runtimeOverheadGb": 1.32,
+                  "totalRequiredGb": 23.35,
+                  "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.4,
+                  "modelId": "qwen3-32b",
+                  "modelName": "Qwen3-32B",
+                  "architecture": "Dense",
+                  "totalParamsB": 32.8,
+                  "activeParamsB": 32.8,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 4,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 262144,
+                  "weightsGb": 19.88,
+                  "activeWeightsGb": 19.88,
+                  "kvCacheGb": 8.59,
+                  "runtimeOverheadGb": 1.86,
+                  "totalRequiredGb": 30.34,
+                  "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.4,
+                  "modelId": "qwen3-32b",
+                  "modelName": "Qwen3-32B",
+                  "architecture": "Dense",
+                  "totalParamsB": 32.8,
+                  "activeParamsB": 32.8,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 4,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 262144,
+                  "weightsGb": 19.88,
+                  "activeWeightsGb": 19.88,
+                  "kvCacheGb": 8.59,
+                  "runtimeOverheadGb": 1.86,
+                  "totalRequiredGb": 30.34,
+                  "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            }
+          ],
+          "calls": 20
+        },
+        "previousFailure": {
+          "recordedAt": "2026-12-24T07:59:18.383Z",
+          "target": "https://modelspec-atlas.vercel.app/",
+          "manifestHash": "10e52918f65b314b4717dabb73b5334341d3f6a246f1181250a90cecb822983b",
+          "excludedActions": [],
+          "action": "calculate_model_vram",
+          "training": [
+            {
+              "modelId": "qwen3-8b",
+              "kvQuant": "FP16",
+              "concurrency": 1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            },
+            {
+              "modelId": "gemma-3-12b",
+              "kvQuant": "FP16",
+              "concurrency": 1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            }
+          ],
+          "holdouts": [
+            {
+              "modelId": "qwen3-14b",
+              "kvQuant": "FP16",
+              "concurrency": 1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            },
+            {
+              "modelId": "mistral-small-3.1-24b",
+              "kvQuant": "FP16",
+              "concurrency": 1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            },
+            {
+              "modelId": "llama-3.3-70b",
+              "kvQuant": "FP16",
+              "concurrency": 4,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            },
+            {
+              "modelId": "qwen3-30b-a3b",
+              "kvQuant": "FP16",
+              "concurrency": 1,
+              "email": "sample@example.invalid",
+              "customerRef": "SYNTHETIC-ONLY"
+            }
+          ],
+          "result": {
+            "verified": false,
+            "reason": "At least one unseen example changed or failed.",
+            "policy": null,
+            "candidate": [
+              "modelId"
+            ],
+            "fields": [
+              "modelId",
+              "kvQuant",
+              "concurrency"
+            ],
+            "localFields": [
+              "email",
+              "customerRef"
+            ],
+            "baseline": [
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.35,
+                  "modelId": "qwen3-8b",
+                  "modelName": "Qwen3-8B",
+                  "architecture": "Dense",
+                  "totalParamsB": 8.2,
+                  "activeParamsB": 8.2,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 147456,
+                  "weightsGb": 4.97,
+                  "activeWeightsGb": 4.97,
+                  "kvCacheGb": 1.21,
+                  "runtimeOverheadGb": 0.95,
+                  "totalRequiredGb": 7.13,
+                  "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                },
+                "durationMs": 2
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Gemma Terms",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.5,
+                  "modelId": "gemma-3-12b",
+                  "modelName": "Gemma-3-12B-IT",
+                  "architecture": "Dense",
+                  "totalParamsB": 12.2,
+                  "activeParamsB": 12.2,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 393216,
+                  "weightsGb": 7.4,
+                  "activeWeightsGb": 7.4,
+                  "kvCacheGb": 3.22,
+                  "runtimeOverheadGb": 1.01,
+                  "totalRequiredGb": 11.63,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.65,
+                  "modelId": "qwen3-14b",
+                  "modelName": "Qwen3-14B",
+                  "architecture": "Dense",
+                  "totalParamsB": 14.8,
+                  "activeParamsB": 14.8,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 163840,
+                  "weightsGb": 8.97,
+                  "activeWeightsGb": 8.97,
+                  "kvCacheGb": 1.34,
+                  "runtimeOverheadGb": 1.05,
+                  "totalRequiredGb": 11.37,
+                  "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1,
+                  "modelId": "mistral-small-3.1-24b",
+                  "modelName": "Mistral-Small-3.1-24B",
+                  "architecture": "Dense",
+                  "totalParamsB": 24,
+                  "activeParamsB": 24,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 163840,
+                  "weightsGb": 14.55,
+                  "activeWeightsGb": 14.55,
+                  "kvCacheGb": 1.34,
+                  "runtimeOverheadGb": 1.19,
+                  "totalRequiredGb": 17.08,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Llama 3.3 Community",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.95,
+                  "modelId": "llama-3.3-70b",
+                  "modelName": "Llama-3.3-70B-Instruct",
+                  "architecture": "Dense",
+                  "totalParamsB": 70.6,
+                  "activeParamsB": 70.6,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 4,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 327680,
+                  "weightsGb": 42.8,
+                  "activeWeightsGb": 42.8,
+                  "kvCacheGb": 10.74,
+                  "runtimeOverheadGb": 2.43,
+                  "totalRequiredGb": 55.97,
+                  "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.75,
+                  "modelId": "qwen3-30b-a3b",
+                  "modelName": "Qwen3-30B-A3B",
+                  "architecture": "MoE",
+                  "totalParamsB": 30.5,
+                  "activeParamsB": 3.3,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 98304,
+                  "weightsGb": 18.49,
+                  "activeWeightsGb": 2,
+                  "kvCacheGb": 0.81,
+                  "runtimeOverheadGb": 0.88,
+                  "totalRequiredGb": 20.18,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              }
+            ],
+            "attempts": [
+              {
+                "keys": [],
+                "status": "schema rejected"
+              },
+              {
+                "keys": [
+                  "modelId"
+                ],
+                "status": "matched",
+                "results": [
+                  {
+                    "ok": true,
+                    "fields": [
+                      "modelId"
+                    ],
+                    "value": {
+                      "ok": true,
+                      "license": "Apache-2.0",
+                      "toolCalling": true,
+                      "cloudRefPer1MUsd": 0.35,
+                      "modelId": "qwen3-8b",
+                      "modelName": "Qwen3-8B",
+                      "architecture": "Dense",
+                      "totalParamsB": 8.2,
+                      "activeParamsB": 8.2,
+                      "quant": "Q4_K_M",
+                      "quantLabel": "Q4_K_M (GGUF)",
+                      "bpw": 4.85,
+                      "qualityRetention": 0.955,
+                      "kvQuant": "FP16",
+                      "contextLength": 8192,
+                      "concurrency": 1,
+                      "gpuCount": 1,
+                      "kvBytesPerToken": 147456,
+                      "weightsGb": 4.97,
+                      "activeWeightsGb": 4.97,
+                      "kvCacheGb": 1.21,
+                      "runtimeOverheadGb": 0.95,
+                      "totalRequiredGb": 7.13,
+                      "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                    },
+                    "durationMs": 0
+                  },
+                  {
+                    "ok": true,
+                    "fields": [
+                      "modelId"
+                    ],
+                    "value": {
+                      "ok": true,
+                      "license": "Gemma Terms",
+                      "toolCalling": true,
+                      "cloudRefPer1MUsd": 0.5,
+                      "modelId": "gemma-3-12b",
+                      "modelName": "Gemma-3-12B-IT",
+                      "architecture": "Dense",
+                      "totalParamsB": 12.2,
+                      "activeParamsB": 12.2,
+                      "quant": "Q4_K_M",
+                      "quantLabel": "Q4_K_M (GGUF)",
+                      "bpw": 4.85,
+                      "qualityRetention": 0.955,
+                      "kvQuant": "FP16",
+                      "contextLength": 8192,
+                      "concurrency": 1,
+                      "gpuCount": 1,
+                      "kvBytesPerToken": 393216,
+                      "weightsGb": 7.4,
+                      "activeWeightsGb": 7.4,
+                      "kvCacheGb": 3.22,
+                      "runtimeOverheadGb": 1.01,
+                      "totalRequiredGb": 11.63,
+                      "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                    },
+                    "durationMs": 0
+                  }
+                ]
+              }
+            ],
+            "pairs": [
+              {
+                "expected": {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "kvQuant",
+                    "concurrency"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.65,
+                    "modelId": "qwen3-14b",
+                    "modelName": "Qwen3-14B",
+                    "architecture": "Dense",
+                    "totalParamsB": 14.8,
+                    "activeParamsB": 14.8,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 163840,
+                    "weightsGb": 8.97,
+                    "activeWeightsGb": 8.97,
+                    "kvCacheGb": 1.34,
+                    "runtimeOverheadGb": 1.05,
+                    "totalRequiredGb": 11.37,
+                    "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                  },
+                  "durationMs": 0
+                },
+                "actual": {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.65,
+                    "modelId": "qwen3-14b",
+                    "modelName": "Qwen3-14B",
+                    "architecture": "Dense",
+                    "totalParamsB": 14.8,
+                    "activeParamsB": 14.8,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 163840,
+                    "weightsGb": 8.97,
+                    "activeWeightsGb": 8.97,
+                    "kvCacheGb": 1.34,
+                    "runtimeOverheadGb": 1.05,
+                    "totalRequiredGb": 11.37,
+                    "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                  },
+                  "durationMs": 1
+                },
+                "match": true
+              },
+              {
+                "expected": {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "kvQuant",
+                    "concurrency"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 1,
+                    "modelId": "mistral-small-3.1-24b",
+                    "modelName": "Mistral-Small-3.1-24B",
+                    "architecture": "Dense",
+                    "totalParamsB": 24,
+                    "activeParamsB": 24,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 163840,
+                    "weightsGb": 14.55,
+                    "activeWeightsGb": 14.55,
+                    "kvCacheGb": 1.34,
+                    "runtimeOverheadGb": 1.19,
+                    "totalRequiredGb": 17.08,
+                    "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                  },
+                  "durationMs": 0
+                },
+                "actual": {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 1,
+                    "modelId": "mistral-small-3.1-24b",
+                    "modelName": "Mistral-Small-3.1-24B",
+                    "architecture": "Dense",
+                    "totalParamsB": 24,
+                    "activeParamsB": 24,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 163840,
+                    "weightsGb": 14.55,
+                    "activeWeightsGb": 14.55,
+                    "kvCacheGb": 1.34,
+                    "runtimeOverheadGb": 1.19,
+                    "totalRequiredGb": 17.08,
+                    "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                  },
+                  "durationMs": 0
+                },
+                "match": true
+              },
+              {
+                "expected": {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "kvQuant",
+                    "concurrency"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Llama 3.3 Community",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 1.95,
+                    "modelId": "llama-3.3-70b",
+                    "modelName": "Llama-3.3-70B-Instruct",
+                    "architecture": "Dense",
+                    "totalParamsB": 70.6,
+                    "activeParamsB": 70.6,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 4,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 327680,
+                    "weightsGb": 42.8,
+                    "activeWeightsGb": 42.8,
+                    "kvCacheGb": 10.74,
+                    "runtimeOverheadGb": 2.43,
+                    "totalRequiredGb": 55.97,
+                    "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                  },
+                  "durationMs": 0
+                },
+                "actual": {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Llama 3.3 Community",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 1.95,
+                    "modelId": "llama-3.3-70b",
+                    "modelName": "Llama-3.3-70B-Instruct",
+                    "architecture": "Dense",
+                    "totalParamsB": 70.6,
+                    "activeParamsB": 70.6,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 327680,
+                    "weightsGb": 42.8,
+                    "activeWeightsGb": 42.8,
+                    "kvCacheGb": 2.68,
+                    "runtimeOverheadGb": 1.89,
+                    "totalRequiredGb": 47.37,
+                    "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                  },
+                  "durationMs": 0
+                },
+                "match": false
+              },
+              {
+                "expected": {
+                  "ok": true,
+                  "fields": [
+                    "modelId",
+                    "kvQuant",
+                    "concurrency"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.75,
+                    "modelId": "qwen3-30b-a3b",
+                    "modelName": "Qwen3-30B-A3B",
+                    "architecture": "MoE",
+                    "totalParamsB": 30.5,
+                    "activeParamsB": 3.3,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 98304,
+                    "weightsGb": 18.49,
+                    "activeWeightsGb": 2,
+                    "kvCacheGb": 0.81,
+                    "runtimeOverheadGb": 0.88,
+                    "totalRequiredGb": 20.18,
+                    "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                  },
+                  "durationMs": 0
+                },
+                "actual": {
+                  "ok": true,
+                  "fields": [
+                    "modelId"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "license": "Apache-2.0",
+                    "toolCalling": true,
+                    "cloudRefPer1MUsd": 0.75,
+                    "modelId": "qwen3-30b-a3b",
+                    "modelName": "Qwen3-30B-A3B",
+                    "architecture": "MoE",
+                    "totalParamsB": 30.5,
+                    "activeParamsB": 3.3,
+                    "quant": "Q4_K_M",
+                    "quantLabel": "Q4_K_M (GGUF)",
+                    "bpw": 4.85,
+                    "qualityRetention": 0.955,
+                    "kvQuant": "FP16",
+                    "contextLength": 8192,
+                    "concurrency": 1,
+                    "gpuCount": 1,
+                    "kvBytesPerToken": 98304,
+                    "weightsGb": 18.49,
+                    "activeWeightsGb": 2,
+                    "kvCacheGb": 0.81,
+                    "runtimeOverheadGb": 0.88,
+                    "totalRequiredGb": 20.18,
+                    "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                  },
+                  "durationMs": 0
+                },
+                "match": true
+              }
+            ],
+            "calls": 12
+          }
+        }
+      },
+      "callerSpec": {
+        "name": "capacity_planner",
+        "allow": {
+          "to_downstream": {
+            "sly_data": [
+              "modelId",
+              "concurrency"
+            ]
+          }
+        }
+      },
+      "deliveries": [
+        {
+          "input": {
+            "modelId": "deepseek-r1-distill-32b",
+            "kvQuant": "FP16",
+            "concurrency": 1
+          },
+          "sent": {
+            "modelId": "deepseek-r1-distill-32b",
+            "concurrency": 1
+          },
+          "expected": {
+            "ok": true,
+            "license": "MIT",
+            "toolCalling": false,
+            "cloudRefPer1MUsd": 1.45,
+            "modelId": "deepseek-r1-distill-32b",
+            "modelName": "DeepSeek-R1-Distill-Qwen-32B",
+            "architecture": "Dense",
+            "totalParamsB": 32.8,
+            "activeParamsB": 32.8,
+            "quant": "Q4_K_M",
+            "quantLabel": "Q4_K_M (GGUF)",
+            "bpw": 4.85,
+            "qualityRetention": 0.955,
+            "kvQuant": "FP16",
+            "contextLength": 8192,
+            "concurrency": 1,
+            "gpuCount": 1,
+            "kvBytesPerToken": 262144,
+            "weightsGb": 19.88,
+            "activeWeightsGb": 19.88,
+            "kvCacheGb": 2.15,
+            "runtimeOverheadGb": 1.32,
+            "totalRequiredGb": 23.35,
+            "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+          },
+          "actual": {
+            "ok": true,
+            "license": "MIT",
+            "toolCalling": false,
+            "cloudRefPer1MUsd": 1.45,
+            "modelId": "deepseek-r1-distill-32b",
+            "modelName": "DeepSeek-R1-Distill-Qwen-32B",
+            "architecture": "Dense",
+            "totalParamsB": 32.8,
+            "activeParamsB": 32.8,
+            "quant": "Q4_K_M",
+            "quantLabel": "Q4_K_M (GGUF)",
+            "bpw": 4.85,
+            "qualityRetention": 0.955,
+            "kvQuant": "FP16",
+            "contextLength": 8192,
+            "concurrency": 1,
+            "gpuCount": 1,
+            "kvBytesPerToken": 262144,
+            "weightsGb": 19.88,
+            "activeWeightsGb": 19.88,
+            "kvCacheGb": 2.15,
+            "runtimeOverheadGb": 1.32,
+            "totalRequiredGb": 23.35,
+            "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+          },
+          "match": true
+        },
+        {
+          "input": {
+            "modelId": "deepseek-r1-distill-32b",
+            "kvQuant": "FP16",
+            "concurrency": 4
+          },
+          "sent": {
+            "modelId": "deepseek-r1-distill-32b",
+            "concurrency": 4
+          },
+          "expected": {
+            "ok": true,
+            "license": "MIT",
+            "toolCalling": false,
+            "cloudRefPer1MUsd": 1.45,
+            "modelId": "deepseek-r1-distill-32b",
+            "modelName": "DeepSeek-R1-Distill-Qwen-32B",
+            "architecture": "Dense",
+            "totalParamsB": 32.8,
+            "activeParamsB": 32.8,
+            "quant": "Q4_K_M",
+            "quantLabel": "Q4_K_M (GGUF)",
+            "bpw": 4.85,
+            "qualityRetention": 0.955,
+            "kvQuant": "FP16",
+            "contextLength": 8192,
+            "concurrency": 4,
+            "gpuCount": 1,
+            "kvBytesPerToken": 262144,
+            "weightsGb": 19.88,
+            "activeWeightsGb": 19.88,
+            "kvCacheGb": 8.59,
+            "runtimeOverheadGb": 1.86,
+            "totalRequiredGb": 30.34,
+            "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+          },
+          "actual": {
+            "ok": true,
+            "license": "MIT",
+            "toolCalling": false,
+            "cloudRefPer1MUsd": 1.45,
+            "modelId": "deepseek-r1-distill-32b",
+            "modelName": "DeepSeek-R1-Distill-Qwen-32B",
+            "architecture": "Dense",
+            "totalParamsB": 32.8,
+            "activeParamsB": 32.8,
+            "quant": "Q4_K_M",
+            "quantLabel": "Q4_K_M (GGUF)",
+            "bpw": 4.85,
+            "qualityRetention": 0.955,
+            "kvQuant": "FP16",
+            "contextLength": 8192,
+            "concurrency": 4,
+            "gpuCount": 1,
+            "kvBytesPerToken": 262144,
+            "weightsGb": 19.88,
+            "activeWeightsGb": 19.88,
+            "kvCacheGb": 8.59,
+            "runtimeOverheadGb": 1.86,
+            "totalRequiredGb": 30.34,
+            "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+          },
+          "match": true
+        }
+      ],
+      "scope": "Scripted caller in the local browser, reference remote dispatcher, local adapter, fresh independent HTTPS action bridge. No external developer or model."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "brand": "Peerproof",
+  "networks": [{ "name": "peerproof", "front_man": "policy_assistant", "hocon": "./peerproof.network.json", "description": "Test and generate task-specific minimum-data rules from actual read-only Open Agentic Web actions.", "sample_queries": ["Explain the latest verified sharing rule", "Which independently published sites can I test?"] }],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [] },
+  "theme": { "primary": "#38bdf8" },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "peerproof", "front_man": "policy_assistant", "available": false, "reason": "Static browser workbench." },
+  "linking": { "protocol": "nsdeploy-link/v1", "exports": [{ "network": "peerproof", "front_man": "policy_assistant", "aliases": ["peerproof"], "url": "peerproof" }], "imports": [], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["public_examples", "latest_policy"] }
+}

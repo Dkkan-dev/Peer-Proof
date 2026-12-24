@@ -305,6 +305,7 @@ async function replayDemo() {
   $('reset').disabled = true;
   $('replay-badge').hidden = false;
   status('Replaying local fixture. No key required.', 'running');
+  $('advanced-audit').open = true;
   $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   const pause = () => new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260));
   try {
@@ -342,6 +343,16 @@ function setTheme(dark) {
 }
 
 function initSectionNavigation() {
+  function revealAudit() {
+    const target = document.getElementById(location.hash.slice(1));
+    const audit = $('advanced-audit');
+    if (target && audit.contains(target)) {
+      audit.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', revealAudit);
+  if (location.hash) revealAudit();
   const links = [...document.querySelectorAll('.nav-link')];
   const sections = links.map(link => document.querySelector(link.hash));
   let pending = false;
@@ -400,6 +411,7 @@ if (typeof document !== 'undefined') {
   $('audit-form').addEventListener('submit', async event => {
     event.preventDefault();
     await runAudit($('peer-url').value);
+    $('advanced-audit').open = true;
     $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   });
   $('demo').addEventListener('click', replayDemo);
@@ -508,11 +520,13 @@ if (typeof document !== 'undefined') {
     if (!baselinePassport || $('run').disabled) return;
     const report = baselinePassport.report;
     if (report.source === 'local-demo') {
+      $('advanced-audit').open = true;
       document.querySelector('.preset-row').scrollIntoView({ block: 'center' });
       document.querySelector('[data-preset]').focus({ preventScroll: true });
       return;
     }
     $('peer-url').value = report.peerUrl;
+    $('advanced-audit').open = true;
     $('audit-form').scrollIntoView({ block: 'center' });
     $('peer-url').focus({ preventScroll: true });
     $('audit-form').requestSubmit();

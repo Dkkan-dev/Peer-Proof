@@ -1,93 +1,117 @@
 # Peerproof
 
-Peerproof finds the smallest set of private fields that preserves a task's result in a controlled experiment. It also inspects public agent networks, runs deterministic sandbox probes and records evidence tied to audited file hashes.
+Peerproof tests which fields a public Open Agentic Web action needs to preserve a task's result. It produces a downstream sharing rule only when the smallest matching training subset also preserves every verification response.
 
-## Try the minimum-data experiment
+Choose a task, approve discovery, review the fictional inputs and approve the live test. No model key is needed. The optional assistant can explain the latest report.
 
-**Watch the replay** removes one field at a time from the standard delivery example. Scrub the timeline to compare results. **Challenge yourself** checks whether your selection preserves every example and accepts tied minima.
+[Open Peerproof](https://peerproof-dkkan.pages.dev/) · [Explore three recorded comparisons](https://peerproof-dkkan.pages.dev/#examples) · [Download the rule checker](https://peerproof-dkkan.pages.dev/check-rule.mjs)
 
-**Draft with AI** prepares a prompt for review. Sending it uses the configured provider. The assistant can propose a fictional table, which the page validates before offering to replace your examples. Review the rows before testing.
+## Production verification on 24 December 2026
 
-**Run with assistant** lets the model request an approved delivery comparison. The browser sends both sets of synthetic parcel inputs to the configured partner iframe. The partner calculates six prices using the same deterministic tariff. The browser compares them against expected prices and offers the receipt for download. This tests the courier action across origins. It does not measure model reasoning or execute an imported network.
+The [production browser suite](evidence/workbench-validation-2026-12-24T08-25-36-483Z.json) and [production caller checks](evidence/caller-reuse-2026-12-24T08-25-39-606Z.json) covered five independent sites. Seven of ten compiler runs preserved all 28 of their verification responses. Three other runs each changed one response and withheld their rules. Two scripted caller configurations used the repaired rules for four additional inputs. All four filtered calls matched the full responses. These checks made 130 compiler calls and eight additional calls for the four paired comparisons. All inputs were fictional.
 
-Choose delivery, travel, hotel, shopping, appointments or recruitment. Each simulation compares the filtered results with fixed expected outputs. Only delivery supports the optional partner check.
+[Stage 1 initially timed out](evidence/stage1-production-2026-12-24-initial.txt) waiting for the assistant's request. Both [the retry](evidence/stage1-production-2026-12-24-retry.txt) and [confirmation](evidence/stage1-production-2026-12-24-confirmed.txt) passed on the same deployment. Responses were scripted. Live model inference and third-party adoption remain unverified.
 
-**Create your own** starts with a restaurant lookup. Enter 1–10 fields and 2–12 fictional examples. A subset passes when examples with identical retained values agree on their expected result. The builder lists ties. A unique identifier can appear sufficient by coincidence, so vary one field at a time. This tests consistency on the supplied rows only. Downloaded evidence includes the entered values.
+## What changed when we omitted finish?
 
-**Check a network’s sharing rule** reads a local network JSON and applies a selected caller's downstream filter to the current examples. No imported code runs and the network is never contacted.
+On The Olan, a bronze railing estimate stayed the same without a finish. A mill estimate changed. A rule trained only on bronze failed when we introduced mill at verification time. Peerproof withheld the rule.
 
-### Delivery example
+| Task | Supplied action fields | Verified fields | Fresh matches | Calls |
+| --- | ---: | ---: | ---: | ---: |
+| Olan bronze | 4 | 3 | 4/4 | 12 |
+| Olan mill | 4 | 4 | 4/4 | 12 |
+| GuardRail CI savings | 3 | 3 | 4/4 | 10 |
+| Dalbit Express delivery | 5 | 5 | 4/4 | 10 |
+| Olan mixed finishes | 4 | Withheld | 1/2 | 8 |
+| Olan revised mixed task | 4 | 4 | 4/4 | 14 |
 
-Choose **Find minimum data**. The browser uses the reference runtime's downstream filter to test all 256 subsets of eight synthetic fields against three independent expected prices. Standard delivery needs postal code and parcel weight (2/8). Insured delivery adds declared value (3/8). Uncheck a required field to see the failure, then rerun the optimiser.
+[Browser evidence from 24 December](evidence/workbench-validation-2026-12-24T07-42-07-759Z.json) includes the inputs, responses, trial decisions and rule display state. A locally served browser called three independent HTTPS sites with scripted consent. The 66 calls exclude discovery and screenshot setup. The name, email and phone were outside each schema and never entered action arguments. In this first suite, only the bronze run demonstrated removal of an additional eligible field in a verified rule.
 
-**Save policy** exports a caller configuration fragment. Review other downstream tasks before using it. **Save evidence** includes synthetic inputs, prices in SGD cents, every trial and the optional partner result. These are separate from audit passports.
+## Independent validation beyond pricing
 
-With consent, the partner page runs the same deterministic courier code in a separate origin on both sets of synthetic examples. This checks cross-origin reproduction only. The experiment uses no model, commercial courier, personal records or arbitrary third-party workflows. Its minimum applies to the tested tariff and examples. Developers can reuse `site/core/minimum.js` and adapt the fixtures, expected prices and `site/core/quote.js` for other deterministic tasks.
+Choose **Check a sampling plan** or **Size a GPU for multiple requests**. Review the mixed inputs and approve the test. When the result changes, select **Review a revised test**. The failed example moves into training and four previously unused inputs replace the original verification records.
 
-## Public demo
+| Site and task | Action fields supplied | Verified rule | Verification |
+| --- | ---: | --- | ---: |
+| LotGate Oracle, standard | 4 | p1, p2 | 4/4 |
+| LotGate Oracle, stricter limit | 4 | p1, p2, beta | 4/4 |
+| LotGate Oracle, mixed | 4 | Withheld | 3/4 |
+| ModelSpec Atlas, single request | 3 | modelId | 4/4 |
+| ModelSpec Atlas, four requests | 3 | modelId, concurrency | 4/4 |
+| ModelSpec Atlas, mixed | 3 | Withheld | 3/4 |
+| Promise Math, tolerance | 4 | Baseline stopped | No comparison |
 
-- Peerproof: https://peerproof-dkkan.pages.dev/
-- Cross-site partner lab: https://peerproof-partner-dkkan.pages.dev/
-- Partner network URL for a live inspection: `https://peerproof-partner-dkkan.pages.dev/reviewer`
+The [extended suite](evidence/extended-2026-12-24T07-57-13-012Z.json) made 84 action calls. These are fictional settings, not measurements of actual hardware or inspection performance. In the mixed cases, omitting the tighter risk limit changed the reported sample count from 74 to 54. Omitting concurrency changed the memory estimate from 55.97 GB to 47.37 GB. These are task settings. Email and customer reference were excluded by schema in every case. Promise Math returned a valid negative answer to a consistency check. The compiler conservatively treats any top-level ok=false as unsuccessful and stopped after four full calls. That case does not demonstrate a failed omission.
 
-Both production sites passed the upstream Stage 1 conformance checker on 22 December 2026 with `--scripted-only`. An additional browser integration test used scripted model responses against the real public HTTPS origins and confirmed the consent-gated checklist call through the action bridge. Peerproof also inspected all three published partner files and produced a 100/100 static inspection score. Both assistants were then tested with real OpenRouter free models. The partner completed a consent-gated public checklist request using `nvidia/nemotron-3.5-lightning:free` in 29.1 seconds, with two agent activations, four successful non-mock model calls and 22 recorded events. See the [privacy-filtered runtime trace](evidence/live-cross-site-2026-12-22.json). An earlier attempt with the free router timed out during final response generation after successful peer invocation.
+The [browser repair and handoff](evidence/caller-reuse-2026-12-24T07-59-18-835Z.json) repeated both mixed cases, then retained beta and concurrency while still omitting alpha and kvQuant. All eight new verification comparisons matched. Two scripted caller configurations loaded the UI exports into the reference dispatcher. A local adapter mapped the projected private fields to validated arguments on fresh external bridges. Four additional full-versus-filtered responses matched. This tests live reuse without an outside developer or a model. The run used 24 repeated calls, 40 repair calls and 8 handoff calls. Do not count repeated inputs as additional unique examples.
 
-## Development
+## Check a rule in continuous integration
 
-Requires Node.js 22 or newer. Run `npm test` to verify the guarded fetch and inspection engine. No packages are required. From the parent workspace, start the official CORS-enabled development server with `node upstream-reference/skills/agentify-website/scripts/serve_site.mjs peerproof/site --port 8080`, then open `http://127.0.0.1:8080/`.
-
-The deployment root is `site/`. `agent-manifest.json` and `peerproof.network.json` are published directly at that root, so the network resolves from `/agent-manifest.json` to `/peerproof.network.json`. Choose `site` as the static hosting output directory. See [AGENTS.md](AGENTS.md) and [DESIGN.md](DESIGN.md) for contributor and interface guidance.
-
-The official browser runtime is vendored unchanged in `site/runtime/` from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), commit `588a6b150af31d513a3a8df1be2349d51eabeb58`. Its license is included in that directory. The upstream reference includes MVP Profile 0.3 and judging conformance tools. Upstream states that profiles 0.2 and 0.3 differ only in links and typographical corrections.
-
-## Current scope
-
-- Foundation: public HTTPS peer URL validation, exact network-name resolution, consent-gated reads, 256 KiB size cap, ten-second fetch deadline, exact-byte SHA-256 hashes.
-- Inspection dashboard: thirteen deterministic checks, local synthetic fixture, activity log, and a three-agent assistant with BYOK settings. The bridge shares the public checklist with the local partner lab. Audit reports and inspection actions are page-local. Static checks report evidence and heuristic indicators, not full conformance.
-- Execution debugger: a bounded Web Worker walks declared agent/tool edges with synthetic private context, applies the official downstream field filter, detects exposed canaries, stops recursion and budget overflow, and intercepts scripted action proposals. The recorder shows call frames and exports JSON traces. Probe results describe scripted behavior under inert stubs; they do not measure a live model's response to injection. The static score and probe evidence are displayed separately.
-- Assistant execution trace: listens to the official runtime's real span events for each assistant turn and reconstructs nested agent, model and tool frames. The export contains only allowlisted structural metadata, durations and status; prompts, credentials, tool arguments and response bodies are excluded. This trace is separate from scripted probe evidence.
-- ForgeHacks milestone: public agent network, BYOK, inspection engine, canary and injection probes, findings, and replay.
-- Open Agentic milestone: full flight recorder, retry and budget probes, trust passport, drift detection, cross-site demo, and product polish.
-
-The browser cannot independently verify DNS resolution. URL validation blocks IP literals and common local names, and credential-free requests use browser origin controls. Redirects fail closed because browsers conceal the destination of cross-origin manual redirects.
-
-## Trust Passport
-
-Run a live inspection or a local demo and download the Trust Passport from the score area. The version 1 JSON contains the full inspection report, deterministic findings, scripted probe evidence, and hashes of audited public files. Demo passports identify the fixture and contain no remote file hashes.
-
-Use Verify a passport to check the JSON locally. SHA-256 is computed over the UTF-8 encoding of `JSON.stringify({ version: 1, report })`. The report digest matches the copyable digest in the audit. Preserve the report's JSON key order when exchanging the file. For independent verification, compare with a previously trusted digest. The embedded digest alone can detect accidental changes. A modified report with a recomputed digest requires comparison against an independently trusted digest to detect replacement. Passports are unsigned and record evidence at inspection time. They cannot guarantee current peer safety.
-
-## Drift detection
-
-Verify a saved passport to load its report as the baseline for the session. Re-inspect the same named network using the normal consent-gated workflow, or run a different local fixture to demonstrate drift without a key. The comparison shows byte-level changes to recorded files (including additions and removals), changed security checks, score and verdict changes, and selected scripted probe metrics. Demo comparisons explicitly exclude remote file hashes. An unchanged comparison only describes the recorded evidence.
-
-## Cross-site integration lab
-
-From the parent workspace, run the standard server on port 8080 and a second instance on port 8081 in separate terminals:
+On a verified live report, open **Check future runs in CI**. Save the baseline and [download the checker](workbench/check-rule.mjs). Keep the approved baseline under review. Rerun the same task and download the fresh evidence.
 
 ```powershell
-node upstream-reference/skills/agentify-website/scripts/serve_site.mjs peerproof/site --port 8080
-node upstream-reference/skills/agentify-website/scripts/serve_site.mjs peerproof/site --port 8081
+node check-rule.mjs baseline.json peerproof-live-policy.json
 ```
 
-Open http://127.0.0.1:8081/partner/, configure your model provider, click Use checklist request and send it. The reviewer agent calls Peerproof at http://127.0.0.1:8080/peerproof after consent. The official runtime loads the network and the action bridge from the second origin. The bridge shares only `get_security_checklist` with the local partner caller origins. The returned checklist is generated by the inspection engine. Visitor reports, credentials and live inspection actions are not shared. The partner page records the actual runtime span metadata and can export it.
+Exit code 0 means the destination, action, manifest hash and field set agree, and each reported pair matches. Exit code 1 blocks review failures, including replays. This local check trusts the files and cannot prove their origin, freshness or coverage. It does not check absolute price stability between runs. The full evidence contains fictional contact data. The baseline includes only identifiers, the manifest hash and field names.
 
-### Hosted deployment
+## Run locally
 
-Generate two independent upload directories from the repository root:
+Use Node 22 or later. The application uses the vendored runtime unchanged. For building and browser checks, place the challenge reference toolkit alongside this repository as ../upstream-reference. Run from the Peerproof repository in PowerShell.
 
 ```powershell
-node scripts/build-hosted.mjs https://peerproof-dkkan.pages.dev https://peerproof-partner-dkkan.pages.dev
+npm test
+$build = node scripts/build-workbench.mjs
+$builder = "../upstream-reference/skills/agentify-website/scripts/build_network.mjs"
+node $builder "$build/peerproof.hocon" --manifest "$build/agent-manifest.json"
+node $builder "$build/peerproof.hocon" --manifest "$build/agent-manifest.json" --check
+node ../upstream-reference/skills/agentify-website/scripts/serve_site.mjs $build --port 8200
 ```
 
-Use the two actual project origins if the names are unavailable. The command prints the paths to new `dist/hosted-*/peerproof` and `dist/hosted-*/partner` folders. The generated pages contain the exact HTTPS partner URL, caller origin allowlist, and static hosting headers for CORS, scripts, workers and cross-origin frames. The source remains configured for local development.
+Open http://127.0.0.1:8200/ or use another terminal for the checks below. The verifier approves the three listed sites, makes live requests and saves timestamped evidence. Screenshots add setup runs and a cancellation test. Site availability and results can change. Append --replay to the screenshot command for a local run with a recorded Olan fixture. Replay writes no new live evidence.
 
-In Cloudflare Pages, create a Direct Upload project for each name and upload the corresponding folder. Both public projects must use the origins passed to the build. To update, generate a fresh pair of directories and upload them to the same projects. No model key belongs in the files or hosting configuration.
+```powershell
+node scripts/verify-workbench.mjs http://127.0.0.1:8200 --screenshots
+node ../upstream-reference/conformance/check_site.mjs http://127.0.0.1:8200/ --local-site --scripted-only
 
-After deployment, run the upstream conformance checker on the Peerproof public origin and the partner public origin. Use a real model provider in the browser to confirm the checklist call. The local reviewer uses a checklist-specific partner prompt, so the builder emits advisory warnings about the generic partner-rule template; both generated networks pass the build consistency check.
+# Run the fixed synthetic tests on LotGate Oracle, ModelSpec Atlas and Promise Math
+node scripts/verify-extended.mjs standard single strict batch mixedRisk mixedLoad tolerance
 
-The browser integration test used scripted model responses to exercise real peer discovery, consent, remote execution and the bridge without an external provider. To reproduce the live provider test, connect a visitor's own model key. The verified free model is `nvidia/nemotron-3.5-lightning:free` where available. Free model availability and latency can vary.
+# Exercise the UI and dispatcher on LotGate Oracle and ModelSpec Atlas
+node scripts/verify-extended.mjs --reuse mixedRisk mixedLoad
 
-## ForgeHacks development record
+# Recheck both saved tasks on demand against the reviewed repair reports
+node scripts/verify-extended.mjs --monitor mixedRisk mixedLoad
+```
 
-The pre-event foundation is recorded at commit `3b07967` (public-file inspection, dashboard, static findings and synthetic replay). On 21 December 2026, the execution debugger added worker-based scripted graph traversal, synthetic canary checks, recursion and call-budget stops, an inert action gate, frame-by-frame telemetry and JSON trace export. The diagnostic stack presentation is inspired by [pstack](https://github.com/peadar/pstack); Peerproof uses browser-native implementation code.
+For production, run the following from the same directory. The first command checks the three saved examples in desktop and mobile layouts. The next two contact independent websites with fictional examples and the last runs the official scripted check.
+
+```powershell
+node scripts/verify-workbench.mjs https://peerproof-dkkan.pages.dev --library
+node scripts/verify-workbench.mjs https://peerproof-dkkan.pages.dev
+node scripts/verify-extended.mjs --production --reuse mixedRisk mixedLoad
+node ../upstream-reference/conformance/check_site.mjs https://peerproof-dkkan.pages.dev/ --scripted-only
+```
+
+The extended commands use scripted consent for the named sites and default to the local build on port 8200. The monitor runs only when invoked. It refuses a changed manifest before sending task inputs and exits nonzero on unavailable sites, changed rules or failed verification. It retests the same fictional inputs and checks full-versus-filtered equality. It does not detect a price change that affects both responses equally.
+
+On 24 December the first [monitor run](evidence/monitor-2026-12-24T08-01-50-130Z.json) could not open either bridge. Separate retries verified [Atlas](evidence/monitor-2026-12-24T08-02-12-756Z.json) and [LotGate](evidence/monitor-2026-12-24T08-04-24-697Z.json) with four matches each. These are repeated checks of the same inputs.
+
+The active source is in [workbench](workbench/) and [live-policy.js](site/core/live-policy.js). Deploy the generated build directory. The earlier courier study remains in site/ for reproducibility.
+
+## Apply an exported rule
+
+1. Run the bronze preset and download the evidence. Review the destination, action, examples, manifest hash, verification pairs and result.policy. Evidence contains the original fictional records, including local fields. Keep it out of downstream messages.
+2. Use a dedicated calling agent for this task. Copy the following verified fragment into that caller's tool definition alongside its name and instructions. Preserve any other allow settings and review all downstream destinations that caller can reach.
+
+```json
+{ "allow": { "to_downstream": { "sly_data": ["product_id", "width_m", "height_m"] } } }
+```
+
+3. Supply the record as private sly_data. Keep message text free of private values. The runtime filters this channel on remote dispatch. Direct action arguments are separate. Build them with filterSlyData(record, allowedDownstreamSly(callerSpec)) from site/runtime/kernel.js and validate against the destination schema before calling.
+4. Run `node --test tests/agent-handoff.test.mjs`. The [consumer example](examples/bronze-agent.mjs) uses the actual reference dispatcher and a local recording receiver. It checks the approved task and field list, rejects mill requests and inspects the delivered payload. No independent third-party agent installation or live model inference was tested.
+5. Recheck after any task, schema or site change. Treat exports as review material. A verified flag alone cannot authenticate a file.
+
+## Limits
+
+Use fictional data only. Discovery trusts published read and bridge declarations. The live catalogs tested here exposed no excluded entries. Mixed effects and duplicate names are tested locally. Peerproof searches up to six supplied top-level fields with one to four training and one to four verification records, capped at 64 action attempts. It skips schema-invalid candidates, compares complete JSON responses ignoring object key order and stops at the first smallest training match. Holdouts are reserved for verification. A changed response or unresolved comparison prevents a validated rule. Results apply only to the tested examples. Nested values, free text and other data channels need separate review.

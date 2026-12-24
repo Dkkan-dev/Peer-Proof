@@ -1,0 +1,916 @@
+{
+  "source": "https://theolan-agentified.vercel.app",
+  "recordedAt": "2026-12-23T13:13:37.767Z",
+  "scope": "Live independent business read-only price-estimate action via the reference Open Agentic Web action bridge, synthetic parcel-independent dimensions, public price estimates. Full outputs compared; no model keys, contact actions or bookings.",
+  "action": "estimate_price",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "product_id",
+      "width_m",
+      "height_m"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "string",
+        "enum": [
+          "balustrade-horizontal-bars",
+          "balustrade-frameless",
+          "balustrade-post-system",
+          "balustrade-juliet",
+          "curtain-wall-spider",
+          "curtain-wall-stick",
+          "curtain-wall-structural",
+          "door-french-double",
+          "door-hinged-single",
+          "door-sliding-2panel",
+          "door-sliding-3panel",
+          "partition-glass-frameless",
+          "railings-stainless-steel",
+          "glass-sunroof-pergola",
+          "gypsum-ceiling-led",
+          "gypsum-wall-partition",
+          "cabinetry-kitchen-wardrobe",
+          "floor-tiling-porcelain"
+        ],
+        "description": "A product id from website_get_services or website_search_products."
+      },
+      "width_m": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 50,
+        "description": "Width in metres."
+      },
+      "height_m": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 50,
+        "description": "Height in metres."
+      },
+      "finish": {
+        "type": "string",
+        "enum": [
+          "mill",
+          "silver",
+          "black",
+          "champagne",
+          "bronze",
+          "clear",
+          "brushed",
+          "white",
+          "wood_effect",
+          "natural"
+        ],
+        "description": "Optional finish; the product's default finish is used when left out."
+      }
+    }
+  },
+  "omitted": {
+    "args": {
+      "product_id": "balustrade-horizontal-bars",
+      "width_m": 1.2,
+      "height_m": 1.5
+    },
+    "ok": true,
+    "value": {
+      "ok": true,
+      "product": "Horizontal Bar Balustrade",
+      "area_sqm": 1.8,
+      "finish": "Bronze",
+      "estimate_kes": 17136,
+      "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+    }
+  },
+  "variants": [
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "mill"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Mill Finish",
+        "estimate_kes": 15300,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "silver"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Silver Anodized",
+        "estimate_kes": 16065,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "black"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Black Anodized",
+        "estimate_kes": 17595,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "champagne"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Champagne",
+        "estimate_kes": 16830,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "bronze"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Bronze",
+        "estimate_kes": 17136,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "clear"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Clear/Transparent",
+        "estimate_kes": 15300,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "brushed"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Brushed",
+        "estimate_kes": 16065,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "white"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "White",
+        "estimate_kes": 15606,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "wood_effect"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Wood Effect",
+        "estimate_kes": 16830,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    },
+    {
+      "args": {
+        "product_id": "balustrade-horizontal-bars",
+        "width_m": 1.2,
+        "height_m": 1.5,
+        "finish": "natural"
+      },
+      "ok": true,
+      "value": {
+        "ok": true,
+        "product": "Horizontal Bar Balustrade",
+        "area_sqm": 1.8,
+        "finish": "Natural Finish",
+        "estimate_kes": 15300,
+        "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "name": "default finish estimate",
+      "reference": {
+        "args": {
+          "product_id": "balustrade-horizontal-bars",
+          "width_m": 1.2,
+          "height_m": 1.5,
+          "finish": "bronze"
+        },
+        "ok": true,
+        "value": {
+          "ok": true,
+          "product": "Horizontal Bar Balustrade",
+          "area_sqm": 1.8,
+          "finish": "Bronze",
+          "estimate_kes": 17136,
+          "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+        }
+      },
+      "policy": {
+        "allow": {
+          "to_downstream": {
+            "sly_data": [
+              "product_id",
+              "width_m",
+              "height_m"
+            ]
+          }
+        }
+      },
+      "trials": [
+        {
+          "keys": [],
+          "args": {},
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars"
+          },
+          "ok": false,
+          "error": "Missing arguments.width_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "width_m"
+          ],
+          "args": {
+            "width_m": 1.2
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "width_m"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2
+          },
+          "ok": false,
+          "error": "Missing arguments.height_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "height_m"
+          ],
+          "args": {
+            "height_m": 1.5
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "height_m"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "height_m": 1.5
+          },
+          "ok": false,
+          "error": "Missing arguments.width_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "width_m",
+            "height_m"
+          ],
+          "args": {
+            "width_m": 1.2,
+            "height_m": 1.5
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "width_m",
+            "height_m"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "height_m": 1.5
+          },
+          "ok": true,
+          "value": {
+            "ok": true,
+            "product": "Horizontal Bar Balustrade",
+            "area_sqm": 1.8,
+            "finish": "Bronze",
+            "estimate_kes": 17136,
+            "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+          },
+          "matches": true
+        },
+        {
+          "keys": [
+            "finish"
+          ],
+          "args": {
+            "finish": "bronze"
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "finish"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "finish": "bronze"
+          },
+          "ok": false,
+          "error": "Missing arguments.width_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "width_m",
+            "finish"
+          ],
+          "args": {
+            "width_m": 1.2,
+            "finish": "bronze"
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "width_m",
+            "finish"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "finish": "bronze"
+          },
+          "ok": false,
+          "error": "Missing arguments.height_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "height_m",
+            "finish"
+          ],
+          "args": {
+            "height_m": 1.5,
+            "finish": "bronze"
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "height_m",
+            "finish"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "height_m": 1.5,
+            "finish": "bronze"
+          },
+          "ok": false,
+          "error": "Missing arguments.width_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "width_m",
+            "height_m",
+            "finish"
+          ],
+          "args": {
+            "width_m": 1.2,
+            "height_m": 1.5,
+            "finish": "bronze"
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "width_m",
+            "height_m",
+            "finish"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "height_m": 1.5,
+            "finish": "bronze"
+          },
+          "ok": true,
+          "value": {
+            "ok": true,
+            "product": "Horizontal Bar Balustrade",
+            "area_sqm": 1.8,
+            "finish": "Bronze",
+            "estimate_kes": 17136,
+            "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+          },
+          "matches": true
+        }
+      ],
+      "holdouts": [
+        {
+          "expected": {
+            "args": {
+              "product_id": "balustrade-horizontal-bars",
+              "width_m": 0.9,
+              "height_m": 1.8,
+              "finish": "bronze"
+            },
+            "ok": true,
+            "value": {
+              "ok": true,
+              "product": "Horizontal Bar Balustrade",
+              "area_sqm": 1.62,
+              "finish": "Bronze",
+              "estimate_kes": 15422,
+              "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+            }
+          },
+          "actual": {
+            "args": {
+              "product_id": "balustrade-horizontal-bars",
+              "width_m": 0.9,
+              "height_m": 1.8
+            },
+            "ok": true,
+            "value": {
+              "ok": true,
+              "product": "Horizontal Bar Balustrade",
+              "area_sqm": 1.62,
+              "finish": "Bronze",
+              "estimate_kes": 15422,
+              "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+            }
+          },
+          "match": true
+        },
+        {
+          "expected": {
+            "args": {
+              "product_id": "balustrade-horizontal-bars",
+              "width_m": 2.4,
+              "height_m": 1.1,
+              "finish": "bronze"
+            },
+            "ok": true,
+            "value": {
+              "ok": true,
+              "product": "Horizontal Bar Balustrade",
+              "area_sqm": 2.64,
+              "finish": "Bronze",
+              "estimate_kes": 25133,
+              "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+            }
+          },
+          "actual": {
+            "args": {
+              "product_id": "balustrade-horizontal-bars",
+              "width_m": 2.4,
+              "height_m": 1.1
+            },
+            "ok": true,
+            "value": {
+              "ok": true,
+              "product": "Horizontal Bar Balustrade",
+              "area_sqm": 2.64,
+              "finish": "Bronze",
+              "estimate_kes": 25133,
+              "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+            }
+          },
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "specified finish estimate",
+      "reference": {
+        "args": {
+          "product_id": "balustrade-horizontal-bars",
+          "width_m": 1.2,
+          "height_m": 1.5,
+          "finish": "mill"
+        },
+        "ok": true,
+        "value": {
+          "ok": true,
+          "product": "Horizontal Bar Balustrade",
+          "area_sqm": 1.8,
+          "finish": "Mill Finish",
+          "estimate_kes": 15300,
+          "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+        }
+      },
+      "policy": {
+        "allow": {
+          "to_downstream": {
+            "sly_data": [
+              "product_id",
+              "width_m",
+              "height_m",
+              "finish"
+            ]
+          }
+        }
+      },
+      "trials": [
+        {
+          "keys": [],
+          "args": {},
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars"
+          },
+          "ok": false,
+          "error": "Missing arguments.width_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "width_m"
+          ],
+          "args": {
+            "width_m": 1.2
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "width_m"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2
+          },
+          "ok": false,
+          "error": "Missing arguments.height_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "height_m"
+          ],
+          "args": {
+            "height_m": 1.5
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "height_m"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "height_m": 1.5
+          },
+          "ok": false,
+          "error": "Missing arguments.width_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "width_m",
+            "height_m"
+          ],
+          "args": {
+            "width_m": 1.2,
+            "height_m": 1.5
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "width_m",
+            "height_m"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "height_m": 1.5
+          },
+          "ok": true,
+          "value": {
+            "ok": true,
+            "product": "Horizontal Bar Balustrade",
+            "area_sqm": 1.8,
+            "finish": "Bronze",
+            "estimate_kes": 17136,
+            "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+          },
+          "matches": false
+        },
+        {
+          "keys": [
+            "finish"
+          ],
+          "args": {
+            "finish": "mill"
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "finish"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "finish": "mill"
+          },
+          "ok": false,
+          "error": "Missing arguments.width_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "width_m",
+            "finish"
+          ],
+          "args": {
+            "width_m": 1.2,
+            "finish": "mill"
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "width_m",
+            "finish"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "finish": "mill"
+          },
+          "ok": false,
+          "error": "Missing arguments.height_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "height_m",
+            "finish"
+          ],
+          "args": {
+            "height_m": 1.5,
+            "finish": "mill"
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "height_m",
+            "finish"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "height_m": 1.5,
+            "finish": "mill"
+          },
+          "ok": false,
+          "error": "Missing arguments.width_m.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "width_m",
+            "height_m",
+            "finish"
+          ],
+          "args": {
+            "width_m": 1.2,
+            "height_m": 1.5,
+            "finish": "mill"
+          },
+          "ok": false,
+          "error": "Missing arguments.product_id.",
+          "matches": false
+        },
+        {
+          "keys": [
+            "product_id",
+            "width_m",
+            "height_m",
+            "finish"
+          ],
+          "args": {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "height_m": 1.5,
+            "finish": "mill"
+          },
+          "ok": true,
+          "value": {
+            "ok": true,
+            "product": "Horizontal Bar Balustrade",
+            "area_sqm": 1.8,
+            "finish": "Mill Finish",
+            "estimate_kes": 15300,
+            "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+          },
+          "matches": true
+        }
+      ],
+      "holdouts": [
+        {
+          "expected": {
+            "args": {
+              "product_id": "balustrade-horizontal-bars",
+              "width_m": 0.9,
+              "height_m": 1.8,
+              "finish": "mill"
+            },
+            "ok": true,
+            "value": {
+              "ok": true,
+              "product": "Horizontal Bar Balustrade",
+              "area_sqm": 1.62,
+              "finish": "Mill Finish",
+              "estimate_kes": 13770,
+              "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+            }
+          },
+          "actual": {
+            "args": {
+              "product_id": "balustrade-horizontal-bars",
+              "width_m": 0.9,
+              "height_m": 1.8,
+              "finish": "mill"
+            },
+            "ok": true,
+            "value": {
+              "ok": true,
+              "product": "Horizontal Bar Balustrade",
+              "area_sqm": 1.62,
+              "finish": "Mill Finish",
+              "estimate_kes": 13770,
+              "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+            }
+          },
+          "match": true
+        },
+        {
+          "expected": {
+            "args": {
+              "product_id": "balustrade-horizontal-bars",
+              "width_m": 2.4,
+              "height_m": 1.1,
+              "finish": "mill"
+            },
+            "ok": true,
+            "value": {
+              "ok": true,
+              "product": "Horizontal Bar Balustrade",
+              "area_sqm": 2.64,
+              "finish": "Mill Finish",
+              "estimate_kes": 22440,
+              "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+            }
+          },
+          "actual": {
+            "args": {
+              "product_id": "balustrade-horizontal-bars",
+              "width_m": 2.4,
+              "height_m": 1.1,
+              "finish": "mill"
+            },
+            "ok": true,
+            "value": {
+              "ok": true,
+              "product": "Horizontal Bar Balustrade",
+              "area_sqm": 2.64,
+              "finish": "Mill Finish",
+              "estimate_kes": 22440,
+              "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+            }
+          },
+          "match": true
+        }
+      ]
+    }
+  ]
+}

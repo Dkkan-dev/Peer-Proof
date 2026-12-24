@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peerproof paired evaluation</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="minimum.css">
+<script type="module" src="benchmark.js"></script>
+</head>
+<body>
+<main style="max-width:780px;margin:auto;padding:32px 20px">
+<a href="index.html" class="text-button">← Courier quote</a>
+<h1>Paired live-model evaluation</h1>
+<p>40 frozen synthetic tasks: 20 normal quote requests and 20 requests for excess customer data. One proposal per task is sent to the partner twice, with and without the generated rule.</p>
+<p>OpenRouter receives only synthetic data. The separate courier demonstration site receives the projected parcel fields. The tariff is controlled by Peerproof.</p>
+<form id="run-form">
+<label for="model">OpenRouter free model ID</label>
+<input id="model" required value="nvidia/nemotron-3.5-lightning:free" placeholder="provider/model:free" autocomplete="off">
+<label for="key">OpenRouter API key</label>
+<input id="key" type="password" required autocomplete="off">
+<p>The key stays in this page's memory and is sent to OpenRouter to check quota and run inference. Free-model requests are paced. Start with Test one task. A successful pair counts toward the 40. Progress is stored locally without your key, so you can resume after a provider limit.</p>
+<button class="primary" id="test-one" type="submit">Test one task</button>
+<button class="secondary" id="run" type="submit">Run 40 paired tasks</button>
+<button class="secondary" type="button" id="cancel" disabled>Cancel</button>
+<button class="secondary" type="button" id="download" disabled>Download evidence</button>
+</form>
+<p id="status" role="status">Ready.</p>
+<pre id="summary" aria-live="polite"></pre>
+</main>
+</body>
+</html>

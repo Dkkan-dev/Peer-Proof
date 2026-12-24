@@ -1,6 +1,7 @@
 import { customScenario } from './scenarios.js';
 import { minimise } from './minimum.js';
 import { deployment, isDeploymentOrigin } from './deployment.js';
+import { prepareProtectedQuotes, validateQuoteReceipt } from './protected-quote.js';
 
 export function parseDraft(json) {
   if (typeof json !== 'string' || json.length > 12000) throw Error('Draft too large');
@@ -15,6 +16,16 @@ export function verifyDelivery(task, signal) {
   if (!['standard','insured'].includes(task) || !isDeploymentOrigin(location, deployment.peerOrigin))
     throw Error('Delivery verification unavailable on this origin.');
   const report = minimise(task);
+  const inputs = prepareProtectedQuotes(report);
+  return exchangeQuotes(task, inputs, signal).then(receipt => ({
+    origin: deployment.partnerOrigin, ...validateQuoteReceipt(task, report.before.cents, report.after.keys, receipt),
+    originalFields: report.before.keys
+  }));
+}
+
+// Shared transport for the interactive protected path and synthetic paired evaluation.
+export function exchangeQuotes(task, inputs, signal) {
+  if (!isDeploymentOrigin(location, deployment.peerOrigin)) throw Error('Quote exchange unavailable on this origin.');
   const partner = deployment.partnerOrigin;
   return new Promise((resolve, reject) => {
     const frame = document.createElement('iframe');
@@ -34,18 +45,12 @@ export function verifyDelivery(task, signal) {
     }
     function receive(event) {
       if (event.origin !== partner || event.source !== frame.contentWindow || event.data?.type !== 'peerproof:receipt') return;
-      const { cents } = event.data;
-      const expected = [...report.before.cents, ...report.after.cents];
-      const valid = Array.isArray(cents) && cents.length === expected.length && cents.every(n => Number.isSafeInteger(n));
-      const pass = valid && expected.every((n,i) => n === cents[i]);
-      finish({ origin: partner, task, pass, expected, ...(valid && { cents }),
-        originalFields: report.before.keys, reducedFields: report.after.keys });
+      finish(event.data);
     }
     if (signal?.aborted) return abort();
     signal?.addEventListener('abort', abort, { once:true });
     window.addEventListener('message', receive);
-    frame.onload = () => frame.contentWindow?.postMessage({ type:'peerproof:quote', task,
-      inputs:[...report.before.payloads, ...report.after.payloads] }, partner);
+    frame.onload = () => frame.contentWindow?.postMessage({ type:'peerproof:quote', task, inputs }, partner);
     document.body.append(frame);
   });
 }
@@ -63,11 +68,12 @@ export function labActions(actions) {
   });
   actions.register({
     name:'verify_delivery', effect:'read',
-    description:'Request browser approval to compare original and reduced synthetic quotes at the courier partner. Prices in SGD cents.',
+    description:'Request browser approval to send only the minimum synthetic parcel fields to the courier partner and compare the returned quotes and observed fields with the local baseline. Prices in SGD cents.',
     inputSchema:{ type:'object', properties:{ task:{ type:'string', enum:['standard','insured'] } }, required:['task'], additionalProperties:false },
     execute:async ({ task }, { signal }) => {
       document.dispatchEvent(new CustomEvent('lab-receipt',{ detail:null }));
-      if (!confirm('Send three fictional parcels with all fields and again with reduced fields to ' + deployment.partnerOrigin + '? The model receives field names and prices.')) {
+      const fields = minimise(task).after.keys;
+      if (!confirm('Send only ' + fields.join(', ') + ' for three fictional parcels to ' + deployment.partnerOrigin + '? The model receives field names and prices.')) {
         document.dispatchEvent(new CustomEvent('lab-receipt',{ detail:{ status:'Partner check declined.' } }));
         return { status:'declined' };
       }

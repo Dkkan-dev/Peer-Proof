@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-12-23T13:46:32.045Z",
+  "scope": "Workbench browser UI with test-approved consent; real independent read-only external actions; no model or account credentials.",
+  "origin": "https://db21f3b0.peerproof-dkkan.pages.dev",
+  "outcomes": [
+    {
+      "id": "default-finish",
+      "verified": true,
+      "fields": [
+        "product_id",
+        "width_m",
+        "height_m"
+      ],
+      "holds": [
+        true,
+        true
+      ],
+      "calls": 6,
+      "reason": "All training outcomes and held-out outcomes preserved."
+    },
+    {
+      "id": "custom-finish",
+      "verified": true,
+      "fields": [
+        "product_id",
+        "width_m",
+        "height_m",
+        "finish"
+      ],
+      "holds": [
+        true,
+        true
+      ],
+      "calls": 6,
+      "reason": "All training outcomes and held-out outcomes preserved."
+    },
+    {
+      "id": "ci",
+      "verified": true,
+      "fields": [
+        "monthlyPrs",
+        "hourlyCostUsd",
+        "minutesSavedPerPr"
+      ],
+      "holds": [
+        true,
+        true
+      ],
+      "calls": 5,
+      "reason": "All training outcomes and held-out outcomes preserved."
+    },
+    {
+      "id": "dalbit",
+      "verified": true,
+      "fields": [
+        "pickupZone",
+        "dropoffZone",
+        "size",
+        "weightKg",
+        "window"
+      ],
+      "holds": [
+        true,
+        true
+      ],
+      "calls": 5,
+      "reason": "All training outcomes and held-out outcomes preserved."
+    }
+  ]
+}

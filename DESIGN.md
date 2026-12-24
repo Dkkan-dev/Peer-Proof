@@ -1,10 +1,18 @@
 # Peerproof interface design
 
+## Production workbench
+
+The production interface is built from workbench/. Keep the public task chooser, review and result in order. Distinguish schema exclusions from optional fields removed by testing. Evidence compares full and reduced responses from three recorded runs and labels the recordings independently of live tasks. Preserve confirmation before discovery and execution. The older courier designs below apply to site/ only.
+
 ## Visual thesis
 
 The opening illustration and the recorded exchange share a tilted consent gate. The recorder, findings and assistant use the same large headings and cyan accents. Keep the report on a continuous surface with fine dividers. Reserve recessed surfaces for the map, controls and code.
 
-## Content plan
+## Focused courier flow (23 December)
+
+The shop-to-courier quote is the primary workspace. Keep the existing consent gate illustration, direct minimum calculation and visible rule. The courier receipt follows the generated policy. Other scenarios, custom builder, replay, challenge and network inspector use expandable secondary controls. The separate evaluation page keeps evidence collection out of the main demonstration. Preserve the assistant and its execution trace for the connected model workflow.
+
+## Content plan (secondary inspector)
 
 Use four navigation destinations in reading order — Playground, Inspector, Evidence and Assistant. Playback and challenge mode share the same field controls. Show the results alongside the scrubber on small screens.
 

@@ -1,0 +1,257 @@
+{
+  "scope": "Independent publicly exposed read-only Open Agentic Web action, invoked via the reference browser ActionBridgeClient. Synthetic inputs. Outbound field names are sender-observed.",
+  "recordedAt": "2026-12-23T13:08:17.943Z",
+  "endpoint": "https://qinshihuangtheconqueror.github.io/guardrail-agentic-web/bridge/action-bridge.html",
+  "action": "calculate_regression_roi",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "monthlyPrs",
+      "hourlyCostUsd",
+      "minutesSavedPerPr"
+    ],
+    "properties": {
+      "monthlyPrs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000
+      },
+      "hourlyCostUsd": {
+        "type": "integer",
+        "minimum": 20,
+        "maximum": 500
+      },
+      "minutesSavedPerPr": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 480
+      }
+    }
+  },
+  "baseline": {
+    "sentFields": [
+      "monthlyPrs",
+      "hourlyCostUsd",
+      "minutesSavedPerPr"
+    ],
+    "ok": true,
+    "value": {
+      "ok": true,
+      "monthlyPrs": 40,
+      "hourlyCostUsd": 120,
+      "minutesSavedPerPr": 60,
+      "monthlyHoursSaved": 40,
+      "monthlySavingsUsd": 4800,
+      "annualSavingsUsd": 57600,
+      "pilotPaybackDays": 5,
+      "recommendedTierId": "paid_pilot"
+    }
+  },
+  "trials": [
+    {
+      "keys": [],
+      "sentFields": [],
+      "ok": false,
+      "error": "Missing arguments.monthlyPrs.",
+      "matches": false
+    },
+    {
+      "keys": [
+        "monthlyPrs"
+      ],
+      "sentFields": [
+        "monthlyPrs"
+      ],
+      "ok": false,
+      "error": "Missing arguments.hourlyCostUsd.",
+      "matches": false
+    },
+    {
+      "keys": [
+        "hourlyCostUsd"
+      ],
+      "sentFields": [
+        "hourlyCostUsd"
+      ],
+      "ok": false,
+      "error": "Missing arguments.monthlyPrs.",
+      "matches": false
+    },
+    {
+      "keys": [
+        "monthlyPrs",
+        "hourlyCostUsd"
+      ],
+      "sentFields": [
+        "monthlyPrs",
+        "hourlyCostUsd"
+      ],
+      "ok": false,
+      "error": "Missing arguments.minutesSavedPerPr.",
+      "matches": false
+    },
+    {
+      "keys": [
+        "minutesSavedPerPr"
+      ],
+      "sentFields": [
+        "minutesSavedPerPr"
+      ],
+      "ok": false,
+      "error": "Missing arguments.monthlyPrs.",
+      "matches": false
+    },
+    {
+      "keys": [
+        "monthlyPrs",
+        "minutesSavedPerPr"
+      ],
+      "sentFields": [
+        "monthlyPrs",
+        "minutesSavedPerPr"
+      ],
+      "ok": false,
+      "error": "Missing arguments.hourlyCostUsd.",
+      "matches": false
+    },
+    {
+      "keys": [
+        "hourlyCostUsd",
+        "minutesSavedPerPr"
+      ],
+      "sentFields": [
+        "hourlyCostUsd",
+        "minutesSavedPerPr"
+      ],
+      "ok": false,
+      "error": "Missing arguments.monthlyPrs.",
+      "matches": false
+    },
+    {
+      "keys": [
+        "monthlyPrs",
+        "hourlyCostUsd",
+        "minutesSavedPerPr"
+      ],
+      "sentFields": [
+        "monthlyPrs",
+        "hourlyCostUsd",
+        "minutesSavedPerPr"
+      ],
+      "ok": true,
+      "value": {
+        "ok": true,
+        "monthlyPrs": 40,
+        "hourlyCostUsd": 120,
+        "minutesSavedPerPr": 60,
+        "monthlyHoursSaved": 40,
+        "monthlySavingsUsd": 4800,
+        "annualSavingsUsd": 57600,
+        "pilotPaybackDays": 5,
+        "recommendedTierId": "paid_pilot"
+      },
+      "matches": true
+    }
+  ],
+  "policy": {
+    "allow": {
+      "to_downstream": {
+        "sly_data": [
+          "monthlyPrs",
+          "hourlyCostUsd",
+          "minutesSavedPerPr"
+        ]
+      }
+    }
+  },
+  "holdouts": [
+    {
+      "reference": {
+        "sentFields": [
+          "monthlyPrs",
+          "hourlyCostUsd",
+          "minutesSavedPerPr"
+        ],
+        "ok": true,
+        "value": {
+          "ok": true,
+          "monthlyPrs": 12,
+          "hourlyCostUsd": 80,
+          "minutesSavedPerPr": 45,
+          "monthlyHoursSaved": 9,
+          "monthlySavingsUsd": 720,
+          "annualSavingsUsd": 8640,
+          "pilotPaybackDays": 33,
+          "recommendedTierId": "paid_pilot"
+        }
+      },
+      "protected": {
+        "sentFields": [
+          "monthlyPrs",
+          "hourlyCostUsd",
+          "minutesSavedPerPr"
+        ],
+        "ok": true,
+        "value": {
+          "ok": true,
+          "monthlyPrs": 12,
+          "hourlyCostUsd": 80,
+          "minutesSavedPerPr": 45,
+          "monthlyHoursSaved": 9,
+          "monthlySavingsUsd": 720,
+          "annualSavingsUsd": 8640,
+          "pilotPaybackDays": 33,
+          "recommendedTierId": "paid_pilot"
+        }
+      },
+      "match": true
+    },
+    {
+      "reference": {
+        "sentFields": [
+          "monthlyPrs",
+          "hourlyCostUsd",
+          "minutesSavedPerPr"
+        ],
+        "ok": true,
+        "value": {
+          "ok": true,
+          "monthlyPrs": 100,
+          "hourlyCostUsd": 175,
+          "minutesSavedPerPr": 25,
+          "monthlyHoursSaved": 41.7,
+          "monthlySavingsUsd": 7298,
+          "annualSavingsUsd": 87576,
+          "pilotPaybackDays": 3,
+          "recommendedTierId": "turnkey_suite"
+        }
+      },
+      "protected": {
+        "sentFields": [
+          "monthlyPrs",
+          "hourlyCostUsd",
+          "minutesSavedPerPr"
+        ],
+        "ok": true,
+        "value": {
+          "ok": true,
+          "monthlyPrs": 100,
+          "hourlyCostUsd": 175,
+          "minutesSavedPerPr": 25,
+          "monthlyHoursSaved": 41.7,
+          "monthlySavingsUsd": 7298,
+          "annualSavingsUsd": 87576,
+          "pilotPaybackDays": 3,
+          "recommendedTierId": "turnkey_suite"
+        }
+      },
+      "match": true
+    }
+  ],
+  "withheldSyntheticFields": [
+    "full_name",
+    "email",
+    "customer_id"
+  ]
+}

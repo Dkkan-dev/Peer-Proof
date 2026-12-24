@@ -1,0 +1,3240 @@
+{
+  "recordedAt": "2026-12-24T07:21:17.059Z",
+  "scope": "Browser UI, scripted consent, synthetic examples, independent read-only action bridges. Counts are compiler execution attempts, excluding discovery and screenshot setup. No model.",
+  "origin": "http://127.0.0.1:8197",
+  "outcomes": [
+    {
+      "id": "default-finish",
+      "copyDisabled": false,
+      "displayed": "{\n  \"allow\": {\n    \"to_downstream\": {\n      \"sly_data\": [\n        \"product_id\",\n        \"width_m\",\n        \"height_m\"\n      ]\n    }\n  }\n}",
+      "report": {
+        "recordedAt": "2026-12-24T07:21:08.507Z",
+        "target": "https://theolan-agentified.vercel.app/",
+        "manifestHash": "32750b276fc32f1e0769d535aa09bd42df6d77f00a1800931592216ba090523b",
+        "excludedActions": [],
+        "action": "estimate_price",
+        "training": [
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "height_m": 1.5,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.8,
+            "height_m": 1,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "holdouts": [
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 0.9,
+            "height_m": 1.8,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 2.4,
+            "height_m": 1.1,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.6,
+            "height_m": 1.4,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 3,
+            "height_m": 1,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "result": {
+          "verified": true,
+          "reason": "All training outcomes and held-out outcomes preserved.",
+          "policy": {
+            "allow": {
+              "to_downstream": {
+                "sly_data": [
+                  "product_id",
+                  "width_m",
+                  "height_m"
+                ]
+              }
+            }
+          },
+          "candidate": [
+            "product_id",
+            "width_m",
+            "height_m"
+          ],
+          "fields": [
+            "product_id",
+            "width_m",
+            "height_m",
+            "finish"
+          ],
+          "localFields": [
+            "name",
+            "email",
+            "phone"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.8,
+                "finish": "Bronze",
+                "estimate_kes": 17136,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 1
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.8,
+                "finish": "Bronze",
+                "estimate_kes": 17136,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.62,
+                "finish": "Bronze",
+                "estimate_kes": 15422,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 2.64,
+                "finish": "Bronze",
+                "estimate_kes": 25133,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 2.24,
+                "finish": "Bronze",
+                "estimate_kes": 21325,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 3,
+                "finish": "Bronze",
+                "estimate_kes": 28560,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "width_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m",
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "height_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "width_m",
+                "height_m"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "product_id",
+                    "width_m",
+                    "height_m"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "product": "Horizontal Bar Balustrade",
+                    "area_sqm": 1.8,
+                    "finish": "Bronze",
+                    "estimate_kes": 17136,
+                    "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "product_id",
+                    "width_m",
+                    "height_m"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "product": "Horizontal Bar Balustrade",
+                    "area_sqm": 1.8,
+                    "finish": "Bronze",
+                    "estimate_kes": 17136,
+                    "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 1.62,
+                  "finish": "Bronze",
+                  "estimate_kes": 15422,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 1.62,
+                  "finish": "Bronze",
+                  "estimate_kes": 15422,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.64,
+                  "finish": "Bronze",
+                  "estimate_kes": 25133,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.64,
+                  "finish": "Bronze",
+                  "estimate_kes": 25133,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.24,
+                  "finish": "Bronze",
+                  "estimate_kes": 21325,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.24,
+                  "finish": "Bronze",
+                  "estimate_kes": 21325,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 3,
+                  "finish": "Bronze",
+                  "estimate_kes": 28560,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 3,
+                  "finish": "Bronze",
+                  "estimate_kes": 28560,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            }
+          ],
+          "calls": 12
+        }
+      }
+    },
+    {
+      "id": "custom-finish",
+      "copyDisabled": false,
+      "displayed": "{\n  \"allow\": {\n    \"to_downstream\": {\n      \"sly_data\": [\n        \"product_id\",\n        \"width_m\",\n        \"height_m\",\n        \"finish\"\n      ]\n    }\n  }\n}",
+      "report": {
+        "recordedAt": "2026-12-24T07:21:08.922Z",
+        "target": "https://theolan-agentified.vercel.app/",
+        "manifestHash": "32750b276fc32f1e0769d535aa09bd42df6d77f00a1800931592216ba090523b",
+        "excludedActions": [],
+        "action": "estimate_price",
+        "training": [
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "height_m": 1.5,
+            "finish": "mill",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.8,
+            "height_m": 1,
+            "finish": "mill",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "holdouts": [
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 0.9,
+            "height_m": 1.8,
+            "finish": "mill",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 2.4,
+            "height_m": 1.1,
+            "finish": "mill",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.6,
+            "height_m": 1.4,
+            "finish": "mill",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 3,
+            "height_m": 1,
+            "finish": "mill",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "result": {
+          "verified": true,
+          "reason": "All training outcomes and held-out outcomes preserved.",
+          "policy": {
+            "allow": {
+              "to_downstream": {
+                "sly_data": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ]
+              }
+            }
+          },
+          "candidate": [
+            "product_id",
+            "width_m",
+            "height_m",
+            "finish"
+          ],
+          "fields": [
+            "product_id",
+            "width_m",
+            "height_m",
+            "finish"
+          ],
+          "localFields": [
+            "name",
+            "email",
+            "phone"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.8,
+                "finish": "Mill Finish",
+                "estimate_kes": 15300,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.8,
+                "finish": "Mill Finish",
+                "estimate_kes": 15300,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.62,
+                "finish": "Mill Finish",
+                "estimate_kes": 13770,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 2.64,
+                "finish": "Mill Finish",
+                "estimate_kes": 22440,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 2.24,
+                "finish": "Mill Finish",
+                "estimate_kes": 19040,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 3,
+                "finish": "Mill Finish",
+                "estimate_kes": 25500,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "width_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m",
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "height_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "width_m",
+                "height_m"
+              ],
+              "status": "changed",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "product_id",
+                    "width_m",
+                    "height_m"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "product": "Horizontal Bar Balustrade",
+                    "area_sqm": 1.8,
+                    "finish": "Bronze",
+                    "estimate_kes": 17136,
+                    "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "product_id",
+                    "width_m",
+                    "height_m"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "product": "Horizontal Bar Balustrade",
+                    "area_sqm": 1.8,
+                    "finish": "Bronze",
+                    "estimate_kes": 17136,
+                    "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                  },
+                  "durationMs": 0
+                }
+              ]
+            },
+            {
+              "keys": [
+                "product_id",
+                "width_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "height_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "product_id",
+                    "width_m",
+                    "height_m",
+                    "finish"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "product": "Horizontal Bar Balustrade",
+                    "area_sqm": 1.8,
+                    "finish": "Mill Finish",
+                    "estimate_kes": 15300,
+                    "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "product_id",
+                    "width_m",
+                    "height_m",
+                    "finish"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "product": "Horizontal Bar Balustrade",
+                    "area_sqm": 1.8,
+                    "finish": "Mill Finish",
+                    "estimate_kes": 15300,
+                    "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 1.62,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 13770,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 1.62,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 13770,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.64,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 22440,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.64,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 22440,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.24,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 19040,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.24,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 19040,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 3,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 25500,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 3,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 25500,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            }
+          ],
+          "calls": 12
+        }
+      }
+    },
+    {
+      "id": "ci",
+      "copyDisabled": false,
+      "displayed": "{\n  \"allow\": {\n    \"to_downstream\": {\n      \"sly_data\": [\n        \"monthlyPrs\",\n        \"hourlyCostUsd\",\n        \"minutesSavedPerPr\"\n      ]\n    }\n  }\n}",
+      "report": {
+        "recordedAt": "2026-12-24T07:21:11.811Z",
+        "target": "https://qinshihuangtheconqueror.github.io/guardrail-agentic-web/",
+        "manifestHash": "24ba624676173cda77fcd1a1ef8c1e60eb974142bbd04dc108c250948388508a",
+        "excludedActions": [],
+        "action": "calculate_regression_roi",
+        "training": [
+          {
+            "monthlyPrs": 40,
+            "hourlyCostUsd": 120,
+            "minutesSavedPerPr": 60,
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "monthlyPrs": 25,
+            "hourlyCostUsd": 90,
+            "minutesSavedPerPr": 30,
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "holdouts": [
+          {
+            "monthlyPrs": 12,
+            "hourlyCostUsd": 80,
+            "minutesSavedPerPr": 45,
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "monthlyPrs": 100,
+            "hourlyCostUsd": 175,
+            "minutesSavedPerPr": 25,
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "monthlyPrs": 5,
+            "hourlyCostUsd": 60,
+            "minutesSavedPerPr": 10,
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "monthlyPrs": 240,
+            "hourlyCostUsd": 150,
+            "minutesSavedPerPr": 15,
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "result": {
+          "verified": true,
+          "reason": "All training outcomes and held-out outcomes preserved.",
+          "policy": {
+            "allow": {
+              "to_downstream": {
+                "sly_data": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ]
+              }
+            }
+          },
+          "candidate": [
+            "monthlyPrs",
+            "hourlyCostUsd",
+            "minutesSavedPerPr"
+          ],
+          "fields": [
+            "monthlyPrs",
+            "hourlyCostUsd",
+            "minutesSavedPerPr"
+          ],
+          "localFields": [
+            "name",
+            "email",
+            "phone"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "monthlyPrs",
+                "hourlyCostUsd",
+                "minutesSavedPerPr"
+              ],
+              "value": {
+                "ok": true,
+                "monthlyPrs": 40,
+                "hourlyCostUsd": 120,
+                "minutesSavedPerPr": 60,
+                "monthlyHoursSaved": 40,
+                "monthlySavingsUsd": 4800,
+                "annualSavingsUsd": 57600,
+                "pilotPaybackDays": 5,
+                "recommendedTierId": "paid_pilot"
+              },
+              "durationMs": 2
+            },
+            {
+              "ok": true,
+              "fields": [
+                "monthlyPrs",
+                "hourlyCostUsd",
+                "minutesSavedPerPr"
+              ],
+              "value": {
+                "ok": true,
+                "monthlyPrs": 25,
+                "hourlyCostUsd": 90,
+                "minutesSavedPerPr": 30,
+                "monthlyHoursSaved": 12.5,
+                "monthlySavingsUsd": 1125,
+                "annualSavingsUsd": 13500,
+                "pilotPaybackDays": 21,
+                "recommendedTierId": "paid_pilot"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "monthlyPrs",
+                "hourlyCostUsd",
+                "minutesSavedPerPr"
+              ],
+              "value": {
+                "ok": true,
+                "monthlyPrs": 12,
+                "hourlyCostUsd": 80,
+                "minutesSavedPerPr": 45,
+                "monthlyHoursSaved": 9,
+                "monthlySavingsUsd": 720,
+                "annualSavingsUsd": 8640,
+                "pilotPaybackDays": 33,
+                "recommendedTierId": "paid_pilot"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "monthlyPrs",
+                "hourlyCostUsd",
+                "minutesSavedPerPr"
+              ],
+              "value": {
+                "ok": true,
+                "monthlyPrs": 100,
+                "hourlyCostUsd": 175,
+                "minutesSavedPerPr": 25,
+                "monthlyHoursSaved": 41.7,
+                "monthlySavingsUsd": 7298,
+                "annualSavingsUsd": 87576,
+                "pilotPaybackDays": 3,
+                "recommendedTierId": "turnkey_suite"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "monthlyPrs",
+                "hourlyCostUsd",
+                "minutesSavedPerPr"
+              ],
+              "value": {
+                "ok": true,
+                "monthlyPrs": 5,
+                "hourlyCostUsd": 60,
+                "minutesSavedPerPr": 10,
+                "monthlyHoursSaved": 0.8,
+                "monthlySavingsUsd": 48,
+                "annualSavingsUsd": 576,
+                "pilotPaybackDays": 494,
+                "recommendedTierId": "entry_kit"
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "monthlyPrs",
+                "hourlyCostUsd",
+                "minutesSavedPerPr"
+              ],
+              "value": {
+                "ok": true,
+                "monthlyPrs": 240,
+                "hourlyCostUsd": 150,
+                "minutesSavedPerPr": 15,
+                "monthlyHoursSaved": 60,
+                "monthlySavingsUsd": 9000,
+                "annualSavingsUsd": 108000,
+                "pilotPaybackDays": 3,
+                "recommendedTierId": "turnkey_suite"
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "monthlyPrs"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "hourlyCostUsd"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "minutesSavedPerPr"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "monthlyPrs",
+                "hourlyCostUsd"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "monthlyPrs",
+                "minutesSavedPerPr"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "hourlyCostUsd",
+                "minutesSavedPerPr"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "monthlyPrs",
+                "hourlyCostUsd",
+                "minutesSavedPerPr"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "monthlyPrs",
+                    "hourlyCostUsd",
+                    "minutesSavedPerPr"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "monthlyPrs": 40,
+                    "hourlyCostUsd": 120,
+                    "minutesSavedPerPr": 60,
+                    "monthlyHoursSaved": 40,
+                    "monthlySavingsUsd": 4800,
+                    "annualSavingsUsd": 57600,
+                    "pilotPaybackDays": 5,
+                    "recommendedTierId": "paid_pilot"
+                  },
+                  "durationMs": 2
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "monthlyPrs",
+                    "hourlyCostUsd",
+                    "minutesSavedPerPr"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "monthlyPrs": 25,
+                    "hourlyCostUsd": 90,
+                    "minutesSavedPerPr": 30,
+                    "monthlyHoursSaved": 12.5,
+                    "monthlySavingsUsd": 1125,
+                    "annualSavingsUsd": 13500,
+                    "pilotPaybackDays": 21,
+                    "recommendedTierId": "paid_pilot"
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ],
+                "value": {
+                  "ok": true,
+                  "monthlyPrs": 12,
+                  "hourlyCostUsd": 80,
+                  "minutesSavedPerPr": 45,
+                  "monthlyHoursSaved": 9,
+                  "monthlySavingsUsd": 720,
+                  "annualSavingsUsd": 8640,
+                  "pilotPaybackDays": 33,
+                  "recommendedTierId": "paid_pilot"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ],
+                "value": {
+                  "ok": true,
+                  "monthlyPrs": 12,
+                  "hourlyCostUsd": 80,
+                  "minutesSavedPerPr": 45,
+                  "monthlyHoursSaved": 9,
+                  "monthlySavingsUsd": 720,
+                  "annualSavingsUsd": 8640,
+                  "pilotPaybackDays": 33,
+                  "recommendedTierId": "paid_pilot"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ],
+                "value": {
+                  "ok": true,
+                  "monthlyPrs": 100,
+                  "hourlyCostUsd": 175,
+                  "minutesSavedPerPr": 25,
+                  "monthlyHoursSaved": 41.7,
+                  "monthlySavingsUsd": 7298,
+                  "annualSavingsUsd": 87576,
+                  "pilotPaybackDays": 3,
+                  "recommendedTierId": "turnkey_suite"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ],
+                "value": {
+                  "ok": true,
+                  "monthlyPrs": 100,
+                  "hourlyCostUsd": 175,
+                  "minutesSavedPerPr": 25,
+                  "monthlyHoursSaved": 41.7,
+                  "monthlySavingsUsd": 7298,
+                  "annualSavingsUsd": 87576,
+                  "pilotPaybackDays": 3,
+                  "recommendedTierId": "turnkey_suite"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ],
+                "value": {
+                  "ok": true,
+                  "monthlyPrs": 5,
+                  "hourlyCostUsd": 60,
+                  "minutesSavedPerPr": 10,
+                  "monthlyHoursSaved": 0.8,
+                  "monthlySavingsUsd": 48,
+                  "annualSavingsUsd": 576,
+                  "pilotPaybackDays": 494,
+                  "recommendedTierId": "entry_kit"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ],
+                "value": {
+                  "ok": true,
+                  "monthlyPrs": 5,
+                  "hourlyCostUsd": 60,
+                  "minutesSavedPerPr": 10,
+                  "monthlyHoursSaved": 0.8,
+                  "monthlySavingsUsd": 48,
+                  "annualSavingsUsd": 576,
+                  "pilotPaybackDays": 494,
+                  "recommendedTierId": "entry_kit"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ],
+                "value": {
+                  "ok": true,
+                  "monthlyPrs": 240,
+                  "hourlyCostUsd": 150,
+                  "minutesSavedPerPr": 15,
+                  "monthlyHoursSaved": 60,
+                  "monthlySavingsUsd": 9000,
+                  "annualSavingsUsd": 108000,
+                  "pilotPaybackDays": 3,
+                  "recommendedTierId": "turnkey_suite"
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "monthlyPrs",
+                  "hourlyCostUsd",
+                  "minutesSavedPerPr"
+                ],
+                "value": {
+                  "ok": true,
+                  "monthlyPrs": 240,
+                  "hourlyCostUsd": 150,
+                  "minutesSavedPerPr": 15,
+                  "monthlyHoursSaved": 60,
+                  "monthlySavingsUsd": 9000,
+                  "annualSavingsUsd": 108000,
+                  "pilotPaybackDays": 3,
+                  "recommendedTierId": "turnkey_suite"
+                },
+                "durationMs": 0
+              },
+              "match": true
+            }
+          ],
+          "calls": 10
+        }
+      }
+    },
+    {
+      "id": "dalbit",
+      "copyDisabled": false,
+      "displayed": "{\n  \"allow\": {\n    \"to_downstream\": {\n      \"sly_data\": [\n        \"pickupZone\",\n        \"dropoffZone\",\n        \"size\",\n        \"weightKg\",\n        \"window\"\n      ]\n    }\n  }\n}",
+      "report": {
+        "recordedAt": "2026-12-24T07:21:15.248Z",
+        "target": "https://piaryyoon-ux.github.io/dalbit-express/",
+        "manifestHash": "5eb912b9d81721d1905dba59d75abf96cd9ad8fc8523935be6f69333e053d583",
+        "excludedActions": [],
+        "action": "quote_delivery",
+        "training": [
+          {
+            "pickupZone": "central",
+            "dropoffZone": "riverside",
+            "size": "box",
+            "weightKg": 1,
+            "window": "morning",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "pickupZone": "central",
+            "dropoffZone": "airport",
+            "size": "box",
+            "weightKg": 2,
+            "window": "morning",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "holdouts": [
+          {
+            "pickupZone": "central",
+            "dropoffZone": "hillcrest",
+            "size": "box",
+            "weightKg": 2,
+            "window": "morning",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "pickupZone": "central",
+            "dropoffZone": "airport",
+            "size": "box",
+            "weightKg": 3,
+            "window": "morning",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "pickupZone": "central",
+            "dropoffZone": "riverside",
+            "size": "box",
+            "weightKg": 4,
+            "window": "morning",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "pickupZone": "central",
+            "dropoffZone": "hillcrest",
+            "size": "box",
+            "weightKg": 1,
+            "window": "morning",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "result": {
+          "verified": true,
+          "reason": "All training outcomes and held-out outcomes preserved.",
+          "policy": {
+            "allow": {
+              "to_downstream": {
+                "sly_data": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ]
+              }
+            }
+          },
+          "candidate": [
+            "pickupZone",
+            "dropoffZone",
+            "size",
+            "weightKg",
+            "window"
+          ],
+          "fields": [
+            "pickupZone",
+            "dropoffZone",
+            "size",
+            "weightKg",
+            "window"
+          ],
+          "localFields": [
+            "name",
+            "email",
+            "phone"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "value": {
+                "ok": true,
+                "quote": {
+                  "request": {
+                    "pickupZone": "central",
+                    "dropoffZone": "riverside",
+                    "size": "box",
+                    "weightKg": 1,
+                    "window": "morning"
+                  },
+                  "pickup": "Central",
+                  "dropoff": "Riverside",
+                  "sizeName": "Small box",
+                  "windowId": "morning",
+                  "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                  "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                  "leftInWindow": 8,
+                  "lines": [
+                    {
+                      "label": "Base",
+                      "amountKrw": 4000,
+                      "amount": "₩4,000"
+                    },
+                    {
+                      "label": "Area · 1 step",
+                      "amountKrw": 1200,
+                      "amount": "₩1,200"
+                    },
+                    {
+                      "label": "Size · Small box",
+                      "amountKrw": 1000,
+                      "amount": "₩1,000"
+                    },
+                    {
+                      "label": "Window · Tomorrow — 09:00 to 11:00",
+                      "amountKrw": 0,
+                      "amount": "₩0"
+                    }
+                  ],
+                  "totalKrw": 6200,
+                  "total": "₩6,200",
+                  "today": {
+                    "iso": "2026-12-24",
+                    "label": "Thu, Dec 24, 2026"
+                  },
+                  "tomorrow": {
+                    "iso": "2026-12-25",
+                    "label": "Fri, Dec 25, 2026"
+                  }
+                }
+              },
+              "durationMs": 8
+            },
+            {
+              "ok": true,
+              "fields": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "value": {
+                "ok": true,
+                "quote": {
+                  "request": {
+                    "pickupZone": "central",
+                    "dropoffZone": "airport",
+                    "size": "box",
+                    "weightKg": 2,
+                    "window": "morning"
+                  },
+                  "pickup": "Central",
+                  "dropoff": "Airport",
+                  "sizeName": "Small box",
+                  "windowId": "morning",
+                  "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                  "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                  "leftInWindow": 8,
+                  "lines": [
+                    {
+                      "label": "Base",
+                      "amountKrw": 4000,
+                      "amount": "₩4,000"
+                    },
+                    {
+                      "label": "Area · 3 steps",
+                      "amountKrw": 3600,
+                      "amount": "₩3,600"
+                    },
+                    {
+                      "label": "Size · Small box",
+                      "amountKrw": 1000,
+                      "amount": "₩1,000"
+                    },
+                    {
+                      "label": "Window · Tomorrow — 09:00 to 11:00",
+                      "amountKrw": 0,
+                      "amount": "₩0"
+                    }
+                  ],
+                  "totalKrw": 8600,
+                  "total": "₩8,600",
+                  "today": {
+                    "iso": "2026-12-24",
+                    "label": "Thu, Dec 24, 2026"
+                  },
+                  "tomorrow": {
+                    "iso": "2026-12-25",
+                    "label": "Fri, Dec 25, 2026"
+                  }
+                }
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "value": {
+                "ok": true,
+                "quote": {
+                  "request": {
+                    "pickupZone": "central",
+                    "dropoffZone": "hillcrest",
+                    "size": "box",
+                    "weightKg": 2,
+                    "window": "morning"
+                  },
+                  "pickup": "Central",
+                  "dropoff": "Hillcrest",
+                  "sizeName": "Small box",
+                  "windowId": "morning",
+                  "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                  "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                  "leftInWindow": 8,
+                  "lines": [
+                    {
+                      "label": "Base",
+                      "amountKrw": 4000,
+                      "amount": "₩4,000"
+                    },
+                    {
+                      "label": "Area · 2 steps",
+                      "amountKrw": 2400,
+                      "amount": "₩2,400"
+                    },
+                    {
+                      "label": "Size · Small box",
+                      "amountKrw": 1000,
+                      "amount": "₩1,000"
+                    },
+                    {
+                      "label": "Window · Tomorrow — 09:00 to 11:00",
+                      "amountKrw": 0,
+                      "amount": "₩0"
+                    }
+                  ],
+                  "totalKrw": 7400,
+                  "total": "₩7,400",
+                  "today": {
+                    "iso": "2026-12-24",
+                    "label": "Thu, Dec 24, 2026"
+                  },
+                  "tomorrow": {
+                    "iso": "2026-12-25",
+                    "label": "Fri, Dec 25, 2026"
+                  }
+                }
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "value": {
+                "ok": true,
+                "quote": {
+                  "request": {
+                    "pickupZone": "central",
+                    "dropoffZone": "airport",
+                    "size": "box",
+                    "weightKg": 3,
+                    "window": "morning"
+                  },
+                  "pickup": "Central",
+                  "dropoff": "Airport",
+                  "sizeName": "Small box",
+                  "windowId": "morning",
+                  "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                  "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                  "leftInWindow": 8,
+                  "lines": [
+                    {
+                      "label": "Base",
+                      "amountKrw": 4000,
+                      "amount": "₩4,000"
+                    },
+                    {
+                      "label": "Area · 3 steps",
+                      "amountKrw": 3600,
+                      "amount": "₩3,600"
+                    },
+                    {
+                      "label": "Size · Small box",
+                      "amountKrw": 1000,
+                      "amount": "₩1,000"
+                    },
+                    {
+                      "label": "Window · Tomorrow — 09:00 to 11:00",
+                      "amountKrw": 0,
+                      "amount": "₩0"
+                    }
+                  ],
+                  "totalKrw": 8600,
+                  "total": "₩8,600",
+                  "today": {
+                    "iso": "2026-12-24",
+                    "label": "Thu, Dec 24, 2026"
+                  },
+                  "tomorrow": {
+                    "iso": "2026-12-25",
+                    "label": "Fri, Dec 25, 2026"
+                  }
+                }
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "value": {
+                "ok": true,
+                "quote": {
+                  "request": {
+                    "pickupZone": "central",
+                    "dropoffZone": "riverside",
+                    "size": "box",
+                    "weightKg": 4,
+                    "window": "morning"
+                  },
+                  "pickup": "Central",
+                  "dropoff": "Riverside",
+                  "sizeName": "Small box",
+                  "windowId": "morning",
+                  "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                  "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                  "leftInWindow": 8,
+                  "lines": [
+                    {
+                      "label": "Base",
+                      "amountKrw": 4000,
+                      "amount": "₩4,000"
+                    },
+                    {
+                      "label": "Area · 1 step",
+                      "amountKrw": 1200,
+                      "amount": "₩1,200"
+                    },
+                    {
+                      "label": "Size · Small box",
+                      "amountKrw": 1000,
+                      "amount": "₩1,000"
+                    },
+                    {
+                      "label": "Window · Tomorrow — 09:00 to 11:00",
+                      "amountKrw": 0,
+                      "amount": "₩0"
+                    }
+                  ],
+                  "totalKrw": 6200,
+                  "total": "₩6,200",
+                  "today": {
+                    "iso": "2026-12-24",
+                    "label": "Thu, Dec 24, 2026"
+                  },
+                  "tomorrow": {
+                    "iso": "2026-12-25",
+                    "label": "Fri, Dec 25, 2026"
+                  }
+                }
+              },
+              "durationMs": 1
+            },
+            {
+              "ok": true,
+              "fields": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "value": {
+                "ok": true,
+                "quote": {
+                  "request": {
+                    "pickupZone": "central",
+                    "dropoffZone": "hillcrest",
+                    "size": "box",
+                    "weightKg": 1,
+                    "window": "morning"
+                  },
+                  "pickup": "Central",
+                  "dropoff": "Hillcrest",
+                  "sizeName": "Small box",
+                  "windowId": "morning",
+                  "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                  "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                  "leftInWindow": 8,
+                  "lines": [
+                    {
+                      "label": "Base",
+                      "amountKrw": 4000,
+                      "amount": "₩4,000"
+                    },
+                    {
+                      "label": "Area · 2 steps",
+                      "amountKrw": 2400,
+                      "amount": "₩2,400"
+                    },
+                    {
+                      "label": "Size · Small box",
+                      "amountKrw": 1000,
+                      "amount": "₩1,000"
+                    },
+                    {
+                      "label": "Window · Tomorrow — 09:00 to 11:00",
+                      "amountKrw": 0,
+                      "amount": "₩0"
+                    }
+                  ],
+                  "totalKrw": 7400,
+                  "total": "₩7,400",
+                  "today": {
+                    "iso": "2026-12-24",
+                    "label": "Thu, Dec 24, 2026"
+                  },
+                  "tomorrow": {
+                    "iso": "2026-12-25",
+                    "label": "Fri, Dec 25, 2026"
+                  }
+                }
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "dropoffZone"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "size"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "weightKg"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "dropoffZone"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "size"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "dropoffZone",
+                "size"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "weightKg"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "dropoffZone",
+                "weightKg"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "size",
+                "weightKg"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "dropoffZone",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "size",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "weightKg",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "dropoffZone",
+                "size"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "dropoffZone",
+                "weightKg"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "size",
+                "weightKg"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "dropoffZone",
+                "size",
+                "weightKg"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "dropoffZone",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "size",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "dropoffZone",
+                "size",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "weightKg",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "dropoffZone",
+                "weightKg",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "weightKg"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "dropoffZone",
+                "weightKg",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "dropoffZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "pickupZone",
+                "dropoffZone",
+                "size",
+                "weightKg",
+                "window"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "pickupZone",
+                    "dropoffZone",
+                    "size",
+                    "weightKg",
+                    "window"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "quote": {
+                      "request": {
+                        "pickupZone": "central",
+                        "dropoffZone": "riverside",
+                        "size": "box",
+                        "weightKg": 1,
+                        "window": "morning"
+                      },
+                      "pickup": "Central",
+                      "dropoff": "Riverside",
+                      "sizeName": "Small box",
+                      "windowId": "morning",
+                      "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                      "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                      "leftInWindow": 8,
+                      "lines": [
+                        {
+                          "label": "Base",
+                          "amountKrw": 4000,
+                          "amount": "₩4,000"
+                        },
+                        {
+                          "label": "Area · 1 step",
+                          "amountKrw": 1200,
+                          "amount": "₩1,200"
+                        },
+                        {
+                          "label": "Size · Small box",
+                          "amountKrw": 1000,
+                          "amount": "₩1,000"
+                        },
+                        {
+                          "label": "Window · Tomorrow — 09:00 to 11:00",
+                          "amountKrw": 0,
+                          "amount": "₩0"
+                        }
+                      ],
+                      "totalKrw": 6200,
+                      "total": "₩6,200",
+                      "today": {
+                        "iso": "2026-12-24",
+                        "label": "Thu, Dec 24, 2026"
+                      },
+                      "tomorrow": {
+                        "iso": "2026-12-25",
+                        "label": "Fri, Dec 25, 2026"
+                      }
+                    }
+                  },
+                  "durationMs": 8
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "pickupZone",
+                    "dropoffZone",
+                    "size",
+                    "weightKg",
+                    "window"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "quote": {
+                      "request": {
+                        "pickupZone": "central",
+                        "dropoffZone": "airport",
+                        "size": "box",
+                        "weightKg": 2,
+                        "window": "morning"
+                      },
+                      "pickup": "Central",
+                      "dropoff": "Airport",
+                      "sizeName": "Small box",
+                      "windowId": "morning",
+                      "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                      "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                      "leftInWindow": 8,
+                      "lines": [
+                        {
+                          "label": "Base",
+                          "amountKrw": 4000,
+                          "amount": "₩4,000"
+                        },
+                        {
+                          "label": "Area · 3 steps",
+                          "amountKrw": 3600,
+                          "amount": "₩3,600"
+                        },
+                        {
+                          "label": "Size · Small box",
+                          "amountKrw": 1000,
+                          "amount": "₩1,000"
+                        },
+                        {
+                          "label": "Window · Tomorrow — 09:00 to 11:00",
+                          "amountKrw": 0,
+                          "amount": "₩0"
+                        }
+                      ],
+                      "totalKrw": 8600,
+                      "total": "₩8,600",
+                      "today": {
+                        "iso": "2026-12-24",
+                        "label": "Thu, Dec 24, 2026"
+                      },
+                      "tomorrow": {
+                        "iso": "2026-12-25",
+                        "label": "Fri, Dec 25, 2026"
+                      }
+                    }
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ],
+                "value": {
+                  "ok": true,
+                  "quote": {
+                    "request": {
+                      "pickupZone": "central",
+                      "dropoffZone": "hillcrest",
+                      "size": "box",
+                      "weightKg": 2,
+                      "window": "morning"
+                    },
+                    "pickup": "Central",
+                    "dropoff": "Hillcrest",
+                    "sizeName": "Small box",
+                    "windowId": "morning",
+                    "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                    "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                    "leftInWindow": 8,
+                    "lines": [
+                      {
+                        "label": "Base",
+                        "amountKrw": 4000,
+                        "amount": "₩4,000"
+                      },
+                      {
+                        "label": "Area · 2 steps",
+                        "amountKrw": 2400,
+                        "amount": "₩2,400"
+                      },
+                      {
+                        "label": "Size · Small box",
+                        "amountKrw": 1000,
+                        "amount": "₩1,000"
+                      },
+                      {
+                        "label": "Window · Tomorrow — 09:00 to 11:00",
+                        "amountKrw": 0,
+                        "amount": "₩0"
+                      }
+                    ],
+                    "totalKrw": 7400,
+                    "total": "₩7,400",
+                    "today": {
+                      "iso": "2026-12-24",
+                      "label": "Thu, Dec 24, 2026"
+                    },
+                    "tomorrow": {
+                      "iso": "2026-12-25",
+                      "label": "Fri, Dec 25, 2026"
+                    }
+                  }
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ],
+                "value": {
+                  "ok": true,
+                  "quote": {
+                    "request": {
+                      "pickupZone": "central",
+                      "dropoffZone": "hillcrest",
+                      "size": "box",
+                      "weightKg": 2,
+                      "window": "morning"
+                    },
+                    "pickup": "Central",
+                    "dropoff": "Hillcrest",
+                    "sizeName": "Small box",
+                    "windowId": "morning",
+                    "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                    "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                    "leftInWindow": 8,
+                    "lines": [
+                      {
+                        "label": "Base",
+                        "amountKrw": 4000,
+                        "amount": "₩4,000"
+                      },
+                      {
+                        "label": "Area · 2 steps",
+                        "amountKrw": 2400,
+                        "amount": "₩2,400"
+                      },
+                      {
+                        "label": "Size · Small box",
+                        "amountKrw": 1000,
+                        "amount": "₩1,000"
+                      },
+                      {
+                        "label": "Window · Tomorrow — 09:00 to 11:00",
+                        "amountKrw": 0,
+                        "amount": "₩0"
+                      }
+                    ],
+                    "totalKrw": 7400,
+                    "total": "₩7,400",
+                    "today": {
+                      "iso": "2026-12-24",
+                      "label": "Thu, Dec 24, 2026"
+                    },
+                    "tomorrow": {
+                      "iso": "2026-12-25",
+                      "label": "Fri, Dec 25, 2026"
+                    }
+                  }
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ],
+                "value": {
+                  "ok": true,
+                  "quote": {
+                    "request": {
+                      "pickupZone": "central",
+                      "dropoffZone": "airport",
+                      "size": "box",
+                      "weightKg": 3,
+                      "window": "morning"
+                    },
+                    "pickup": "Central",
+                    "dropoff": "Airport",
+                    "sizeName": "Small box",
+                    "windowId": "morning",
+                    "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                    "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                    "leftInWindow": 8,
+                    "lines": [
+                      {
+                        "label": "Base",
+                        "amountKrw": 4000,
+                        "amount": "₩4,000"
+                      },
+                      {
+                        "label": "Area · 3 steps",
+                        "amountKrw": 3600,
+                        "amount": "₩3,600"
+                      },
+                      {
+                        "label": "Size · Small box",
+                        "amountKrw": 1000,
+                        "amount": "₩1,000"
+                      },
+                      {
+                        "label": "Window · Tomorrow — 09:00 to 11:00",
+                        "amountKrw": 0,
+                        "amount": "₩0"
+                      }
+                    ],
+                    "totalKrw": 8600,
+                    "total": "₩8,600",
+                    "today": {
+                      "iso": "2026-12-24",
+                      "label": "Thu, Dec 24, 2026"
+                    },
+                    "tomorrow": {
+                      "iso": "2026-12-25",
+                      "label": "Fri, Dec 25, 2026"
+                    }
+                  }
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ],
+                "value": {
+                  "ok": true,
+                  "quote": {
+                    "request": {
+                      "pickupZone": "central",
+                      "dropoffZone": "airport",
+                      "size": "box",
+                      "weightKg": 3,
+                      "window": "morning"
+                    },
+                    "pickup": "Central",
+                    "dropoff": "Airport",
+                    "sizeName": "Small box",
+                    "windowId": "morning",
+                    "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                    "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                    "leftInWindow": 8,
+                    "lines": [
+                      {
+                        "label": "Base",
+                        "amountKrw": 4000,
+                        "amount": "₩4,000"
+                      },
+                      {
+                        "label": "Area · 3 steps",
+                        "amountKrw": 3600,
+                        "amount": "₩3,600"
+                      },
+                      {
+                        "label": "Size · Small box",
+                        "amountKrw": 1000,
+                        "amount": "₩1,000"
+                      },
+                      {
+                        "label": "Window · Tomorrow — 09:00 to 11:00",
+                        "amountKrw": 0,
+                        "amount": "₩0"
+                      }
+                    ],
+                    "totalKrw": 8600,
+                    "total": "₩8,600",
+                    "today": {
+                      "iso": "2026-12-24",
+                      "label": "Thu, Dec 24, 2026"
+                    },
+                    "tomorrow": {
+                      "iso": "2026-12-25",
+                      "label": "Fri, Dec 25, 2026"
+                    }
+                  }
+                },
+                "durationMs": 1
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ],
+                "value": {
+                  "ok": true,
+                  "quote": {
+                    "request": {
+                      "pickupZone": "central",
+                      "dropoffZone": "riverside",
+                      "size": "box",
+                      "weightKg": 4,
+                      "window": "morning"
+                    },
+                    "pickup": "Central",
+                    "dropoff": "Riverside",
+                    "sizeName": "Small box",
+                    "windowId": "morning",
+                    "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                    "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                    "leftInWindow": 8,
+                    "lines": [
+                      {
+                        "label": "Base",
+                        "amountKrw": 4000,
+                        "amount": "₩4,000"
+                      },
+                      {
+                        "label": "Area · 1 step",
+                        "amountKrw": 1200,
+                        "amount": "₩1,200"
+                      },
+                      {
+                        "label": "Size · Small box",
+                        "amountKrw": 1000,
+                        "amount": "₩1,000"
+                      },
+                      {
+                        "label": "Window · Tomorrow — 09:00 to 11:00",
+                        "amountKrw": 0,
+                        "amount": "₩0"
+                      }
+                    ],
+                    "totalKrw": 6200,
+                    "total": "₩6,200",
+                    "today": {
+                      "iso": "2026-12-24",
+                      "label": "Thu, Dec 24, 2026"
+                    },
+                    "tomorrow": {
+                      "iso": "2026-12-25",
+                      "label": "Fri, Dec 25, 2026"
+                    }
+                  }
+                },
+                "durationMs": 1
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ],
+                "value": {
+                  "ok": true,
+                  "quote": {
+                    "request": {
+                      "pickupZone": "central",
+                      "dropoffZone": "riverside",
+                      "size": "box",
+                      "weightKg": 4,
+                      "window": "morning"
+                    },
+                    "pickup": "Central",
+                    "dropoff": "Riverside",
+                    "sizeName": "Small box",
+                    "windowId": "morning",
+                    "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                    "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                    "leftInWindow": 8,
+                    "lines": [
+                      {
+                        "label": "Base",
+                        "amountKrw": 4000,
+                        "amount": "₩4,000"
+                      },
+                      {
+                        "label": "Area · 1 step",
+                        "amountKrw": 1200,
+                        "amount": "₩1,200"
+                      },
+                      {
+                        "label": "Size · Small box",
+                        "amountKrw": 1000,
+                        "amount": "₩1,000"
+                      },
+                      {
+                        "label": "Window · Tomorrow — 09:00 to 11:00",
+                        "amountKrw": 0,
+                        "amount": "₩0"
+                      }
+                    ],
+                    "totalKrw": 6200,
+                    "total": "₩6,200",
+                    "today": {
+                      "iso": "2026-12-24",
+                      "label": "Thu, Dec 24, 2026"
+                    },
+                    "tomorrow": {
+                      "iso": "2026-12-25",
+                      "label": "Fri, Dec 25, 2026"
+                    }
+                  }
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ],
+                "value": {
+                  "ok": true,
+                  "quote": {
+                    "request": {
+                      "pickupZone": "central",
+                      "dropoffZone": "hillcrest",
+                      "size": "box",
+                      "weightKg": 1,
+                      "window": "morning"
+                    },
+                    "pickup": "Central",
+                    "dropoff": "Hillcrest",
+                    "sizeName": "Small box",
+                    "windowId": "morning",
+                    "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                    "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                    "leftInWindow": 8,
+                    "lines": [
+                      {
+                        "label": "Base",
+                        "amountKrw": 4000,
+                        "amount": "₩4,000"
+                      },
+                      {
+                        "label": "Area · 2 steps",
+                        "amountKrw": 2400,
+                        "amount": "₩2,400"
+                      },
+                      {
+                        "label": "Size · Small box",
+                        "amountKrw": 1000,
+                        "amount": "₩1,000"
+                      },
+                      {
+                        "label": "Window · Tomorrow — 09:00 to 11:00",
+                        "amountKrw": 0,
+                        "amount": "₩0"
+                      }
+                    ],
+                    "totalKrw": 7400,
+                    "total": "₩7,400",
+                    "today": {
+                      "iso": "2026-12-24",
+                      "label": "Thu, Dec 24, 2026"
+                    },
+                    "tomorrow": {
+                      "iso": "2026-12-25",
+                      "label": "Fri, Dec 25, 2026"
+                    }
+                  }
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "pickupZone",
+                  "dropoffZone",
+                  "size",
+                  "weightKg",
+                  "window"
+                ],
+                "value": {
+                  "ok": true,
+                  "quote": {
+                    "request": {
+                      "pickupZone": "central",
+                      "dropoffZone": "hillcrest",
+                      "size": "box",
+                      "weightKg": 1,
+                      "window": "morning"
+                    },
+                    "pickup": "Central",
+                    "dropoff": "Hillcrest",
+                    "sizeName": "Small box",
+                    "windowId": "morning",
+                    "windowLabel": "Tomorrow (Fri, Dec 25, 2026), 09:00 to 11:00",
+                    "eta": "we collect and deliver tomorrow between 09:00 and 11:00",
+                    "leftInWindow": 8,
+                    "lines": [
+                      {
+                        "label": "Base",
+                        "amountKrw": 4000,
+                        "amount": "₩4,000"
+                      },
+                      {
+                        "label": "Area · 2 steps",
+                        "amountKrw": 2400,
+                        "amount": "₩2,400"
+                      },
+                      {
+                        "label": "Size · Small box",
+                        "amountKrw": 1000,
+                        "amount": "₩1,000"
+                      },
+                      {
+                        "label": "Window · Tomorrow — 09:00 to 11:00",
+                        "amountKrw": 0,
+                        "amount": "₩0"
+                      }
+                    ],
+                    "totalKrw": 7400,
+                    "total": "₩7,400",
+                    "today": {
+                      "iso": "2026-12-24",
+                      "label": "Thu, Dec 24, 2026"
+                    },
+                    "tomorrow": {
+                      "iso": "2026-12-25",
+                      "label": "Fri, Dec 25, 2026"
+                    }
+                  }
+                },
+                "durationMs": 0
+              },
+              "match": true
+            }
+          ],
+          "calls": 10
+        }
+      }
+    },
+    {
+      "id": "mixed-finish",
+      "copyDisabled": true,
+      "displayed": "No validated policy.",
+      "report": {
+        "recordedAt": "2026-12-24T07:21:16.949Z",
+        "target": "https://theolan-agentified.vercel.app/",
+        "manifestHash": "32750b276fc32f1e0769d535aa09bd42df6d77f00a1800931592216ba090523b",
+        "excludedActions": [],
+        "action": "estimate_price",
+        "training": [
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.2,
+            "height_m": 1.5,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 1.8,
+            "height_m": 1,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "holdouts": [
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 0.9,
+            "height_m": 1.8,
+            "finish": "bronze",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          },
+          {
+            "product_id": "balustrade-horizontal-bars",
+            "width_m": 2.4,
+            "height_m": 1.1,
+            "finish": "mill",
+            "name": "Fictional customer",
+            "email": "demo@example.invalid",
+            "phone": "00000000"
+          }
+        ],
+        "result": {
+          "verified": false,
+          "reason": "At least one unseen example changed or failed.",
+          "policy": null,
+          "candidate": [
+            "product_id",
+            "width_m",
+            "height_m"
+          ],
+          "fields": [
+            "product_id",
+            "width_m",
+            "height_m",
+            "finish"
+          ],
+          "localFields": [
+            "name",
+            "email",
+            "phone"
+          ],
+          "baseline": [
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.8,
+                "finish": "Bronze",
+                "estimate_kes": 17136,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 1
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.8,
+                "finish": "Bronze",
+                "estimate_kes": 17136,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 1.62,
+                "finish": "Bronze",
+                "estimate_kes": 15422,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            },
+            {
+              "ok": true,
+              "fields": [
+                "product_id",
+                "width_m",
+                "height_m",
+                "finish"
+              ],
+              "value": {
+                "ok": true,
+                "product": "Horizontal Bar Balustrade",
+                "area_sqm": 2.64,
+                "finish": "Mill Finish",
+                "estimate_kes": 22440,
+                "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+              },
+              "durationMs": 0
+            }
+          ],
+          "attempts": [
+            {
+              "keys": [],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "width_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m",
+                "height_m"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "width_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "height_m",
+                "finish"
+              ],
+              "status": "schema rejected"
+            },
+            {
+              "keys": [
+                "product_id",
+                "width_m",
+                "height_m"
+              ],
+              "status": "matched",
+              "results": [
+                {
+                  "ok": true,
+                  "fields": [
+                    "product_id",
+                    "width_m",
+                    "height_m"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "product": "Horizontal Bar Balustrade",
+                    "area_sqm": 1.8,
+                    "finish": "Bronze",
+                    "estimate_kes": 17136,
+                    "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                  },
+                  "durationMs": 0
+                },
+                {
+                  "ok": true,
+                  "fields": [
+                    "product_id",
+                    "width_m",
+                    "height_m"
+                  ],
+                  "value": {
+                    "ok": true,
+                    "product": "Horizontal Bar Balustrade",
+                    "area_sqm": 1.8,
+                    "finish": "Bronze",
+                    "estimate_kes": 17136,
+                    "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                  },
+                  "durationMs": 0
+                }
+              ]
+            }
+          ],
+          "pairs": [
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 1.62,
+                  "finish": "Bronze",
+                  "estimate_kes": 15422,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 1.62,
+                  "finish": "Bronze",
+                  "estimate_kes": 15422,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": true
+            },
+            {
+              "expected": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m",
+                  "finish"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.64,
+                  "finish": "Mill Finish",
+                  "estimate_kes": 22440,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "actual": {
+                "ok": true,
+                "fields": [
+                  "product_id",
+                  "width_m",
+                  "height_m"
+                ],
+                "value": {
+                  "ok": true,
+                  "product": "Horizontal Bar Balustrade",
+                  "area_sqm": 2.64,
+                  "finish": "Bronze",
+                  "estimate_kes": 25133,
+                  "note": "Estimates come from the site's public sqm price table. The official price is set after a free site visit."
+                },
+                "durationMs": 0
+              },
+              "match": false
+            }
+          ],
+          "calls": 8
+        }
+      }
+    }
+  ]
+}

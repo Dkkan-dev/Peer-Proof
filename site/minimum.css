@@ -88,3 +88,7 @@
   #experiment button { min-height:44px }
   #demo { white-space:normal; flex-shrink:0; font-size:11px }
 }
+
+.secondary-tools { margin-block: 16px; border-block: 1px solid var(--line); padding: 12px 0; }
+.secondary-tools > summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.secondary-tools[open] > summary { color: var(--accent); margin-bottom: 18px; }

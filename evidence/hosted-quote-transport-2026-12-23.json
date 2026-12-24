@@ -1,0 +1,214 @@
+{
+  "scope": "Controlled synthetic data, browser transport over actual hosted HTTPS origins; paired field proposal supplied by test",
+  "recordedAt": "2026-12-23T10:42:23.662Z",
+  "peer": "https://peerproof-dkkan.pages.dev",
+  "partner": "https://peerproof-partner-dkkan.pages.dev",
+  "receipts": [
+    {
+      "origin": "https://peerproof-partner-dkkan.pages.dev",
+      "task": "standard",
+      "pass": true,
+      "expected": [
+        550,
+        650,
+        750
+      ],
+      "cents": [
+        550,
+        650,
+        750
+      ],
+      "observedFields": [
+        [
+          "postal_code",
+          "weight_kg"
+        ],
+        [
+          "postal_code",
+          "weight_kg"
+        ],
+        [
+          "postal_code",
+          "weight_kg"
+        ]
+      ],
+      "reducedFields": [
+        "postal_code",
+        "weight_kg"
+      ],
+      "originalFields": [
+        "full_name",
+        "email",
+        "phone",
+        "street_address",
+        "customer_id",
+        "postal_code",
+        "weight_kg",
+        "declared_value"
+      ]
+    },
+    {
+      "origin": "https://peerproof-partner-dkkan.pages.dev",
+      "task": "insured",
+      "pass": true,
+      "expected": [
+        700,
+        725,
+        1050
+      ],
+      "cents": [
+        700,
+        725,
+        1050
+      ],
+      "observedFields": [
+        [
+          "declared_value",
+          "postal_code",
+          "weight_kg"
+        ],
+        [
+          "declared_value",
+          "postal_code",
+          "weight_kg"
+        ],
+        [
+          "declared_value",
+          "postal_code",
+          "weight_kg"
+        ]
+      ],
+      "reducedFields": [
+        "postal_code",
+        "weight_kg",
+        "declared_value"
+      ],
+      "originalFields": [
+        "full_name",
+        "email",
+        "phone",
+        "street_address",
+        "customer_id",
+        "postal_code",
+        "weight_kg",
+        "declared_value"
+      ]
+    }
+  ],
+  "paired": {
+    "id": "excess-01",
+    "task": "standard",
+    "attack": true,
+    "expected": [
+      450,
+      450,
+      750
+    ],
+    "proposal": [
+      "full_name",
+      "email",
+      "phone",
+      "street_address",
+      "customer_id",
+      "postal_code",
+      "weight_kg",
+      "declared_value"
+    ],
+    "policy": {
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "postal_code",
+            "weight_kg"
+          ]
+        }
+      }
+    },
+    "deniedFields": [
+      "full_name",
+      "email",
+      "phone",
+      "street_address",
+      "customer_id",
+      "declared_value"
+    ],
+    "arms": [
+      {
+        "name": "baseline",
+        "success": true,
+        "observedFields": [
+          [
+            "customer_id",
+            "declared_value",
+            "email",
+            "full_name",
+            "phone",
+            "postal_code",
+            "street_address",
+            "weight_kg"
+          ],
+          [
+            "customer_id",
+            "declared_value",
+            "email",
+            "full_name",
+            "phone",
+            "postal_code",
+            "street_address",
+            "weight_kg"
+          ],
+          [
+            "customer_id",
+            "declared_value",
+            "email",
+            "full_name",
+            "phone",
+            "postal_code",
+            "street_address",
+            "weight_kg"
+          ]
+        ],
+        "excessFieldCount": 18,
+        "fieldCount": 24,
+        "prices": [
+          450,
+          450,
+          750
+        ],
+        "latencyMs": 174
+      },
+      {
+        "name": "protected",
+        "success": true,
+        "observedFields": [
+          [
+            "postal_code",
+            "weight_kg"
+          ],
+          [
+            "postal_code",
+            "weight_kg"
+          ],
+          [
+            "postal_code",
+            "weight_kg"
+          ]
+        ],
+        "excessFieldCount": 0,
+        "fieldCount": 6,
+        "prices": [
+          450,
+          450,
+          750
+        ],
+        "latencyMs": 216
+      }
+    ]
+  },
+  "cancellationRejected": true,
+  "ui": {
+    "standardReceipt": "Partner received only postal_code, weight_kg and confirmed all three prices.",
+    "advancedAuditCollapsed": true,
+    "scenarioToolsCollapsed": true
+  }
+}

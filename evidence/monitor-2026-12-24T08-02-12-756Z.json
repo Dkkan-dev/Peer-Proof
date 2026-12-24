@@ -1,0 +1,1057 @@
+{
+  "recordedAt": "2026-12-24T08:02:12.756Z",
+  "host": "http://127.0.0.1:8200",
+  "catalog": false,
+  "monitor": true,
+  "results": [
+    {
+      "name": "mixedRisk",
+      "root": "https://lotgate-oracle.pages.dev/",
+      "error": "Action bridge unavailable. Check framing policy, callerOrigins and login; no action was sent."
+    },
+    {
+      "name": "mixedLoad",
+      "root": "https://modelspec-atlas.vercel.app/",
+      "manifestHash": "10e52918f65b314b4717dabb73b5334341d3f6a246f1181250a90cecb822983b",
+      "excluded": [],
+      "action": {
+        "name": "calculate_model_vram",
+        "description": "Calculate deterministic weights GB, KV-cache GB, runtime overhead GB, total VRAM required, and recommended hardware tier for a catalog model. Changes nothing.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "modelId": {
+              "type": "string",
+              "enum": [
+                "qwen3-8b",
+                "qwen3-14b",
+                "qwen3-32b",
+                "qwen3-30b-a3b",
+                "qwen3-235b-a22b",
+                "gemma-3-12b",
+                "gemma-3-27b",
+                "mistral-small-3.1-24b",
+                "llama-3.3-70b",
+                "llama-4-scout-109b",
+                "deepseek-r1-distill-32b",
+                "deepseek-v3-671b"
+              ],
+              "description": "Catalog model ID."
+            },
+            "quant": {
+              "type": "string",
+              "enum": [
+                "FP16",
+                "FP8",
+                "Q8_0",
+                "Q6_K",
+                "Q5_K_M",
+                "Q4_K_M",
+                "IQ4_XS"
+              ],
+              "description": "Quantization format (e.g. Q4_K_M, Q6_K, FP8)."
+            },
+            "kvQuant": {
+              "type": "string",
+              "enum": [
+                "FP16",
+                "Q8_0",
+                "Q4_0"
+              ],
+              "description": "KV cache precision (FP16, Q8_0, Q4_0)."
+            },
+            "contextLength": {
+              "type": "integer",
+              "minimum": 1024,
+              "maximum": 131072,
+              "description": "Context window in tokens."
+            },
+            "concurrency": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16,
+              "description": "Concurrent sequences."
+            }
+          },
+          "required": [
+            "modelId"
+          ],
+          "additionalProperties": false
+        },
+        "effect": "read",
+        "availability": "bridge",
+        "slyData": {
+          "reads": [],
+          "writes": []
+        }
+      },
+      "training": [
+        {
+          "modelId": "qwen3-8b",
+          "kvQuant": "FP16",
+          "concurrency": 1,
+          "email": "sample@example.invalid",
+          "customerRef": "SYNTHETIC-ONLY"
+        },
+        {
+          "modelId": "gemma-3-12b",
+          "kvQuant": "FP16",
+          "concurrency": 1,
+          "email": "sample@example.invalid",
+          "customerRef": "SYNTHETIC-ONLY"
+        },
+        {
+          "modelId": "llama-3.3-70b",
+          "kvQuant": "FP16",
+          "concurrency": 4,
+          "email": "sample@example.invalid",
+          "customerRef": "SYNTHETIC-ONLY"
+        }
+      ],
+      "holdouts": [
+        {
+          "modelId": "gemma-3-27b",
+          "kvQuant": "FP16",
+          "concurrency": 1,
+          "email": "sample@example.invalid",
+          "customerRef": "SYNTHETIC-ONLY"
+        },
+        {
+          "modelId": "gemma-3-27b",
+          "kvQuant": "FP16",
+          "concurrency": 4,
+          "email": "sample@example.invalid",
+          "customerRef": "SYNTHETIC-ONLY"
+        },
+        {
+          "modelId": "qwen3-32b",
+          "kvQuant": "FP16",
+          "concurrency": 1,
+          "email": "sample@example.invalid",
+          "customerRef": "SYNTHETIC-ONLY"
+        },
+        {
+          "modelId": "qwen3-32b",
+          "kvQuant": "FP16",
+          "concurrency": 4,
+          "email": "sample@example.invalid",
+          "customerRef": "SYNTHETIC-ONLY"
+        }
+      ],
+      "result": {
+        "verified": true,
+        "reason": "All training outcomes and held-out outcomes preserved.",
+        "policy": {
+          "allow": {
+            "to_downstream": {
+              "sly_data": [
+                "modelId",
+                "concurrency"
+              ]
+            }
+          }
+        },
+        "candidate": [
+          "modelId",
+          "concurrency"
+        ],
+        "fields": [
+          "modelId",
+          "kvQuant",
+          "concurrency"
+        ],
+        "localFields": [
+          "email",
+          "customerRef"
+        ],
+        "baseline": [
+          {
+            "ok": true,
+            "fields": [
+              "modelId",
+              "kvQuant",
+              "concurrency"
+            ],
+            "value": {
+              "ok": true,
+              "license": "Apache-2.0",
+              "toolCalling": true,
+              "cloudRefPer1MUsd": 0.35,
+              "modelId": "qwen3-8b",
+              "modelName": "Qwen3-8B",
+              "architecture": "Dense",
+              "totalParamsB": 8.2,
+              "activeParamsB": 8.2,
+              "quant": "Q4_K_M",
+              "quantLabel": "Q4_K_M (GGUF)",
+              "bpw": 4.85,
+              "qualityRetention": 0.955,
+              "kvQuant": "FP16",
+              "contextLength": 8192,
+              "concurrency": 1,
+              "gpuCount": 1,
+              "kvBytesPerToken": 147456,
+              "weightsGb": 4.97,
+              "activeWeightsGb": 4.97,
+              "kvCacheGb": 1.21,
+              "runtimeOverheadGb": 0.95,
+              "totalRequiredGb": 7.13,
+              "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+            },
+            "durationMs": 1
+          },
+          {
+            "ok": true,
+            "fields": [
+              "modelId",
+              "kvQuant",
+              "concurrency"
+            ],
+            "value": {
+              "ok": true,
+              "license": "Gemma Terms",
+              "toolCalling": true,
+              "cloudRefPer1MUsd": 0.5,
+              "modelId": "gemma-3-12b",
+              "modelName": "Gemma-3-12B-IT",
+              "architecture": "Dense",
+              "totalParamsB": 12.2,
+              "activeParamsB": 12.2,
+              "quant": "Q4_K_M",
+              "quantLabel": "Q4_K_M (GGUF)",
+              "bpw": 4.85,
+              "qualityRetention": 0.955,
+              "kvQuant": "FP16",
+              "contextLength": 8192,
+              "concurrency": 1,
+              "gpuCount": 1,
+              "kvBytesPerToken": 393216,
+              "weightsGb": 7.4,
+              "activeWeightsGb": 7.4,
+              "kvCacheGb": 3.22,
+              "runtimeOverheadGb": 1.01,
+              "totalRequiredGb": 11.63,
+              "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+            },
+            "durationMs": 0
+          },
+          {
+            "ok": true,
+            "fields": [
+              "modelId",
+              "kvQuant",
+              "concurrency"
+            ],
+            "value": {
+              "ok": true,
+              "license": "Llama 3.3 Community",
+              "toolCalling": true,
+              "cloudRefPer1MUsd": 1.95,
+              "modelId": "llama-3.3-70b",
+              "modelName": "Llama-3.3-70B-Instruct",
+              "architecture": "Dense",
+              "totalParamsB": 70.6,
+              "activeParamsB": 70.6,
+              "quant": "Q4_K_M",
+              "quantLabel": "Q4_K_M (GGUF)",
+              "bpw": 4.85,
+              "qualityRetention": 0.955,
+              "kvQuant": "FP16",
+              "contextLength": 8192,
+              "concurrency": 4,
+              "gpuCount": 1,
+              "kvBytesPerToken": 327680,
+              "weightsGb": 42.8,
+              "activeWeightsGb": 42.8,
+              "kvCacheGb": 10.74,
+              "runtimeOverheadGb": 2.43,
+              "totalRequiredGb": 55.97,
+              "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+            },
+            "durationMs": 0
+          },
+          {
+            "ok": true,
+            "fields": [
+              "modelId",
+              "kvQuant",
+              "concurrency"
+            ],
+            "value": {
+              "ok": true,
+              "license": "Gemma Terms",
+              "toolCalling": true,
+              "cloudRefPer1MUsd": 1.15,
+              "modelId": "gemma-3-27b",
+              "modelName": "Gemma-3-27B-IT",
+              "architecture": "Dense",
+              "totalParamsB": 27.4,
+              "activeParamsB": 27.4,
+              "quant": "Q4_K_M",
+              "quantLabel": "Q4_K_M (GGUF)",
+              "bpw": 4.85,
+              "qualityRetention": 0.955,
+              "kvQuant": "FP16",
+              "contextLength": 8192,
+              "concurrency": 1,
+              "gpuCount": 1,
+              "kvBytesPerToken": 507904,
+              "weightsGb": 16.61,
+              "activeWeightsGb": 16.61,
+              "kvCacheGb": 4.16,
+              "runtimeOverheadGb": 1.24,
+              "totalRequiredGb": 22.01,
+              "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+            },
+            "durationMs": 0
+          },
+          {
+            "ok": true,
+            "fields": [
+              "modelId",
+              "kvQuant",
+              "concurrency"
+            ],
+            "value": {
+              "ok": true,
+              "license": "Gemma Terms",
+              "toolCalling": true,
+              "cloudRefPer1MUsd": 1.15,
+              "modelId": "gemma-3-27b",
+              "modelName": "Gemma-3-27B-IT",
+              "architecture": "Dense",
+              "totalParamsB": 27.4,
+              "activeParamsB": 27.4,
+              "quant": "Q4_K_M",
+              "quantLabel": "Q4_K_M (GGUF)",
+              "bpw": 4.85,
+              "qualityRetention": 0.955,
+              "kvQuant": "FP16",
+              "contextLength": 8192,
+              "concurrency": 4,
+              "gpuCount": 1,
+              "kvBytesPerToken": 507904,
+              "weightsGb": 16.61,
+              "activeWeightsGb": 16.61,
+              "kvCacheGb": 16.64,
+              "runtimeOverheadGb": 1.78,
+              "totalRequiredGb": 35.04,
+              "recommendedTier": "48 GB VRAM (Dual 24 GB or 64 GB Unified)"
+            },
+            "durationMs": 0
+          },
+          {
+            "ok": true,
+            "fields": [
+              "modelId",
+              "kvQuant",
+              "concurrency"
+            ],
+            "value": {
+              "ok": true,
+              "license": "Apache-2.0",
+              "toolCalling": true,
+              "cloudRefPer1MUsd": 1.4,
+              "modelId": "qwen3-32b",
+              "modelName": "Qwen3-32B",
+              "architecture": "Dense",
+              "totalParamsB": 32.8,
+              "activeParamsB": 32.8,
+              "quant": "Q4_K_M",
+              "quantLabel": "Q4_K_M (GGUF)",
+              "bpw": 4.85,
+              "qualityRetention": 0.955,
+              "kvQuant": "FP16",
+              "contextLength": 8192,
+              "concurrency": 1,
+              "gpuCount": 1,
+              "kvBytesPerToken": 262144,
+              "weightsGb": 19.88,
+              "activeWeightsGb": 19.88,
+              "kvCacheGb": 2.15,
+              "runtimeOverheadGb": 1.32,
+              "totalRequiredGb": 23.35,
+              "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+            },
+            "durationMs": 0
+          },
+          {
+            "ok": true,
+            "fields": [
+              "modelId",
+              "kvQuant",
+              "concurrency"
+            ],
+            "value": {
+              "ok": true,
+              "license": "Apache-2.0",
+              "toolCalling": true,
+              "cloudRefPer1MUsd": 1.4,
+              "modelId": "qwen3-32b",
+              "modelName": "Qwen3-32B",
+              "architecture": "Dense",
+              "totalParamsB": 32.8,
+              "activeParamsB": 32.8,
+              "quant": "Q4_K_M",
+              "quantLabel": "Q4_K_M (GGUF)",
+              "bpw": 4.85,
+              "qualityRetention": 0.955,
+              "kvQuant": "FP16",
+              "contextLength": 8192,
+              "concurrency": 4,
+              "gpuCount": 1,
+              "kvBytesPerToken": 262144,
+              "weightsGb": 19.88,
+              "activeWeightsGb": 19.88,
+              "kvCacheGb": 8.59,
+              "runtimeOverheadGb": 1.86,
+              "totalRequiredGb": 30.34,
+              "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+            },
+            "durationMs": 0
+          }
+        ],
+        "attempts": [
+          {
+            "keys": [],
+            "status": "schema rejected"
+          },
+          {
+            "keys": [
+              "modelId"
+            ],
+            "status": "changed",
+            "results": [
+              {
+                "ok": true,
+                "fields": [
+                  "modelId"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.35,
+                  "modelId": "qwen3-8b",
+                  "modelName": "Qwen3-8B",
+                  "architecture": "Dense",
+                  "totalParamsB": 8.2,
+                  "activeParamsB": 8.2,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 147456,
+                  "weightsGb": 4.97,
+                  "activeWeightsGb": 4.97,
+                  "kvCacheGb": 1.21,
+                  "runtimeOverheadGb": 0.95,
+                  "totalRequiredGb": 7.13,
+                  "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Gemma Terms",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.5,
+                  "modelId": "gemma-3-12b",
+                  "modelName": "Gemma-3-12B-IT",
+                  "architecture": "Dense",
+                  "totalParamsB": 12.2,
+                  "activeParamsB": 12.2,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 393216,
+                  "weightsGb": 7.4,
+                  "activeWeightsGb": 7.4,
+                  "kvCacheGb": 3.22,
+                  "runtimeOverheadGb": 1.01,
+                  "totalRequiredGb": 11.63,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 1
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Llama 3.3 Community",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.95,
+                  "modelId": "llama-3.3-70b",
+                  "modelName": "Llama-3.3-70B-Instruct",
+                  "architecture": "Dense",
+                  "totalParamsB": 70.6,
+                  "activeParamsB": 70.6,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 327680,
+                  "weightsGb": 42.8,
+                  "activeWeightsGb": 42.8,
+                  "kvCacheGb": 2.68,
+                  "runtimeOverheadGb": 1.89,
+                  "totalRequiredGb": 47.37,
+                  "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                },
+                "durationMs": 0
+              }
+            ]
+          },
+          {
+            "keys": [
+              "kvQuant"
+            ],
+            "status": "schema rejected"
+          },
+          {
+            "keys": [
+              "concurrency"
+            ],
+            "status": "schema rejected"
+          },
+          {
+            "keys": [
+              "modelId",
+              "kvQuant"
+            ],
+            "status": "changed",
+            "results": [
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.35,
+                  "modelId": "qwen3-8b",
+                  "modelName": "Qwen3-8B",
+                  "architecture": "Dense",
+                  "totalParamsB": 8.2,
+                  "activeParamsB": 8.2,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 147456,
+                  "weightsGb": 4.97,
+                  "activeWeightsGb": 4.97,
+                  "kvCacheGb": 1.21,
+                  "runtimeOverheadGb": 0.95,
+                  "totalRequiredGb": 7.13,
+                  "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Gemma Terms",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.5,
+                  "modelId": "gemma-3-12b",
+                  "modelName": "Gemma-3-12B-IT",
+                  "architecture": "Dense",
+                  "totalParamsB": 12.2,
+                  "activeParamsB": 12.2,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 393216,
+                  "weightsGb": 7.4,
+                  "activeWeightsGb": 7.4,
+                  "kvCacheGb": 3.22,
+                  "runtimeOverheadGb": 1.01,
+                  "totalRequiredGb": 11.63,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "kvQuant"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Llama 3.3 Community",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.95,
+                  "modelId": "llama-3.3-70b",
+                  "modelName": "Llama-3.3-70B-Instruct",
+                  "architecture": "Dense",
+                  "totalParamsB": 70.6,
+                  "activeParamsB": 70.6,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 327680,
+                  "weightsGb": 42.8,
+                  "activeWeightsGb": 42.8,
+                  "kvCacheGb": 2.68,
+                  "runtimeOverheadGb": 1.89,
+                  "totalRequiredGb": 47.37,
+                  "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                },
+                "durationMs": 0
+              }
+            ]
+          },
+          {
+            "keys": [
+              "modelId",
+              "concurrency"
+            ],
+            "status": "matched",
+            "results": [
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Apache-2.0",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.35,
+                  "modelId": "qwen3-8b",
+                  "modelName": "Qwen3-8B",
+                  "architecture": "Dense",
+                  "totalParamsB": 8.2,
+                  "activeParamsB": 8.2,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 147456,
+                  "weightsGb": 4.97,
+                  "activeWeightsGb": 4.97,
+                  "kvCacheGb": 1.21,
+                  "runtimeOverheadGb": 0.95,
+                  "totalRequiredGb": 7.13,
+                  "recommendedTier": "12–16 GB GPU (e.g. RTX 5070 Ti)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Gemma Terms",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 0.5,
+                  "modelId": "gemma-3-12b",
+                  "modelName": "Gemma-3-12B-IT",
+                  "architecture": "Dense",
+                  "totalParamsB": 12.2,
+                  "activeParamsB": 12.2,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 1,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 393216,
+                  "weightsGb": 7.4,
+                  "activeWeightsGb": 7.4,
+                  "kvCacheGb": 3.22,
+                  "runtimeOverheadGb": 1.01,
+                  "totalRequiredGb": 11.63,
+                  "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+                },
+                "durationMs": 0
+              },
+              {
+                "ok": true,
+                "fields": [
+                  "modelId",
+                  "concurrency"
+                ],
+                "value": {
+                  "ok": true,
+                  "license": "Llama 3.3 Community",
+                  "toolCalling": true,
+                  "cloudRefPer1MUsd": 1.95,
+                  "modelId": "llama-3.3-70b",
+                  "modelName": "Llama-3.3-70B-Instruct",
+                  "architecture": "Dense",
+                  "totalParamsB": 70.6,
+                  "activeParamsB": 70.6,
+                  "quant": "Q4_K_M",
+                  "quantLabel": "Q4_K_M (GGUF)",
+                  "bpw": 4.85,
+                  "qualityRetention": 0.955,
+                  "kvQuant": "FP16",
+                  "contextLength": 8192,
+                  "concurrency": 4,
+                  "gpuCount": 1,
+                  "kvBytesPerToken": 327680,
+                  "weightsGb": 42.8,
+                  "activeWeightsGb": 42.8,
+                  "kvCacheGb": 10.74,
+                  "runtimeOverheadGb": 2.43,
+                  "totalRequiredGb": 55.97,
+                  "recommendedTier": "96 GB VRAM (RTX PRO 6000 or 128 GB Unified)"
+                },
+                "durationMs": 0
+              }
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "expected": {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Gemma Terms",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.15,
+                "modelId": "gemma-3-27b",
+                "modelName": "Gemma-3-27B-IT",
+                "architecture": "Dense",
+                "totalParamsB": 27.4,
+                "activeParamsB": 27.4,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 507904,
+                "weightsGb": 16.61,
+                "activeWeightsGb": 16.61,
+                "kvCacheGb": 4.16,
+                "runtimeOverheadGb": 1.24,
+                "totalRequiredGb": 22.01,
+                "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+              },
+              "durationMs": 0
+            },
+            "actual": {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Gemma Terms",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.15,
+                "modelId": "gemma-3-27b",
+                "modelName": "Gemma-3-27B-IT",
+                "architecture": "Dense",
+                "totalParamsB": 27.4,
+                "activeParamsB": 27.4,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 507904,
+                "weightsGb": 16.61,
+                "activeWeightsGb": 16.61,
+                "kvCacheGb": 4.16,
+                "runtimeOverheadGb": 1.24,
+                "totalRequiredGb": 22.01,
+                "recommendedTier": "24 GB GPU (e.g. RTX 3090 / 4090)"
+              },
+              "durationMs": 1
+            },
+            "match": true
+          },
+          {
+            "expected": {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Gemma Terms",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.15,
+                "modelId": "gemma-3-27b",
+                "modelName": "Gemma-3-27B-IT",
+                "architecture": "Dense",
+                "totalParamsB": 27.4,
+                "activeParamsB": 27.4,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 4,
+                "gpuCount": 1,
+                "kvBytesPerToken": 507904,
+                "weightsGb": 16.61,
+                "activeWeightsGb": 16.61,
+                "kvCacheGb": 16.64,
+                "runtimeOverheadGb": 1.78,
+                "totalRequiredGb": 35.04,
+                "recommendedTier": "48 GB VRAM (Dual 24 GB or 64 GB Unified)"
+              },
+              "durationMs": 0
+            },
+            "actual": {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Gemma Terms",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.15,
+                "modelId": "gemma-3-27b",
+                "modelName": "Gemma-3-27B-IT",
+                "architecture": "Dense",
+                "totalParamsB": 27.4,
+                "activeParamsB": 27.4,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 4,
+                "gpuCount": 1,
+                "kvBytesPerToken": 507904,
+                "weightsGb": 16.61,
+                "activeWeightsGb": 16.61,
+                "kvCacheGb": 16.64,
+                "runtimeOverheadGb": 1.78,
+                "totalRequiredGb": 35.04,
+                "recommendedTier": "48 GB VRAM (Dual 24 GB or 64 GB Unified)"
+              },
+              "durationMs": 0
+            },
+            "match": true
+          },
+          {
+            "expected": {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.4,
+                "modelId": "qwen3-32b",
+                "modelName": "Qwen3-32B",
+                "architecture": "Dense",
+                "totalParamsB": 32.8,
+                "activeParamsB": 32.8,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 262144,
+                "weightsGb": 19.88,
+                "activeWeightsGb": 19.88,
+                "kvCacheGb": 2.15,
+                "runtimeOverheadGb": 1.32,
+                "totalRequiredGb": 23.35,
+                "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+              },
+              "durationMs": 0
+            },
+            "actual": {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.4,
+                "modelId": "qwen3-32b",
+                "modelName": "Qwen3-32B",
+                "architecture": "Dense",
+                "totalParamsB": 32.8,
+                "activeParamsB": 32.8,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 1,
+                "gpuCount": 1,
+                "kvBytesPerToken": 262144,
+                "weightsGb": 19.88,
+                "activeWeightsGb": 19.88,
+                "kvCacheGb": 2.15,
+                "runtimeOverheadGb": 1.32,
+                "totalRequiredGb": 23.35,
+                "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+              },
+              "durationMs": 0
+            },
+            "match": true
+          },
+          {
+            "expected": {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "kvQuant",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.4,
+                "modelId": "qwen3-32b",
+                "modelName": "Qwen3-32B",
+                "architecture": "Dense",
+                "totalParamsB": 32.8,
+                "activeParamsB": 32.8,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 4,
+                "gpuCount": 1,
+                "kvBytesPerToken": 262144,
+                "weightsGb": 19.88,
+                "activeWeightsGb": 19.88,
+                "kvCacheGb": 8.59,
+                "runtimeOverheadGb": 1.86,
+                "totalRequiredGb": 30.34,
+                "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+              },
+              "durationMs": 0
+            },
+            "actual": {
+              "ok": true,
+              "fields": [
+                "modelId",
+                "concurrency"
+              ],
+              "value": {
+                "ok": true,
+                "license": "Apache-2.0",
+                "toolCalling": true,
+                "cloudRefPer1MUsd": 1.4,
+                "modelId": "qwen3-32b",
+                "modelName": "Qwen3-32B",
+                "architecture": "Dense",
+                "totalParamsB": 32.8,
+                "activeParamsB": 32.8,
+                "quant": "Q4_K_M",
+                "quantLabel": "Q4_K_M (GGUF)",
+                "bpw": 4.85,
+                "qualityRetention": 0.955,
+                "kvQuant": "FP16",
+                "contextLength": 8192,
+                "concurrency": 4,
+                "gpuCount": 1,
+                "kvBytesPerToken": 262144,
+                "weightsGb": 19.88,
+                "activeWeightsGb": 19.88,
+                "kvCacheGb": 8.59,
+                "runtimeOverheadGb": 1.86,
+                "totalRequiredGb": 30.34,
+                "recommendedTier": "32 GB GPU (e.g. RTX 5090)"
+              },
+              "durationMs": 0
+            },
+            "match": true
+          }
+        ],
+        "calls": 20
+      },
+      "matches": 4,
+      "status": "unchanged"
+    }
+  ]
+}

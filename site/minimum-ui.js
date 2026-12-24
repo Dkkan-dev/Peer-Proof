@@ -10,7 +10,7 @@ const el = id => document.getElementById(id);
 const service = el('service');
 const partner = deployment.partnerOrigin;
 const verify = el('verify-quotes');
-el('partner-scope').textContent = 'Send the original and reduced synthetic examples to ' + partner + ' to repeat the quotes. No AI calls.';
+el('partner-scope').textContent = 'Send only the minimum synthetic fields to ' + partner + '. Compare its prices and observed fields with the local baseline. No AI calls.';
 let report, cancelCheck, scenario, custom, boxes;
 let category = 'delivery';
 const task = () => category === 'delivery' ? service.value : category;
@@ -97,8 +97,8 @@ el('start-min').onclick = () => {
   el('scenario-list').firstElementChild.click();
   service.value = 'standard';
   showScenario();
-  watch();
-  el('scenario-list').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+  run();
+  el('optimise').focus({ preventScroll: true });
   el('experiment').scrollIntoView({ block: 'start' });
 };
 el('restore').onclick = () => { if (!challenge) resetMode(); else el('game-status').textContent = 'Try again.'; setFields(null); };
@@ -193,7 +193,7 @@ verify.onclick = async () => {
     const receipt = await verifyDelivery(report.task, controller.signal);
     if (controller.signal.aborted) return;
     report.partner = receipt;
-    status.textContent = receipt.pass ? 'Partner confirmed all three prices before and after.' : 'Partner results did not match.';
+    status.textContent = receipt.pass ? 'Partner received only ' + receipt.reducedFields.join(', ') + ' and confirmed all three prices.' : 'Partner prices or observed fields did not match.';
   } catch {
     if (!controller.signal.aborted) status.textContent = 'Partner unavailable. Local results are unchanged.';
   } finally {
@@ -274,6 +274,7 @@ document.addEventListener('lab-draft', ({ detail }) => {
   offer('Draft ready · ' + detail.title + ' · ' + detail.fields.join(', ') + ' · ' + detail.rows.length + ' examples. Load to edit before testing.');
   el('load-draft').hidden = false;
   el('load-draft').onclick = () => {
+    el('scenario-tools').open = true;
     el('scenario-list').lastElementChild.click();
     applyDraft(detail);
     el('builder').scrollIntoView();

@@ -45,6 +45,7 @@ export async function buildHosted(peerValue, partnerValue) {
   await cp(path.join(source, 'core', 'runtime-trace.js'), path.join(partner, 'core', 'runtime-trace.js'));
   await cp(path.join(source, 'styles.css'), path.join(partner, 'styles.css'));
   await cp(path.join(source, 'core', 'quote.js'), path.join(partner, 'core', 'quote.js'));
+  await cp(path.join(source, 'core', 'protected-quote.js'), path.join(partner, 'core', 'protected-quote.js'));
   await patch(path.join(partner, 'quote.js'), content => content.replaceAll('../core/', './core/'));
   const config = { peerOrigin, partnerOrigin, partnerPath: '/', local: false, callerOrigins: [partnerOrigin] };
   const configSource = await readFile(path.join(source, 'core', 'deployment.js'), 'utf8');

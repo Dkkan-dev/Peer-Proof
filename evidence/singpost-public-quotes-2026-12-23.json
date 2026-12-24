@@ -1,0 +1,134 @@
+{
+  "source": "https://www.singpost.com/rate-calculator",
+  "resultsPage": "https://www.singpost.com/calculate-rates/results",
+  "recordedAt": "2026-12-23T13:01:45.568Z",
+  "method": "Observed four actual public calculator submissions in a browser without account login. Fixed domestic Singapore and Package service category. Entered weight and selected size. All other customer details withheld; the public calculator has no fields for them.",
+  "currency": "SGD cents",
+  "observations": [
+    {
+      "id": "small-1.5",
+      "weight_kg": 1.5,
+      "size": "Small",
+      "dimensions_cm": [
+        32.4,
+        22.9,
+        6.5
+      ],
+      "rates": [
+        [
+          "Tracked Letterbox",
+          200
+        ],
+        [
+          "smartpac Small",
+          270
+        ],
+        [
+          "Prepaid Label",
+          280
+        ],
+        [
+          "smartpac Medium",
+          300
+        ],
+        [
+          "smartpac Box",
+          370
+        ],
+        [
+          "Speedpost Standard",
+          620
+        ]
+      ]
+    },
+    {
+      "id": "large-1.5",
+      "weight_kg": 1.5,
+      "size": "Large",
+      "dimensions_cm": [
+        60,
+        40,
+        30
+      ],
+      "rates": [
+        [
+          "Speedpost Standard - Parcel",
+          620
+        ]
+      ]
+    },
+    {
+      "id": "small-3",
+      "weight_kg": 3,
+      "size": "Small",
+      "dimensions_cm": [
+        32.4,
+        22.9,
+        6.5
+      ],
+      "rates": [
+        [
+          "Speedpost Standard",
+          620
+        ]
+      ]
+    },
+    {
+      "id": "small-1.5-repeat",
+      "weight_kg": 1.5,
+      "size": "Small",
+      "dimensions_cm": [
+        32.4,
+        22.9,
+        6.5
+      ],
+      "rates": [
+        [
+          "Tracked Letterbox",
+          200
+        ],
+        [
+          "smartpac Small",
+          270
+        ],
+        [
+          "Prepaid Label",
+          280
+        ],
+        [
+          "smartpac Medium",
+          300
+        ],
+        [
+          "smartpac Box",
+          370
+        ],
+        [
+          "Speedpost Standard",
+          620
+        ]
+      ]
+    }
+  ],
+  "repeatMatches": true,
+  "optimizer": {
+    "method": "Apply the existing custom-scenario optimizer to three externally observed lowest quoted prices. Additional customer fields are fictional and held constant across these examples.",
+    "policy": {
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "weight_kg",
+            "size"
+          ]
+        }
+      }
+    },
+    "minimumFields": [
+      "weight_kg",
+      "size"
+    ],
+    "testedSubsets": 256,
+    "holdoutRepeatMatches": true
+  },
+  "limitation": "Independent reference calculator observations and example consistency check. No authenticated courier API, no full-contact payload sent to SingPost, and no claim of independently verified commercial pricing or actual integrated enforcement. Rates returned are estimates."
+}

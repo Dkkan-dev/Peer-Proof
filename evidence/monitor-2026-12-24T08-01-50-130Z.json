@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-12-24T08:01:50.130Z",
+  "host": "http://127.0.0.1:8200",
+  "catalog": false,
+  "monitor": true,
+  "results": [
+    {
+      "name": "mixedRisk",
+      "root": "https://lotgate-oracle.pages.dev/",
+      "error": "Action bridge unavailable. Check framing policy, callerOrigins and login; no action was sent."
+    },
+    {
+      "name": "mixedLoad",
+      "root": "https://modelspec-atlas.vercel.app/",
+      "error": "Action bridge unavailable. Check framing policy, callerOrigins and login; no action was sent."
+    }
+  ]
+}

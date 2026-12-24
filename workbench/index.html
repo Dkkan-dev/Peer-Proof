@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090A0F">
+  <link rel="icon" href="data:,"><title>Peerproof &mdash; Live sharing-policy compiler</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="workbench.js"></script><script type="module" src="gate.js"></script>
+</head>
+<body>
+  <header class="sidebar">
+    <a class="brand" href="#home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9v11L16 29 4 20V9z"/><path d="m10 15 4 4 8-8"/></svg>peerproof<span>.</span></a>
+    <nav aria-label="Main navigation"><a class="nav-link active" href="#workspace">Compiler</a><a class="nav-link" href="#examples" id="evidence-nav">Evidence</a><a class="nav-link" href="#assistant">Assistant</a></nav>
+    <div class="header-right"><span class="status-label"><i class="live-dot"></i> Open Agentic Web</span><button id="theme" class="theme-button" aria-pressed="false" type="button"><span id="theme-icon" aria-hidden="true">&#9790;</span> <span id="theme-label">Dark appearance</span></button></div>
+  </header>
+  <main>
+    <section class="workspace-heading" id="home">
+      <div class="opening-copy">
+        <h1>Less data.<br><span>Same result.</span></h1>
+        <p>Can your agent leave out a field without changing the price? Test a live website and export the smallest rule that passes.</p>
+        <button id="quick-run" class="primary demo-button" type="button">Test a live estimate <span aria-hidden="true">&rarr;</span></button>
+        <a id="challenge" class="text-button" href="#workspace">Test mixed finishes</a>
+        <small class="keyless"><i class="live-dot"></i> No model key needed</small>
+        <button id="replay" class="text-button" type="button">Replay a failed quote and its fix &rarr;</button>
+      </div>
+      <svg class="gate-scene" viewBox="0 0 780 400" role="img" aria-label="Illustration of a consent gate. An approved request passes through while private data stops at the boundary.">
+          <defs>
+            <linearGradient id="rim" x2="0.9" y2="1"><stop stop-color="#dbfbff"/><stop offset=".36" stop-color="#38bdf8"/><stop offset=".67" stop-color="#2862ce"/><stop offset="1" stop-color="#75efff"/></linearGradient>
+            <radialGradient id="glass"><stop stop-color="#38bdf8" stop-opacity=".03"/><stop offset=".8" stop-color="#38bdf8" stop-opacity=".09"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".32"/></radialGradient>
+          </defs>
+          <g id="gate-rings" transform="translate(404 200) rotate(17)"></g>
+          <g id="gate-streams" fill="none" stroke-linecap="round"></g>
+          <g class="gate-badge" transform="translate(404 200) scale(1.25)"><rect x="-20" y="-20" width="40" height="40" rx="9"/><path d="M-6-2v-5a6 6 0 0 1 12 0v5 M-9-2h18v14h-18z M0 3v4"/></g>
+          <g class="scene-labels">
+            <text x="518" y="54">CONSENT GATE</text>
+            <text x="545" y="115" fill="var(--accent)">Allowed</text>
+            <text x="277" y="355" text-anchor="end" fill="var(--red)">Private data</text>
+            <text x="277" y="378" text-anchor="end" fill="var(--red)">blocked</text>
+            <path d="M245 329l52-52h75" stroke="var(--red)" fill="none"/>
+            <circle cx="372" cy="277" r="5" fill="var(--red)"/>
+          </g>
+        </svg>
+    </section>
+    <section id="workspace" class="compiler guided" aria-labelledby="workspace-title">
+      <div class="guide-heading" id="guide-heading">
+        <h2 id="workspace-title">Try it <span>live.</span></h2>
+        <p>Find out what an independent website actually needs to complete a task.</p>
+      </div>
+      <ol class="guide-progress" aria-label="Experiment progress">
+        <li data-stage="1" aria-current="step"><span>1</span><strong>Choose a task</strong></li>
+        <li data-stage="2"><span>2</span><strong>Review and test</strong></li>
+        <li data-stage="3"><span>3</span><strong>See the result</strong></li>
+      </ol>
+      <div id="stage-one" class="guide-stage">
+        <h3>What should the agent do?</h3>
+        <p class="guide-intro">Choose a real website and a read-only action to test.</p>
+        <div class="presets" role="group" aria-label="Public examples">
+          <button id="default-finish" aria-pressed="true"><i></i><strong>Get a railing price estimate</strong><small>The Olan &middot; Standard bronze finish</small></button>
+          <button id="custom-finish" aria-pressed="false"><i></i><strong>Get a custom railing estimate</strong><small>The Olan &middot; Specified mill finish</small></button>
+          <button id="ci" aria-pressed="false"><i></i><strong>Calculate CI cost savings</strong><small>GuardRail CI &middot; Return on investment</small></button>
+          <button id="dalbit" aria-pressed="false"><i></i><strong>Get a delivery quote</strong><small>Dalbit Express &middot; Parcel delivery</small></button>
+          <button id="mixedRisk" aria-pressed="false"><i></i><strong>Check a sampling plan</strong><small>LotGate Oracle &middot; Compare two risk limits</small></button>
+          <button id="mixedLoad" aria-pressed="false"><i></i><strong>Size a GPU for multiple requests</strong><small>ModelSpec Atlas &middot; Compare one request with four</small></button>
+          <button id="mixed-finish" aria-pressed="false"><i></i><strong>Catch a price change and fix the rule</strong><small>The Olan &middot; Learn on bronze, verify on bronze and mill</small></button>
+        </div>
+        <details class="advanced custom-site"  id="custom-site"><summary>Use another agentic website</summary>
+          <label for="origin">Public website URL</label>
+          <div class="url-field"><span aria-hidden="true">&rarr;</span><input id="origin" type="url" autocomplete="off" spellcheck="false"></div>
+        </details>
+        <div class="guide-actions"><button id="discover" class="primary">Continue <span aria-hidden="true">&rarr;</span></button><span class="muted">Reads the site's published actions.</span></div>
+      </div>
+      <div id="stage-two" class="guide-stage" hidden>
+        <h3>Review the data</h3>
+        <p class="guide-intro" id="preset-description">The Olan's public price estimator</p>
+        <div class="task-summary">
+          <div class="task-type"><i class="live-dot"></i> Connected to an independent website</div>
+          <details class="advanced" id="connection-details"><summary>Connection and action details</summary>
+            <label for="action">Read-only action</label><select id="action" disabled><option>Discover an action</option></select>
+            <p class="muted action-description" id="action-description"></p>
+            <details class="advanced"><summary>Published input schema</summary><pre id="schema"></pre></details>
+          </details>
+        </div>
+        <p id="repair-review" hidden></p>
+        <p class="test-lead">Peerproof will test which of these details affect the result, then check the smallest matching set on fresh examples.</p>
+        <div class="data-review">
+          <div><h4>Example request</h4><p class="muted">Fictional details available to the local agent.</p></div>
+          <div id="sample-fields" class="sample-fields"></div>
+        </div>
+        <div class="test-explainer"><span id="fixture-count" class="muted"></span><p class="muted">Only schema fields go to the action. The evidence download includes all fictional inputs.</p></div>
+        <div class="guide-actions"><button id="back-task" class="secondary">Back</button><button id="run" class="primary" disabled>Run privacy test <span aria-hidden="true">&rarr;</span></button></div>
+        <details class="advanced" id="all-examples"><summary>View all training and verification examples</summary><div class="fixture-table" id="fixture-preview" aria-label="Synthetic task examples"></div></details>
+        <details class="advanced" id="fixture-editor"><summary>Edit example data (JSON)</summary>
+          <p class="muted">Use fictional customer and business data.</p>
+          <label for="training">Training examples</label><textarea id="training" spellcheck="false" rows="8"></textarea>
+          <label for="holdouts">Verification examples</label><textarea id="holdouts" spellcheck="false" rows="8"></textarea>
+        </details>
+
+      </div>
+      <div id="stage-three" class="guide-stage" hidden>
+        <div id="running-view" class="running-view" hidden><div class="test-orbit" aria-hidden="true"><span></span></div><h3>Testing the live action</h3><p>Comparing complete responses and smaller field sets.</p><p id="live-count" class="live-count" aria-live="polite">Preparing the experiment...</p><button id="cancel" class="secondary" disabled>Cancel test</button></div>
+        <section id="report" class="results" aria-labelledby="result-heading" hidden>
+          <div class="result-heading"><p id="verdict" class="verdict">Awaiting live results</p><h3 id="result-heading">Your sharing rule</h3><p id="result-explanation" class="guide-intro"></p></div>
+          <section id="repair-panel" hidden aria-labelledby="repair-title">
+            <h4 id="repair-title"></h4>
+            <p id="repair-note"></p>
+            <button id="repair" class="primary">Review a revised test &rarr;</button>
+          </section>
+          <div class="result-overview">
+            <div class="flow" aria-label="Data boundary">
+              <div class="flow-end"><small>Local agent</small><strong id="full">&mdash;</strong><span id="flow-source">Fields available locally</span></div>
+              <div class="flow-gate"><span class="flow-line"></span><span class="flow-lock" aria-hidden="true">&#128274;</span><span class="flow-line"></span></div>
+              <div class="flow-end"><small>External website</small><strong id="retained">&mdash;</strong><span id="flow-target">Fields allowed by rule</span></div>
+            </div>
+            <div class="match-summary"><strong id="holds">&mdash;</strong><span>Fresh examples matched</span></div>
+          </div>
+          <div class="result-columns">
+            <div class="result-section"><div class="section-top"><h4>What gets shared</h4><span id="profile-count" class="muted"></span></div><div id="fields"></div></div>
+            <div class="result-section"><div class="section-top"><h4>Verification results</h4></div><p class="muted">Each fresh example is called with the full action input and the candidate input. Peerproof compares the entire responses.</p><div id="holdout-results"></div><span class="muted" id="call-count"></span></div>
+          </div>
+          <div class="result-section"><div class="section-top"><h4>Generated sharing rule</h4><button id="copy" class="text-button" disabled>Copy rule</button></div><p class="muted">This rule filters downstream sly_data for the tested task. Apply the same filter separately when building action arguments.</p><pre id="policy"></pre></div>
+          <details class="advanced" id="developer" hidden><summary>Check future runs in CI</summary>
+            <p>Save this rule as your approved baseline. Compare it with a new evidence download after the website changes. The check runs locally with Node.js 22 or later.</p>
+            <div class="guide-actions"><button class="secondary" id="baseline">Save baseline</button><a class="text-button" href="./check-rule.mjs" download>Download checker</a></div>
+            <pre>node check-rule.mjs baseline.json peerproof-live-policy.json</pre>
+            <p class="muted">The baseline stores the site, action, manifest hash and field names only. Keep full evidence private. Review any change before adopting a new rule.</p>
+          </details>
+          <details class="advanced"><summary>Flight recorder <span id="trace-status" class="muted"></span></summary><div id="attempts"></div></details>
+          <details class="advanced"><summary>Full response evidence (JSON)</summary><pre id="evidence"></pre></details>
+          <div class="guide-actions"><button id="restart" class="secondary">Try another task</button><button id="export" class="primary" disabled>Download evidence &darr;</button></div>
+        </section>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <button type="button" class="text-button" id="fallback" hidden>Replay the recorded test instead &rarr;</button>
+    </section>
+    <section class="examples" id="examples" aria-labelledby="example-heading">
+      <div class="section-heading"><div><h2 id="example-heading">When one field <span>matters.</span></h2>
+        <p>Three independent sites returned different results when an agent left out an optional field. Replay each failure and see how the revised rule performed on four new examples.</p>
+      </div></div>
+      <div class="evidence-meta">Recorded 24 December 2026 &middot; Fictional inputs &middot; No peer contact during replay</div>
+      <!-- reviewed-runs -->
+      <p id="example-status" role="status"></p>
+    </section>
+    <section id="assistant" class="assistant"><div class="section-heading"><div><h2>Ask an <span>agent.</span></h2><p>Optional connected model. Compilation and verification work without an AI key.</p></div><span class="tag">Bring your own key</span></div><div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div><div data-ns-slot="settings"></div></div></section>
+    <footer><a href="#home">Back to top &uarr;</a><span>Peerproof &middot; Independently published read-only actions &middot; Synthetic examples only</span></footer>
+  </main>
+</body>
+</html>
